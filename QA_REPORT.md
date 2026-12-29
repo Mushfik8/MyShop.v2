@@ -12,10 +12,10 @@ All static checks and automated test suites ran **after the final code and test 
 
 | Check | Exact Reproducible Command | Result (Observed) | Duration |
 | :--- | :--- | :--- | :--- |
-| **Formatting** | `D:\dev\flutter\bin\dart.bat format --output=none --set-exit-if-changed lib test` | `Formatted 107 files (0 changed)` | `4.00s` |
-| **Static Analysis** | `D:\dev\flutter\bin\flutter.bat analyze --no-pub` | `No issues found!` (`0` errors, `0` warnings, `0` infos) | `2.6s` |
-| **Full Suite (Parallel)** | `D:\dev\flutter\bin\flutter.bat test --no-pub -r expanded` | `+93: All tests passed!` across `20` test files (`0` failures, `0` skipped) | `45s` (`1m3s` combined pipeline) |
-| **Full Suite (Sequential `-j 1`)** | `D:\dev\flutter\bin\flutter.bat test --no-pub -j 1 -r expanded` | `+93: All tests passed!` across `20` test files (`0` failures, `0` skipped) | `2m51s` |
+| **Formatting** | `D:\dev\flutter\bin\dart.bat format --output=none --set-exit-if-changed lib test tool` | `Formatted 109 files (0 changed)` | `4.02s` |
+| **Static Analysis** | `D:\dev\flutter\bin\flutter.bat analyze --no-pub` | `No issues found!` (`0` errors, `0` warnings, `0` infos) | `3.5s` |
+| **Full Suite (Parallel)** | `D:\dev\flutter\bin\flutter.bat test --no-pub -r expanded` | `+96: All tests passed!` across `21` test files (`0` failures, `0` skipped) | `55s` (`1m19s` combined pipeline) |
+| **Pre-Distribution Sequential Audit (`-j 1`)** | `D:\dev\flutter\bin\flutter.bat test --no-pub -j 1 -r expanded` | `+93: All tests passed!` across the initial `20` test files (`0` failures, `0` skipped) | `2m51s` |
 
 ### Scope & Execution Environment Disclosures (Non-Claims)
 - **No `integration_test/` runner on physical devices:** The repository has no `integration_test/` directory (`Test-Path integration_test == False`), and physical Android/iOS/Windows binary smoke runs (`flutter build` / physical device attach) were **not** executed in this session. End-to-end integration flows (Onboarding, Login, Dashboard, POS, Inventory, Parties, Reports, Settings, Backup/Restore, Hidden-Route RBAC, Loopback HTTP Sync, and App Lifecycle) were executed via Flutter widget integration tests and real SQLite disk/memory tests under `flutter test --no-pub`.
@@ -58,9 +58,12 @@ All static checks and automated test suites ran **after the final code and test 
 
 ---
 
-## 4. Test Matrix & Reproducible Inventory (`93` Tests Across `20` Files)
+## 4. Test Matrix & Reproducible Inventory (`96` Tests Across `21` Files)
 
-Observed verbatim from `D:\dev\flutter\bin\flutter.bat test --no-pub -j 1 -r expanded` (`0` failed, `0` skipped, `2m51s`):
+Added during commercial distribution preparation & verified in the final parallel pipeline (`+96: All tests passed!` across `21` files in `55s`):
+- [test/data/distribution_lifecycle_test.dart](file:///c:/Users/mushf/OneDrive/Desktop/pppppppp/test/data/distribution_lifecycle_test.dart) (`3` tests): Clean install -> persistent WAL encrypted DB & vault -> upgrade migration (`v5->v6`) data preservation, real loopback TCP port `9100` LAN thermal ESC/POS streaming + cash drawer kick, and Ed25519 compile-time key verification.
+
+Baseline `93`-test breakdown observed verbatim from `D:\dev\flutter\bin\flutter.bat test --no-pub -j 1 -r expanded` (`0` failed, `0` skipped, `2m51s`):
 
 | Category | Test File | Count | Coverage Summary |
 | :--- | :--- | :---: | :--- |
@@ -84,4 +87,5 @@ Observed verbatim from `D:\dev\flutter\bin\flutter.bat test --no-pub -j 1 -r exp
 | **Widget (Shell)** | [test/app/responsive_shell_test.dart](file:///c:/Users/mushf/OneDrive/Desktop/pppppppp/test/app/responsive_shell_test.dart) | `5` | 320px, 412px, 800px, 1100px, 1440px shell breakpoints, Bangla toggle & simulated error recovery |
 | **Widget / Integration (RBAC & Dashboards)** | [test/app/roles_dashboards_reports_ui_test.dart](file:///c:/Users/mushf/OneDrive/Desktop/pppppppp/test/app/roles_dashboards_reports_ui_test.dart) | `4` | Owner Desktop multi-store & reports, 800x1280 Tablet Manager dashboard, Android & iOS Cashier hidden-route redirects |
 | **Widget / Integration (Sync)** | [test/app/sync_ui_test.dart](file:///c:/Users/mushf/OneDrive/Desktop/pppppppp/test/app/sync_ui_test.dart) | `1` | Live queue counts, offline policy feedback, conflict resolution UI across desktop & phone |
-| **TOTAL** | **All `20` Test Suites** | **`93`** | **93/93 Passed (`0` failed, `0` skipped)** |
+| **SUBTOTAL (Sequential Audit)** | **Baseline `20` Test Suites** | **`93`** | **93/93 Passed (`0` failed, `0` skipped)** |
+| **TOTAL (With Distribution Lifecycle Suite)** | **All `21` Test Suites (`+3` in `distribution_lifecycle_test.dart`)** | **`96`** | **96/96 Passed (`0` failed, `0` skipped)** |

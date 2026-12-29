@@ -40,10 +40,17 @@ class SignedLicenseEnvelope {
 /// Verifies offline commercial software licenses using Ed25519.
 class HishabLicenseVerifier {
   HishabLicenseVerifier({List<int>? vendorPublicKeyBytes})
-    : _publicKeyBytes = vendorPublicKeyBytes ?? defaultVendorPublicKeyBytes;
+    : _publicKeyBytes =
+          vendorPublicKeyBytes ?? resolveDefaultVendorPublicKeyBytes();
 
-  /// Placeholder production vendor Ed25519 public key (32 bytes).
-  /// Injected cleanly in tests/releases for cryptographic verification.
+  /// Compile-time override passed via:
+  /// `--dart-define=HISHABFLOW_VENDOR_PUBKEY_B64=<base64url-32-bytes>`
+  static const String _compileTimePublicKeyB64 = String.fromEnvironment(
+    'HISHABFLOW_VENDOR_PUBKEY_B64',
+  );
+
+  /// Fallback development verification key bytes (32 bytes) when
+  /// `HISHABFLOW_VENDOR_PUBKEY_B64` is not supplied at build time or via DI.
   static const List<int> defaultVendorPublicKeyBytes = <int>[
     0x48,
     0x69,
@@ -78,6 +85,25 @@ class HishabLicenseVerifier {
     0x32,
     0x36,
   ];
+
+  static bool get hasCompileTimeVendorKey =>
+      _compileTimePublicKeyB64.trim().isNotEmpty;
+
+  static List<int> resolveDefaultVendorPublicKeyBytes() {
+    final encoded = _compileTimePublicKeyB64.trim();
+    if (encoded.isEmpty) {
+      return defaultVendorPublicKeyBytes;
+    }
+    try {
+      final decoded = base64Url.decode(base64Url.normalize(encoded));
+      if (decoded.length == 32) {
+        return decoded;
+      }
+    } on FormatException {
+      // Fall back safely if malformed base64url is passed at build time.
+    }
+    return defaultVendorPublicKeyBytes;
+  }
 
   final List<int> _publicKeyBytes;
   final Ed25519 _ed25519 = Ed25519();
