@@ -1,0 +1,1906 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../core/design_system/design_system.dart';
+import '../../../core/domain/licensing_models.dart';
+import '../../../core/domain/rbac_permissions.dart';
+import '../../../core/domain/tenancy_models.dart';
+import '../../../core/domain/value_objects.dart';
+import '../../../core/l10n/app_localizations.dart';
+import '../../../core/responsive/hishab_breakpoints.dart';
+import '../../../core/security/audit_hash_chain.dart';
+import '../../../core/state/app_database_provider.dart';
+import '../../../core/state/app_session_provider.dart';
+
+enum _SettingsTab { business, staffRoles, audit, license }
+
+class SettingsWorkspaceScreen extends ConsumerStatefulWidget {
+  const SettingsWorkspaceScreen({super.key});
+
+  @override
+  ConsumerState<SettingsWorkspaceScreen> createState() =>
+      _SettingsWorkspaceScreenState();
+}
+
+class _SettingsWorkspaceScreenState
+    extends ConsumerState<SettingsWorkspaceScreen> {
+  _SettingsTab _activeTab = _SettingsTab.business;
+  bool _loading = false;
+  String? _error;
+
+  List<StoreEntity> _stores = const <StoreEntity>[];
+  List<DeviceEntity> _devices = const <DeviceEntity>[];
+  List<RoleEntity> _roles = const <RoleEntity>[];
+  List<StaffUserEntity> _staff = const <StaffUserEntity>[];
+  List<AuditLogEntity> _auditLogs = const <AuditLogEntity>[];
+  AuditChainVerificationResult? _auditVerification;
+  LicenseEvaluation? _licenseEval;
+  String? _loadedBusinessId;
+  bool _googleActionBusy = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final session = ref.read(appSessionProvider).activeSession;
+    if (session != null && _loadedBusinessId != session.business.id) {
+      _loadedBusinessId = session.business.id;
+      Future<void>.microtask(_loadAll);
+    }
+  }
+
+  List<_SettingsTab> _permittedTabs(AuthenticatedStaffSession session) {
+    final tabs = <_SettingsTab>[];
+    if (session.hasPermission(HishabPermission.businessSettingsManage) ||
+        session.hasPermission(HishabPermission.storeManage)) {
+      tabs.add(_SettingsTab.business);
+    }
+    if (session.hasPermission(HishabPermission.staffView) ||
+        session.hasPermission(HishabPermission.staffManage) ||
+        session.hasPermission(HishabPermission.roleManage)) {
+      tabs.add(_SettingsTab.staffRoles);
+    }
+    if (session.hasPermission(HishabPermission.auditView)) {
+      tabs.add(_SettingsTab.audit);
+    }
+    if (session.hasPermission(HishabPermission.licenseManage)) {
+      tabs.add(_SettingsTab.license);
+    }
+    return tabs;
+  }
+
+  Future<void> _loadAll() async {
+    final session = ref.read(appSessionProvider).activeSession;
+    if (session == null) {
+      return;
+    }
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+
+    try {
+      final repo = await ref.read(tenancyAuthRepositoryProvider.future);
+      final stores = await repo.listStores(session);
+      final devices = session.hasPermission(HishabPermission.storeManage)
+          ? await repo.listDevices(session)
+          : const <DeviceEntity>[];
+      final roles =
+          (session.hasPermission(HishabPermission.roleManage) ||
+              session.hasPermission(HishabPermission.staffView) ||
+              session.hasPermission(HishabPermission.staffManage))
+          ? await repo.listRoles(session)
+          : const <RoleEntity>[];
+      final staff = session.hasPermission(HishabPermission.staffView)
+          ? await repo.listStaffUsers(session)
+          : const <StaffUserEntity>[];
+      final audits = session.hasPermission(HishabPermission.auditView)
+          ? await repo.listAuditLogs(session, limit: 50)
+          : const <AuditLogEntity>[];
+      final license = await repo.evaluateBusinessLicense(session.business.id);
+
+      if (mounted) {
+        setState(() {
+          _stores = stores;
+          _devices = devices;
+          _roles = roles;
+          _staff = staff;
+          _auditLogs = audits;
+          _licenseEval = license;
+          _loading = false;
+        });
+      }
+    } on Object catch (err) {
+      if (mounted) {
+        setState(() {
+          _error = err.toString();
+          _loading = false;
+        });
+      }
+    }
+  }
+
+  Future<void> _openEditBusinessProfileModal(
+    AuthenticatedStaffSession session,
+  ) async {
+    final updated = await showHishabAdaptiveSheetOrDialog<bool>(
+      context: context,
+      title: AppLocalizations.of(context).actionEditBusinessProfile,
+      bodyBuilder: (_) =>
+          _EditBusinessProfileFormBody(ref: ref, business: session.business),
+    );
+    if ((updated ?? false) && mounted) {
+      await _loadAll();
+      if (mounted) {
+        showHishabSnackBar(context, message: 'Business profile updated.');
+      }
+    }
+  }
+
+  Future<void> _openEditDeviceModal(
+    AuthenticatedStaffSession session,
+    DeviceEntity device,
+  ) async {
+    if (_stores.isEmpty) {
+      return;
+    }
+    final updated = await showHishabAdaptiveSheetOrDialog<bool>(
+      context: context,
+      title: AppLocalizations.of(context).actionRenameDevice,
+      bodyBuilder: (_) => _EditDeviceFormBody(
+        ref: ref,
+        session: session,
+        device: device,
+        stores: _stores,
+      ),
+    );
+    if ((updated ?? false) && mounted) {
+      await ref.read(appSessionProvider.notifier).refreshSessionAndLicense();
+      await _loadAll();
+    }
+  }
+
+  Future<void> _connectGoogleFromSettings() async {
+    if (_googleActionBusy) {
+      return;
+    }
+    setState(() => _googleActionBusy = true);
+    try {
+      final notifier = ref.read(appSessionProvider.notifier);
+      final profile = await notifier.promptGoogleSignIn();
+      if (profile != null) {
+        await notifier.linkGoogleProfile(profile);
+        await _loadAll();
+        if (mounted) {
+          showHishabSnackBar(
+            context,
+            message: 'Linked Google account: ${profile.email}',
+          );
+        }
+      }
+    } on Object catch (err) {
+      if (mounted) {
+        showHishabSnackBar(context, message: err.toString(), isError: true);
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _googleActionBusy = false);
+      }
+    }
+  }
+
+  Future<void> _disconnectGoogleFromSettings() async {
+    if (_googleActionBusy) {
+      return;
+    }
+    setState(() => _googleActionBusy = true);
+    try {
+      await ref.read(appSessionProvider.notifier).unlinkGoogleAccount();
+      await _loadAll();
+    } on Object catch (err) {
+      if (mounted) {
+        showHishabSnackBar(context, message: err.toString(), isError: true);
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _googleActionBusy = false);
+      }
+    }
+  }
+
+  Future<void> _openAddStoreModal(AuthenticatedStaffSession session) async {
+    final created = await showHishabAdaptiveSheetOrDialog<bool>(
+      context: context,
+      title: AppLocalizations.of(context).actionAddStore,
+      bodyBuilder: (_) => _AddStoreFormBody(ref: ref, session: session),
+    );
+    if ((created ?? false) && mounted) {
+      await ref.read(appSessionProvider.notifier).refreshSessionAndLicense();
+      await _loadAll();
+    }
+  }
+
+  Future<void> _openAddStaffModal(AuthenticatedStaffSession session) async {
+    final assignableRoles = _roles
+        .where(
+          (r) =>
+              session.role.systemRole == SystemRoleCode.owner ||
+              r.code != SystemRoleCode.owner.code,
+        )
+        .toList();
+    if (assignableRoles.isEmpty || _stores.isEmpty) {
+      return;
+    }
+
+    final created = await showHishabAdaptiveSheetOrDialog<bool>(
+      context: context,
+      title: AppLocalizations.of(context).actionAddStaff,
+      bodyBuilder: (_) => _AddStaffFormBody(
+        ref: ref,
+        session: session,
+        assignableRoles: assignableRoles,
+        stores: _stores,
+      ),
+    );
+    if ((created ?? false) && mounted) {
+      await ref.read(appSessionProvider.notifier).refreshSessionAndLicense();
+      await _loadAll();
+    }
+  }
+
+  Future<void> _openCustomRoleModal(AuthenticatedStaffSession session) async {
+    final created = await showHishabAdaptiveSheetOrDialog<bool>(
+      context: context,
+      title: AppLocalizations.of(context).actionNewCustomRole,
+      subtitle: 'Starts from Cashier baseline. business.ownership.transfer is permanently excluded.',
+      bodyBuilder: (_) => _CustomRoleFormBody(ref: ref, session: session),
+    );
+    if ((created ?? false) && mounted) {
+      await _loadAll();
+    }
+  }
+
+  Future<void> _openLicenseModal(AuthenticatedStaffSession session) async {
+    final activated = await showHishabAdaptiveSheetOrDialog<bool>(
+      context: context,
+      title: AppLocalizations.of(context).actionActivateLicense,
+      subtitle: 'Paste your offline-verifiable Ed25519 HBFLIC1 token.',
+      bodyBuilder: (_) => _ActivateLicenseFormBody(ref: ref, session: session),
+    );
+    if ((activated ?? false) && mounted) {
+      await ref.read(appSessionProvider.notifier).refreshSessionAndLicense();
+      await _loadAll();
+      if (mounted) {
+        showHishabSnackBar(context, message: 'License activated cleanly.');
+      }
+    }
+  }
+
+  Future<void> _verifyAuditChain(AuthenticatedStaffSession session) async {
+    final repo = await ref.read(tenancyAuthRepositoryProvider.future);
+    final res = await repo.verifyDeviceAuditIntegrity(session);
+    if (mounted) {
+      setState(() => _auditVerification = res);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final session = ref.watch(appSessionProvider).activeSession;
+    final pad = HishabBreakpoints.pagePadding(
+      HishabBreakpoints.tierOf(context),
+    );
+
+    if (session == null) {
+      return const SizedBox.shrink();
+    }
+
+    final tabs = _permittedTabs(session);
+    if (tabs.isEmpty) {
+      return SingleChildScrollView(
+        padding: EdgeInsets.all(pad),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 600),
+            child: HishabErrorState(
+              title: l10n.accessDeniedTitle,
+              message: l10n.accessDeniedBody(
+                session.role.name,
+                HishabPermission.businessSettingsManage,
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    if (!tabs.contains(_activeTab)) {
+      _activeTab = tabs.first;
+    }
+
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(
+          maxWidth: HishabSizes.maxPageContentWidth,
+        ),
+        child: SingleChildScrollView(
+          padding: EdgeInsets.all(pad),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              HishabCard(
+                padding: const EdgeInsets.all(HishabSpacing.sm),
+                child: Wrap(
+                  spacing: HishabSpacing.xs,
+                  runSpacing: HishabSpacing.xs,
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Wrap(
+                      spacing: HishabSpacing.xs,
+                      runSpacing: HishabSpacing.xs,
+                      children: [
+                        for (final tab in tabs)
+                          ChoiceChip(
+                            label: Text(switch (tab) {
+                              _SettingsTab.business => l10n.settingsTabBusiness,
+                              _SettingsTab.staffRoles =>
+                                l10n.settingsTabStaffRoles,
+                              _SettingsTab.audit => l10n.settingsTabAudit,
+                              _SettingsTab.license => l10n.settingsTabLicense,
+                            }),
+                            selected: _activeTab == tab,
+                            selectedColor: context.hishabColors.primaryTint,
+                            onSelected: (_) => setState(() => _activeTab = tab),
+                          ),
+                      ],
+                    ),
+                    HishabSecondaryButton(
+                      label: 'Refresh',
+                      icon: LucideIcons.refreshCw,
+                      compact: true,
+                      onPressed: _loadAll,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: HishabSpacing.md),
+              if (_loading)
+                const HishabLoadingState(
+                  message: 'Loading local encrypted settings...',
+                )
+              else if (_error != null)
+                HishabErrorState(
+                  title: 'Failed to load settings',
+                  message: _error!,
+                  retryLabel: l10n.actionRetry,
+                  onRetry: _loadAll,
+                )
+              else
+                switch (_activeTab) {
+                  _SettingsTab.business => _buildBusinessTab(context, session),
+                  _SettingsTab.staffRoles => _buildStaffRolesTab(
+                    context,
+                    session,
+                  ),
+                  _SettingsTab.audit => _buildAuditTab(context, session),
+                  _SettingsTab.license => _buildLicenseTab(context, session),
+                },
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBusinessTab(
+    BuildContext context,
+    AuthenticatedStaffSession session,
+  ) {
+    final l10n = AppLocalizations.of(context);
+    final colors = context.hishabColors;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        HishabCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Wrap(
+                spacing: HishabSpacing.sm,
+                runSpacing: HishabSpacing.xs,
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(
+                    session.business.name,
+                    style: HishabTypography.sectionHeader,
+                  ),
+                  if (session.hasPermission(
+                    HishabPermission.businessSettingsManage,
+                  ))
+                    HishabSecondaryButton(
+                      label: l10n.actionEditBusinessProfile,
+                      icon: LucideIcons.pencil,
+                      compact: true,
+                      onPressed: () => _openEditBusinessProfileModal(session),
+                    ),
+                ],
+              ),
+              const SizedBox(height: HishabSpacing.xs),
+              Text(
+                'Deployment: ${session.business.deploymentMode.code} · '
+                'Currency: ${session.business.currencyCode} · '
+                'Language: ${session.business.defaultLocale.toUpperCase()}',
+                style: HishabTypography.captionMeta,
+              ),
+              if (session.business.phone != null ||
+                  session.business.email != null ||
+                  session.business.address != null) ...[
+                const SizedBox(height: HishabSpacing.xxs),
+                Text(
+                  [
+                    if (session.business.phone != null) session.business.phone!,
+                    if (session.business.email != null) session.business.email!,
+                    if (session.business.address != null)
+                      session.business.address!,
+                  ].join(' · '),
+                  style: HishabTypography.captionMeta,
+                ),
+              ],
+              const SizedBox(height: HishabSpacing.sm),
+              Wrap(
+                spacing: HishabSpacing.xs,
+                runSpacing: HishabSpacing.xs,
+                children: [
+                  for (final cat in BusinessCategory.values)
+                    FilterChip(
+                      label: Text(cat.displayName),
+                      selected: session.business.categories.contains(cat),
+                      selectedColor: colors.primaryTint,
+                      onSelected:
+                          session.hasPermission(
+                            HishabPermission.businessSettingsManage,
+                          )
+                          ? (selected) async {
+                              final updated = Set<BusinessCategory>.from(
+                                session.business.categories,
+                              );
+                              if (selected) {
+                                updated.add(cat);
+                              } else if (updated.length > 1) {
+                                updated.remove(cat);
+                              }
+                              final repo = await ref.read(
+                                tenancyAuthRepositoryProvider.future,
+                              );
+                              await repo.updateBusinessCategories(
+                                session: session,
+                                categories: updated.toList(),
+                              );
+                              await ref
+                                  .read(appSessionProvider.notifier)
+                                  .refreshSessionAndLicense();
+                              await _loadAll();
+                            }
+                          : null,
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: HishabSpacing.md),
+        HishabCard(
+          child: Wrap(
+            spacing: HishabSpacing.sm,
+            runSpacing: HishabSpacing.xs,
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.sectionConnectedGoogle,
+                    style: HishabTypography.sectionHeader,
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    session.staffUser.googleEmail ??
+                        'Not connected (Local-only authentication)',
+                    style: HishabTypography.captionMeta,
+                  ),
+                ],
+              ),
+              if (session.staffUser.googleEmail == null)
+                HishabSecondaryButton(
+                  label: l10n.actionConnectGoogle,
+                  icon: LucideIcons.userCheck,
+                  compact: true,
+                  isLoading: _googleActionBusy,
+                  onPressed: _connectGoogleFromSettings,
+                )
+              else
+                HishabSecondaryButton(
+                  label: l10n.actionDisconnect,
+                  icon: LucideIcons.unlink,
+                  compact: true,
+                  isLoading: _googleActionBusy,
+                  onPressed: _disconnectGoogleFromSettings,
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: HishabSpacing.md),
+        HishabCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Wrap(
+                spacing: HishabSpacing.sm,
+                runSpacing: HishabSpacing.sm,
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(
+                    'Stores / Branches (${_stores.length})',
+                    style: HishabTypography.sectionHeader,
+                  ),
+                  if (session.hasPermission(HishabPermission.storeManage))
+                    HishabPrimaryButton(
+                      label: l10n.actionAddStore,
+                      icon: LucideIcons.plus,
+                      compact: true,
+                      onPressed: () => _openAddStoreModal(session),
+                    ),
+                ],
+              ),
+              const SizedBox(height: HishabSpacing.sm),
+              for (int i = 0; i < _stores.length; i++) ...[
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    vertical: HishabSpacing.xs,
+                  ),
+                  child: Wrap(
+                    spacing: HishabSpacing.sm,
+                    runSpacing: HishabSpacing.xs,
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${_stores[i].name} (${_stores[i].code})',
+                            style: HishabTypography.bodyStrong,
+                          ),
+                          Text(
+                            'Stock mode: ${_stores[i].offlineStockMode.code}',
+                            style: HishabTypography.captionMeta,
+                          ),
+                        ],
+                      ),
+                      if (session.hasPermission(HishabPermission.storeManage))
+                        HishabSecondaryButton(
+                          label:
+                              _stores[i].offlineStockMode ==
+                                  OfflineStockMode.strict
+                              ? 'Switch to Allocated'
+                              : 'Switch to Strict',
+                          compact: true,
+                          onPressed: () async {
+                            final next =
+                                _stores[i].offlineStockMode ==
+                                    OfflineStockMode.strict
+                                ? OfflineStockMode.allocated
+                                : OfflineStockMode.strict;
+                            final repo = await ref.read(
+                              tenancyAuthRepositoryProvider.future,
+                            );
+                            await repo.updateStoreOfflineMode(
+                              session: session,
+                              storeId: _stores[i].id,
+                              mode: next,
+                            );
+                            await ref
+                                .read(appSessionProvider.notifier)
+                                .refreshSessionAndLicense();
+                            await _loadAll();
+                          },
+                        ),
+                    ],
+                  ),
+                ),
+                if (i < _stores.length - 1) const Divider(),
+              ],
+            ],
+          ),
+        ),
+        if (session.hasPermission(HishabPermission.storeManage)) ...[
+          const SizedBox(height: HishabSpacing.md),
+          HishabCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  '${l10n.sectionRegisteredDevices} (${_devices.length})',
+                  style: HishabTypography.sectionHeader,
+                ),
+                const SizedBox(height: HishabSpacing.sm),
+                for (int i = 0; i < _devices.length; i++) ...[
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: HishabSpacing.xs,
+                    ),
+                    child: Wrap(
+                      spacing: HishabSpacing.sm,
+                      runSpacing: HishabSpacing.xs,
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Wrap(
+                              spacing: HishabSpacing.xs,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              children: [
+                                Text(
+                                  _devices[i].deviceName,
+                                  style: HishabTypography.bodyStrong,
+                                ),
+                                if (_devices[i].id == session.device.id)
+                                  const HishabStatusBadge(
+                                    label: 'Current',
+                                    tone: HishabStatusTone.primary,
+                                  ),
+                                if (_devices[i].isRevoked)
+                                  const HishabStatusBadge(
+                                    label: 'Revoked',
+                                    tone: HishabStatusTone.error,
+                                  ),
+                              ],
+                            ),
+                            Text(
+                              'Platform: ${_devices[i].platform.code.toUpperCase()} · '
+                              'Store: ${_stores.where((s) => s.id == _devices[i].storeId).firstOrNull?.name ?? _devices[i].storeId}',
+                              style: HishabTypography.captionMeta,
+                            ),
+                          ],
+                        ),
+                        if (!_devices[i].isRevoked)
+                          Wrap(
+                            spacing: HishabSpacing.xs,
+                            children: [
+                              HishabSecondaryButton(
+                                label: l10n.actionRenameDevice,
+                                compact: true,
+                                onPressed: () =>
+                                    _openEditDeviceModal(session, _devices[i]),
+                              ),
+                              if (_devices[i].id != session.device.id)
+                                HishabSecondaryButton(
+                                  label: l10n.actionRevokeDevice,
+                                  compact: true,
+                                  onPressed: () async {
+                                    final confirmed = await showHishabConfirmDialog(
+                                      context: context,
+                                      title: 'Revoke Device?',
+                                      message:
+                                          'Block "${_devices[i].deviceName}" from signing in to this business?',
+                                      confirmLabel: l10n.actionRevokeDevice,
+                                      cancelLabel: l10n.actionCancel,
+                                      destructive: true,
+                                    );
+                                    if (confirmed) {
+                                      final repo = await ref.read(
+                                        tenancyAuthRepositoryProvider.future,
+                                      );
+                                      await repo.revokeDevice(
+                                        session: session,
+                                        targetDeviceId: _devices[i].id,
+                                      );
+                                      await _loadAll();
+                                    }
+                                  },
+                                ),
+                            ],
+                          ),
+                      ],
+                    ),
+                  ),
+                  if (i < _devices.length - 1) const Divider(),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildStaffRolesTab(
+    BuildContext context,
+    AuthenticatedStaffSession session,
+  ) {
+    final l10n = AppLocalizations.of(context);
+    final rolesById = <String, RoleEntity>{for (final r in _roles) r.id: r};
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        HishabCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Wrap(
+                spacing: HishabSpacing.sm,
+                runSpacing: HishabSpacing.sm,
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(
+                    'Staff Members (${_staff.length})',
+                    style: HishabTypography.sectionHeader,
+                  ),
+                  if (session.hasPermission(HishabPermission.staffManage))
+                    HishabPrimaryButton(
+                      label: l10n.actionAddStaff,
+                      icon: LucideIcons.plus,
+                      compact: true,
+                      onPressed: () => _openAddStaffModal(session),
+                    ),
+                ],
+              ),
+              const SizedBox(height: HishabSpacing.sm),
+              HishabDataTable<StaffUserEntity>(
+                items: _staff,
+                mobileCardTitle: (u) => u.fullName,
+                emptyTitle: 'No staff found',
+                emptyMessage: 'Add staff members to grant scoped POS access.',
+                columns: [
+                  HishabColumn<StaffUserEntity>(
+                    label: 'Name',
+                    flex: 3,
+                    cellBuilder: (_, u) => Text(
+                      u.fullName,
+                      style: HishabTypography.bodyCompact.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  HishabColumn<StaffUserEntity>(
+                    label: 'Username',
+                    flex: 2,
+                    cellBuilder: (_, u) =>
+                        Text(u.username, style: HishabTypography.bodyCompact),
+                  ),
+                  HishabColumn<StaffUserEntity>(
+                    label: 'Role',
+                    flex: 2,
+                    cellBuilder: (_, u) => HishabStatusBadge(
+                      label: rolesById[u.roleId]?.name ?? 'Role',
+                      tone: HishabStatusTone.primary,
+                    ),
+                  ),
+                  HishabColumn<StaffUserEntity>(
+                    label: 'PIN',
+                    flex: 2,
+                    cellBuilder: (_, u) => HishabStatusBadge(
+                      label: u.hasPin ? 'Enabled' : 'None',
+                      tone: u.hasPin
+                          ? HishabStatusTone.success
+                          : HishabStatusTone.neutral,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: HishabSpacing.md),
+        HishabCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Wrap(
+                spacing: HishabSpacing.sm,
+                runSpacing: HishabSpacing.sm,
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(
+                    'Roles & Capabilities (${_roles.length})',
+                    style: HishabTypography.sectionHeader,
+                  ),
+                  if (session.hasPermission(HishabPermission.roleManage))
+                    HishabSecondaryButton(
+                      label: l10n.actionNewCustomRole,
+                      icon: LucideIcons.plus,
+                      compact: true,
+                      onPressed: () => _openCustomRoleModal(session),
+                    ),
+                ],
+              ),
+              const SizedBox(height: HishabSpacing.sm),
+              for (int i = 0; i < _roles.length; i++) ...[
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    vertical: HishabSpacing.xs,
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              _roles[i].name,
+                              style: HishabTypography.bodyStrong,
+                            ),
+                            Text(
+                              '${_roles[i].permissions.length} permissions · ${_roles[i].isSystem ? 'System role' : 'Custom role'}',
+                              style: HishabTypography.captionMeta,
+                            ),
+                          ],
+                        ),
+                      ),
+                      HishabStatusBadge(
+                        label: '${_roles[i].permissions.length} caps',
+                        tone: HishabStatusTone.neutral,
+                      ),
+                    ],
+                  ),
+                ),
+                if (i < _roles.length - 1) const Divider(),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildAuditTab(
+    BuildContext context,
+    AuthenticatedStaffSession session,
+  ) {
+    final l10n = AppLocalizations.of(context);
+    final verification = _auditVerification;
+
+    return HishabCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Wrap(
+            spacing: HishabSpacing.sm,
+            runSpacing: HishabSpacing.sm,
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                'Hash-Chained Audit Log (${_auditLogs.length})',
+                style: HishabTypography.sectionHeader,
+              ),
+              HishabPrimaryButton(
+                label: l10n.actionVerifyAuditChain,
+                icon: LucideIcons.shieldCheck,
+                compact: true,
+                onPressed: () => _verifyAuditChain(session),
+              ),
+            ],
+          ),
+          if (verification != null) ...[
+            const SizedBox(height: HishabSpacing.sm),
+            HishabStatusBadge(
+              label: verification.isValid
+                  ? 'Integrity verified (${verification.checkedCount} chained records)'
+                  : 'TAMPER DETECTED: ${verification.failureReason}',
+              tone: verification.isValid
+                  ? HishabStatusTone.success
+                  : HishabStatusTone.error,
+              icon: verification.isValid
+                  ? LucideIcons.circleCheck
+                  : LucideIcons.triangleAlert,
+            ),
+          ],
+          const SizedBox(height: HishabSpacing.sm),
+          HishabDataTable<AuditLogEntity>(
+            items: _auditLogs,
+            mobileCardTitle: (a) => a.actionCode,
+            emptyTitle: 'No audit events',
+            emptyMessage: 'Audit events appear as actions are recorded.',
+            columns: [
+              HishabColumn<AuditLogEntity>(
+                label: 'Action',
+                flex: 3,
+                cellBuilder: (_, a) => Text(
+                  a.actionCode,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: HishabTypography.bodyCompact.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              HishabColumn<AuditLogEntity>(
+                label: 'Entity',
+                flex: 2,
+                cellBuilder: (_, a) =>
+                    Text(a.entityType, style: HishabTypography.bodyCompact),
+              ),
+              HishabColumn<AuditLogEntity>(
+                label: 'Time (UTC)',
+                flex: 2,
+                cellBuilder: (_, a) => Text(
+                  DateFormat('MM-dd HH:mm:ss').format(
+                    DateTime.fromMillisecondsSinceEpoch(
+                      a.createdAtMs,
+                      isUtc: true,
+                    ),
+                  ),
+                  style: HishabTypography.numericCell,
+                ),
+              ),
+              HishabColumn<AuditLogEntity>(
+                label: 'Chain Hash',
+                flex: 2,
+                cellBuilder: (_, a) => Text(
+                  a.entryHash.substring(0, 12),
+                  style: HishabTypography.numericCell,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildLicenseTab(
+    BuildContext context,
+    AuthenticatedStaffSession session,
+  ) {
+    final l10n = AppLocalizations.of(context);
+    final eval = _licenseEval;
+
+    return HishabCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            spacing: HishabSpacing.sm,
+            runSpacing: HishabSpacing.sm,
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                'Commercial Software License',
+                style: HishabTypography.sectionHeader,
+              ),
+              HishabPrimaryButton(
+                label: l10n.actionActivateLicense,
+                icon: LucideIcons.shieldCheck,
+                compact: true,
+                onPressed: () => _openLicenseModal(session),
+              ),
+            ],
+          ),
+          const SizedBox(height: HishabSpacing.md),
+          if (eval != null) ...[
+            HishabStatusBadge(
+              label:
+                  '${eval.claims.tier.displayName} · ${eval.status.name.toUpperCase()}',
+              tone: eval.isOperationalWriteAllowed
+                  ? HishabStatusTone.success
+                  : HishabStatusTone.warning,
+            ),
+            const SizedBox(height: HishabSpacing.sm),
+            Text(
+              'Bound Business ID: ${eval.claims.businessId}',
+              style: HishabTypography.bodyCompact,
+            ),
+            Text(
+              'Limits: ${eval.claims.maxStores} store(s), ${eval.claims.maxDevices} device(s)',
+              style: HishabTypography.bodyCompact,
+            ),
+            const SizedBox(height: HishabSpacing.sm),
+            Text(
+              'Data Ownership Guarantee: Reading records, reports, and exporting backups remain permanently accessible offline regardless of license expiry.',
+              style: HishabTypography.captionMeta,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _AddStoreFormBody extends StatefulWidget {
+  const _AddStoreFormBody({required this.ref, required this.session});
+
+  final WidgetRef ref;
+  final AuthenticatedStaffSession session;
+
+  @override
+  State<_AddStoreFormBody> createState() => _AddStoreFormBodyState();
+}
+
+class _AddStoreFormBodyState extends State<_AddStoreFormBody> {
+  final _formKey = GlobalKey<FormState>();
+  final _nameCtrl = TextEditingController();
+  final _codeCtrl = TextEditingController();
+  final _addrCtrl = TextEditingController();
+  OfflineStockMode _stockMode = OfflineStockMode.strict;
+  bool _submitting = false;
+  String? _modalErr;
+
+  @override
+  void dispose() {
+    _nameCtrl.dispose();
+    _codeCtrl.dispose();
+    _addrCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (!(_formKey.currentState?.validate() ?? false)) {
+      return;
+    }
+    setState(() {
+      _submitting = true;
+      _modalErr = null;
+    });
+    try {
+      final repo = await widget.ref.read(tenancyAuthRepositoryProvider.future);
+      await repo.createStore(
+        session: widget.session,
+        name: _nameCtrl.text,
+        code: _codeCtrl.text,
+        address: _addrCtrl.text,
+        offlineStockMode: _stockMode,
+      );
+      if (mounted) {
+        Navigator.of(context).pop(true);
+      }
+    } on Object catch (e) {
+      if (mounted) {
+        setState(() {
+          _submitting = false;
+          _modalErr = e.toString();
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Form(
+      key: _formKey,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (_modalErr != null) ...[
+            Text(
+              _modalErr!,
+              style: HishabTypography.bodyCompact.copyWith(
+                color: context.hishabColors.error,
+              ),
+            ),
+            const SizedBox(height: HishabSpacing.xs),
+          ],
+          HishabTextField(
+            label: 'Store Name',
+            controller: _nameCtrl,
+            validator: HishabValidators.requiredText('Store name required'),
+          ),
+          const SizedBox(height: HishabSpacing.sm),
+          HishabTextField(
+            label: 'Branch Code',
+            hintText: 'e.g. UTR-02',
+            controller: _codeCtrl,
+            validator: HishabValidators.skuCode(),
+          ),
+          const SizedBox(height: HishabSpacing.sm),
+          HishabTextField(label: 'Address (Optional)', controller: _addrCtrl),
+          const SizedBox(height: HishabSpacing.sm),
+          HishabDropdownField<OfflineStockMode>(
+            label: 'Offline Stock Policy',
+            value: _stockMode,
+            items: const [
+              DropdownMenuItem(
+                value: OfflineStockMode.strict,
+                child: Text('Strict Stock Mode'),
+              ),
+              DropdownMenuItem(
+                value: OfflineStockMode.allocated,
+                child: Text('Allocated Offline Stock Mode'),
+              ),
+            ],
+            onChanged: (v) {
+              if (v != null) {
+                setState(() => _stockMode = v);
+              }
+            },
+          ),
+          const SizedBox(height: HishabSpacing.md),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              HishabSecondaryButton(
+                label: 'Cancel',
+                onPressed: () => Navigator.of(context).pop(false),
+              ),
+              const SizedBox(width: HishabSpacing.xs),
+              HishabPrimaryButton(
+                label: 'Create Store',
+                isLoading: _submitting,
+                onPressed: _submit,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _AddStaffFormBody extends StatefulWidget {
+  const _AddStaffFormBody({
+    required this.ref,
+    required this.session,
+    required this.assignableRoles,
+    required this.stores,
+  });
+
+  final WidgetRef ref;
+  final AuthenticatedStaffSession session;
+  final List<RoleEntity> assignableRoles;
+  final List<StoreEntity> stores;
+
+  @override
+  State<_AddStaffFormBody> createState() => _AddStaffFormBodyState();
+}
+
+class _AddStaffFormBodyState extends State<_AddStaffFormBody> {
+  final _formKey = GlobalKey<FormState>();
+  final _nameCtrl = TextEditingController();
+  final _userCtrl = TextEditingController();
+  final _passCtrl = TextEditingController();
+  final _pinCtrl = TextEditingController();
+  late String _selectedRoleId;
+  late String _selectedStoreId;
+  bool _submitting = false;
+  String? _modalErr;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedRoleId = widget.assignableRoles
+        .firstWhere(
+          (r) => r.code == SystemRoleCode.cashier.code,
+          orElse: () => widget.assignableRoles.first,
+        )
+        .id;
+    _selectedStoreId = widget.session.activeStore.id;
+  }
+
+  @override
+  void dispose() {
+    _nameCtrl.dispose();
+    _userCtrl.dispose();
+    _passCtrl.dispose();
+    _pinCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (!(_formKey.currentState?.validate() ?? false)) {
+      return;
+    }
+    setState(() {
+      _submitting = true;
+      _modalErr = null;
+    });
+    try {
+      final repo = await widget.ref.read(tenancyAuthRepositoryProvider.future);
+      await repo.createStaffUser(
+        session: widget.session,
+        fullName: _nameCtrl.text,
+        username: _userCtrl.text,
+        password: _passCtrl.text,
+        pin: _pinCtrl.text.trim(),
+        roleId: _selectedRoleId,
+        storeIds: <String>[_selectedStoreId],
+      );
+      if (mounted) {
+        Navigator.of(context).pop(true);
+      }
+    } on Object catch (e) {
+      if (mounted) {
+        setState(() {
+          _submitting = false;
+          _modalErr = e.toString();
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Form(
+      key: _formKey,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (_modalErr != null) ...[
+            Text(
+              _modalErr!,
+              style: HishabTypography.bodyCompact.copyWith(
+                color: context.hishabColors.error,
+              ),
+            ),
+            const SizedBox(height: HishabSpacing.xs),
+          ],
+          HishabTextField(
+            label: 'Full Name',
+            controller: _nameCtrl,
+            validator: HishabValidators.requiredText('Full name is required'),
+          ),
+          const SizedBox(height: HishabSpacing.sm),
+          HishabTextField(
+            label: 'Username',
+            controller: _userCtrl,
+            validator: HishabValidators.minLength(3, 'Minimum 3 characters'),
+          ),
+          const SizedBox(height: HishabSpacing.sm),
+          TextFormField(
+            controller: _passCtrl,
+            obscureText: true,
+            validator: HishabValidators.minLength(6, 'Minimum 6 characters'),
+            decoration: const InputDecoration(labelText: 'Password'),
+          ),
+          const SizedBox(height: HishabSpacing.sm),
+          HishabTextField(
+            label: 'Fast POS PIN (4–6 digits, optional)',
+            controller: _pinCtrl,
+            keyboardType: TextInputType.number,
+            tabularNumbers: true,
+          ),
+          const SizedBox(height: HishabSpacing.sm),
+          HishabDropdownField<String>(
+            label: 'Role',
+            value: _selectedRoleId,
+            items: [
+              for (final r in widget.assignableRoles)
+                DropdownMenuItem(value: r.id, child: Text(r.name)),
+            ],
+            onChanged: (v) {
+              if (v != null) {
+                setState(() => _selectedRoleId = v);
+              }
+            },
+          ),
+          const SizedBox(height: HishabSpacing.sm),
+          HishabDropdownField<String>(
+            label: 'Assigned Store',
+            value: _selectedStoreId,
+            items: [
+              for (final s in widget.stores)
+                DropdownMenuItem(value: s.id, child: Text(s.name)),
+            ],
+            onChanged: (v) {
+              if (v != null) {
+                setState(() => _selectedStoreId = v);
+              }
+            },
+          ),
+          const SizedBox(height: HishabSpacing.md),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              HishabSecondaryButton(
+                label: 'Cancel',
+                onPressed: () => Navigator.of(context).pop(false),
+              ),
+              const SizedBox(width: HishabSpacing.xs),
+              HishabPrimaryButton(
+                label: 'Save Staff',
+                isLoading: _submitting,
+                onPressed: _submit,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CustomRoleFormBody extends StatefulWidget {
+  const _CustomRoleFormBody({required this.ref, required this.session});
+
+  final WidgetRef ref;
+  final AuthenticatedStaffSession session;
+
+  @override
+  State<_CustomRoleFormBody> createState() => _CustomRoleFormBodyState();
+}
+
+class _CustomRoleFormBodyState extends State<_CustomRoleFormBody> {
+  final _formKey = GlobalKey<FormState>();
+  final _nameCtrl = TextEditingController();
+  final Set<String> _selectedPerms = Set<String>.from(
+    RolePermissionDefaults.cashierPermissions,
+  );
+  bool _submitting = false;
+  String? _modalErr;
+
+  @override
+  void dispose() {
+    _nameCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (!(_formKey.currentState?.validate() ?? false)) {
+      return;
+    }
+    setState(() {
+      _submitting = true;
+      _modalErr = null;
+    });
+    try {
+      final repo = await widget.ref.read(tenancyAuthRepositoryProvider.future);
+      await repo.createCustomRole(
+        session: widget.session,
+        name: _nameCtrl.text,
+        permissions: _selectedPerms,
+      );
+      if (mounted) {
+        Navigator.of(context).pop(true);
+      }
+    } on Object catch (e) {
+      if (mounted) {
+        setState(() {
+          _submitting = false;
+          _modalErr = e.toString();
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Form(
+      key: _formKey,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (_modalErr != null) ...[
+            Text(
+              _modalErr!,
+              style: HishabTypography.bodyCompact.copyWith(
+                color: context.hishabColors.error,
+              ),
+            ),
+            const SizedBox(height: HishabSpacing.xs),
+          ],
+          HishabTextField(
+            label: 'Custom Role Name',
+            hintText: 'e.g. Floor Supervisor',
+            controller: _nameCtrl,
+            validator: HishabValidators.requiredText('Role name required'),
+          ),
+          const SizedBox(height: HishabSpacing.sm),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxHeight: 260),
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  for (final perm in HishabPermission.all)
+                    if (perm != HishabPermission.businessOwnershipTransfer)
+                      CheckboxListTile(
+                        dense: true,
+                        contentPadding: EdgeInsets.zero,
+                        value: _selectedPerms.contains(perm),
+                        title: Text(perm, style: HishabTypography.bodyCompact),
+                        onChanged: (checked) {
+                          setState(() {
+                            if (checked ?? false) {
+                              _selectedPerms.add(perm);
+                            } else {
+                              _selectedPerms.remove(perm);
+                            }
+                          });
+                        },
+                      ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: HishabSpacing.md),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              HishabSecondaryButton(
+                label: 'Cancel',
+                onPressed: () => Navigator.of(context).pop(false),
+              ),
+              const SizedBox(width: HishabSpacing.xs),
+              HishabPrimaryButton(
+                label: 'Create Role',
+                isLoading: _submitting,
+                onPressed: _submit,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ActivateLicenseFormBody extends StatefulWidget {
+  const _ActivateLicenseFormBody({required this.ref, required this.session});
+
+  final WidgetRef ref;
+  final AuthenticatedStaffSession session;
+
+  @override
+  State<_ActivateLicenseFormBody> createState() =>
+      _ActivateLicenseFormBodyState();
+}
+
+class _ActivateLicenseFormBodyState extends State<_ActivateLicenseFormBody> {
+  final _formKey = GlobalKey<FormState>();
+  final _tokenCtrl = TextEditingController();
+  bool _submitting = false;
+  String? _modalErr;
+
+  @override
+  void dispose() {
+    _tokenCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (!(_formKey.currentState?.validate() ?? false)) {
+      return;
+    }
+    setState(() {
+      _submitting = true;
+      _modalErr = null;
+    });
+    try {
+      final repo = await widget.ref.read(tenancyAuthRepositoryProvider.future);
+      await repo.activateLicenseToken(
+        session: widget.session,
+        tokenString: _tokenCtrl.text,
+      );
+      if (mounted) {
+        Navigator.of(context).pop(true);
+      }
+    } on Object catch (e) {
+      if (mounted) {
+        setState(() {
+          _submitting = false;
+          _modalErr = e.toString();
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Form(
+      key: _formKey,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (_modalErr != null) ...[
+            Text(
+              _modalErr!,
+              style: HishabTypography.bodyCompact.copyWith(
+                color: context.hishabColors.error,
+              ),
+            ),
+            const SizedBox(height: HishabSpacing.xs),
+          ],
+          HishabTextField(
+            label: 'Signed License Key',
+            hintText: 'HBFLIC1.<payload>.<signature>',
+            controller: _tokenCtrl,
+            maxLines: 3,
+            validator: HishabValidators.requiredText('License key is required'),
+          ),
+          const SizedBox(height: HishabSpacing.md),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              HishabSecondaryButton(
+                label: 'Cancel',
+                onPressed: () => Navigator.of(context).pop(false),
+              ),
+              const SizedBox(width: HishabSpacing.xs),
+              HishabPrimaryButton(
+                label: 'Verify & Activate',
+                icon: LucideIcons.shieldCheck,
+                isLoading: _submitting,
+                onPressed: _submit,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _EditBusinessProfileFormBody extends StatefulWidget {
+  const _EditBusinessProfileFormBody({
+    required this.ref,
+    required this.business,
+  });
+
+  final WidgetRef ref;
+  final BusinessEntity business;
+
+  @override
+  State<_EditBusinessProfileFormBody> createState() =>
+      _EditBusinessProfileFormBodyState();
+}
+
+class _EditBusinessProfileFormBodyState
+    extends State<_EditBusinessProfileFormBody> {
+  final _formKey = GlobalKey<FormState>();
+  late final TextEditingController _nameCtrl;
+  late final TextEditingController _legalCtrl;
+  late final TextEditingController _binCtrl;
+  late final TextEditingController _phoneCtrl;
+  late final TextEditingController _emailCtrl;
+  late final TextEditingController _addrCtrl;
+  late Set<BusinessCategory> _categories;
+  late String _currencyCode;
+  late String _localeCode;
+  bool _submitting = false;
+  String? _modalErr;
+
+  @override
+  void initState() {
+    super.initState();
+    _nameCtrl = TextEditingController(text: widget.business.name);
+    _legalCtrl = TextEditingController(text: widget.business.legalName ?? '');
+    _binCtrl = TextEditingController(text: widget.business.binVatNumber ?? '');
+    _phoneCtrl = TextEditingController(text: widget.business.phone ?? '');
+    _emailCtrl = TextEditingController(text: widget.business.email ?? '');
+    _addrCtrl = TextEditingController(text: widget.business.address ?? '');
+    _categories = Set<BusinessCategory>.from(widget.business.categories);
+    _currencyCode = widget.business.currencyCode;
+    _localeCode = widget.business.defaultLocale;
+  }
+
+  @override
+  void dispose() {
+    _nameCtrl.dispose();
+    _legalCtrl.dispose();
+    _binCtrl.dispose();
+    _phoneCtrl.dispose();
+    _emailCtrl.dispose();
+    _addrCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (!(_formKey.currentState?.validate() ?? false)) {
+      return;
+    }
+    setState(() {
+      _submitting = true;
+      _modalErr = null;
+    });
+    try {
+      await widget.ref
+          .read(appSessionProvider.notifier)
+          .updateBusinessProfile(
+            name: _nameCtrl.text,
+            legalName: _legalCtrl.text,
+            binVatNumber: _binCtrl.text,
+            phone: _phoneCtrl.text,
+            email: _emailCtrl.text,
+            address: _addrCtrl.text,
+            categories: _categories.toList(),
+            currencyCode: _currencyCode,
+            defaultLocale: _localeCode,
+          );
+      if (mounted) {
+        Navigator.of(context).pop(true);
+      }
+    } on Object catch (e) {
+      if (mounted) {
+        setState(() {
+          _submitting = false;
+          _modalErr = e.toString();
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Form(
+      key: _formKey,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (_modalErr != null) ...[
+            Text(
+              _modalErr!,
+              style: HishabTypography.bodyCompact.copyWith(
+                color: context.hishabColors.error,
+              ),
+            ),
+            const SizedBox(height: HishabSpacing.xs),
+          ],
+          HishabTextField(
+            label: l10n.fieldBusinessName,
+            controller: _nameCtrl,
+            validator: HishabValidators.requiredText(
+              'Business name is required',
+            ),
+          ),
+          const SizedBox(height: HishabSpacing.xs),
+          HishabTextField(label: l10n.fieldLegalName, controller: _legalCtrl),
+          const SizedBox(height: HishabSpacing.xs),
+          HishabTextField(
+            label: l10n.fieldBinNumber,
+            controller: _binCtrl,
+            tabularNumbers: true,
+          ),
+          const SizedBox(height: HishabSpacing.xs),
+          HishabTextField(
+            label: l10n.fieldBusinessPhoneOptional,
+            controller: _phoneCtrl,
+            keyboardType: TextInputType.phone,
+            tabularNumbers: true,
+          ),
+          const SizedBox(height: HishabSpacing.xs),
+          HishabTextField(
+            label: l10n.fieldBusinessEmailOptional,
+            controller: _emailCtrl,
+            keyboardType: TextInputType.emailAddress,
+          ),
+          const SizedBox(height: HishabSpacing.xs),
+          HishabTextField(
+            label: l10n.fieldBusinessAddressOptional,
+            controller: _addrCtrl,
+          ),
+          const SizedBox(height: HishabSpacing.xs),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final currencyField = HishabDropdownField<String>(
+                label: l10n.fieldCurrency,
+                value: _currencyCode,
+                items: [
+                  for (final c in RegionalCurrency.values)
+                    DropdownMenuItem<String>(
+                      value: c.code,
+                      child: Text(c.code, overflow: TextOverflow.ellipsis),
+                    ),
+                ],
+                onChanged: (v) {
+                  if (v != null) {
+                    setState(() => _currencyCode = v);
+                  }
+                },
+              );
+              final localeField = HishabDropdownField<String>(
+                label: l10n.fieldLanguage,
+                value: _localeCode == 'bn' ? 'bn' : 'en',
+                items: [
+                  DropdownMenuItem<String>(
+                    value: 'en',
+                    child: Text(l10n.languageEnglish),
+                  ),
+                  DropdownMenuItem<String>(
+                    value: 'bn',
+                    child: Text(l10n.languageBangla),
+                  ),
+                ],
+                onChanged: (v) {
+                  if (v != null) {
+                    setState(() => _localeCode = v);
+                  }
+                },
+              );
+              if (constraints.maxWidth >= 340) {
+                return Row(
+                  children: [
+                    Expanded(child: currencyField),
+                    const SizedBox(width: HishabSpacing.xs),
+                    Expanded(child: localeField),
+                  ],
+                );
+              }
+              return Column(
+                children: [
+                  currencyField,
+                  const SizedBox(height: HishabSpacing.xs),
+                  localeField,
+                ],
+              );
+            },
+          ),
+          const SizedBox(height: HishabSpacing.xs),
+          Wrap(
+            spacing: HishabSpacing.xs,
+            runSpacing: HishabSpacing.xs,
+            children: [
+              for (final cat in BusinessCategory.values)
+                FilterChip(
+                  label: Text(cat.displayName),
+                  selected: _categories.contains(cat),
+                  onSelected: (selected) {
+                    setState(() {
+                      if (selected) {
+                        _categories.add(cat);
+                      } else if (_categories.length > 1) {
+                        _categories.remove(cat);
+                      }
+                    });
+                  },
+                ),
+            ],
+          ),
+          const SizedBox(height: HishabSpacing.md),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              HishabSecondaryButton(
+                label: 'Cancel',
+                onPressed: () => Navigator.of(context).pop(false),
+              ),
+              const SizedBox(width: HishabSpacing.xs),
+              HishabPrimaryButton(
+                label: 'Save Changes',
+                isLoading: _submitting,
+                onPressed: _submit,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _EditDeviceFormBody extends StatefulWidget {
+  const _EditDeviceFormBody({
+    required this.ref,
+    required this.session,
+    required this.device,
+    required this.stores,
+  });
+
+  final WidgetRef ref;
+  final AuthenticatedStaffSession session;
+  final DeviceEntity device;
+  final List<StoreEntity> stores;
+
+  @override
+  State<_EditDeviceFormBody> createState() => _EditDeviceFormBodyState();
+}
+
+class _EditDeviceFormBodyState extends State<_EditDeviceFormBody> {
+  final _formKey = GlobalKey<FormState>();
+  late final TextEditingController _nameCtrl;
+  late String _storeId;
+  bool _submitting = false;
+  String? _modalErr;
+
+  @override
+  void initState() {
+    super.initState();
+    _nameCtrl = TextEditingController(text: widget.device.deviceName);
+    _storeId = widget.stores.any((s) => s.id == widget.device.storeId)
+        ? widget.device.storeId
+        : widget.stores.first.id;
+  }
+
+  @override
+  void dispose() {
+    _nameCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (!(_formKey.currentState?.validate() ?? false)) {
+      return;
+    }
+    setState(() {
+      _submitting = true;
+      _modalErr = null;
+    });
+    try {
+      final repo = await widget.ref.read(tenancyAuthRepositoryProvider.future);
+      await repo.registerOrUpdateDevice(
+        session: widget.session,
+        deviceId: widget.device.id,
+        deviceName: _nameCtrl.text,
+        storeId: _storeId,
+      );
+      if (mounted) {
+        Navigator.of(context).pop(true);
+      }
+    } on Object catch (e) {
+      if (mounted) {
+        setState(() {
+          _submitting = false;
+          _modalErr = e.toString();
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Form(
+      key: _formKey,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (_modalErr != null) ...[
+            Text(
+              _modalErr!,
+              style: HishabTypography.bodyCompact.copyWith(
+                color: context.hishabColors.error,
+              ),
+            ),
+            const SizedBox(height: HishabSpacing.xs),
+          ],
+          HishabTextField(
+            label: 'Terminal / Device Name',
+            controller: _nameCtrl,
+            validator: HishabValidators.requiredText('Device name is required'),
+          ),
+          const SizedBox(height: HishabSpacing.sm),
+          HishabDropdownField<String>(
+            label: 'Assigned Store',
+            value: _storeId,
+            items: [
+              for (final s in widget.stores)
+                DropdownMenuItem(value: s.id, child: Text(s.name)),
+            ],
+            onChanged: (v) {
+              if (v != null) {
+                setState(() => _storeId = v);
+              }
+            },
+          ),
+          const SizedBox(height: HishabSpacing.md),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              HishabSecondaryButton(
+                label: 'Cancel',
+                onPressed: () => Navigator.of(context).pop(false),
+              ),
+              const SizedBox(width: HishabSpacing.xs),
+              HishabPrimaryButton(
+                label: 'Save Device',
+                isLoading: _submitting,
+                onPressed: _submit,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
