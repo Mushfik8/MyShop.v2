@@ -8,8 +8,9 @@ import '../../features/auth/presentation/business_onboarding_screen.dart';
 import '../../features/auth/presentation/staff_login_screen.dart';
 import '../../features/dashboard/presentation/dashboard_screen.dart';
 import '../../features/inventory/presentation/inventory_workspace_screen.dart';
-import '../../features/placeholders/presentation/foundation_placeholder_screen.dart';
+import '../../features/parties/presentation/parties_finance_workspace_screen.dart';
 import '../../features/pos/presentation/pos_workspace_screen.dart';
+import '../../features/reports/presentation/reports_finance_workspace_screen.dart';
 import '../../features/settings/presentation/settings_workspace_screen.dart';
 import '../shell/hishab_app_shell.dart';
 import 'app_routes.dart';
@@ -133,9 +134,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: <RouteBase>[
               GoRoute(
                 path: AppRoutes.parties,
-                builder: (context, state) => const FoundationPlaceholderScreen(
-                  section: FoundationSection.parties,
-                ),
+                builder: (context, state) =>
+                    const PartiesFinanceWorkspaceScreen(),
               ),
             ],
           ),
@@ -143,9 +143,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: <RouteBase>[
               GoRoute(
                 path: AppRoutes.reports,
-                builder: (context, state) => const FoundationPlaceholderScreen(
-                  section: FoundationSection.reports,
-                ),
+                builder: (context, state) =>
+                    const ReportsFinanceWorkspaceScreen(),
               ),
             ],
           ),

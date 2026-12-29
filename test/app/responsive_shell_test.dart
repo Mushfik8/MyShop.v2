@@ -215,7 +215,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Reports'));
       await tester.pumpAndSettle();
-      expect(find.text('Reports — Foundation Ready'), findsOneWidget);
+      expect(find.text('Reports & Financial Statements'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

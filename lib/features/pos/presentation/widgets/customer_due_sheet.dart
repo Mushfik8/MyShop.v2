@@ -247,6 +247,12 @@ class _CustomerLedgerBodyState extends State<_CustomerLedgerBody> {
   final _notesCtrl = TextEditingController();
   PosPaymentMethod _method = PosPaymentMethod.cash;
   String _idempKey = const Uuid().v7();
+  final _adjAmtCtrl = TextEditingController();
+  final _adjReasonCtrl = TextEditingController();
+  bool _adjIncreaseDue = false;
+  bool _adjusting = false;
+  bool _showAdjustBox = false;
+  String _adjIdempKey = const Uuid().v7();
 
   @override
   void initState() {
@@ -262,6 +268,8 @@ class _CustomerLedgerBodyState extends State<_CustomerLedgerBody> {
   void dispose() {
     _amountCtrl.dispose();
     _notesCtrl.dispose();
+    _adjAmtCtrl.dispose();
+    _adjReasonCtrl.dispose();
     super.dispose();
   }
 
@@ -353,6 +361,9 @@ class _CustomerLedgerBodyState extends State<_CustomerLedgerBody> {
     );
     final canCollect = widget.session.hasPermission(
       HishabPermission.customerDueCollect,
+    );
+    final canAdjust = widget.session.hasPermission(
+      HishabPermission.customerLedgerAdjust,
     );
 
     return Column(
@@ -457,6 +468,122 @@ class _CustomerLedgerBodyState extends State<_CustomerLedgerBody> {
               ),
             ],
           ),
+        ],
+        if (canAdjust) ...[
+          const SizedBox(height: HishabSpacing.sm),
+          Row(
+            children: [
+              TextButton.icon(
+                onPressed: () =>
+                    setState(() => _showAdjustBox = !_showAdjustBox),
+                icon: Icon(
+                  _showAdjustBox
+                      ? LucideIcons.chevronUp
+                      : LucideIcons.slidersHorizontal,
+                  size: 16,
+                ),
+                label: Text(
+                  _showAdjustBox
+                      ? 'Hide Manual Ledger Adjustment'
+                      : 'Manual Ledger Adjustment (Write-off / Correction)',
+                ),
+              ),
+            ],
+          ),
+          if (_showAdjustBox) ...[
+            const SizedBox(height: HishabSpacing.xs),
+            Wrap(
+              spacing: HishabSpacing.sm,
+              runSpacing: HishabSpacing.sm,
+              crossAxisAlignment: WrapCrossAlignment.end,
+              children: [
+                SizedBox(
+                  width: 230,
+                  child: HishabDropdownField<bool>(
+                    label: 'Adjustment Direction',
+                    value: _adjIncreaseDue,
+                    items: const [
+                      DropdownMenuItem(
+                        value: false,
+                        child: Text('Reduce Due (Credit / Write-off)'),
+                      ),
+                      DropdownMenuItem(
+                        value: true,
+                        child: Text('Increase Due (Debit / Charge)'),
+                      ),
+                    ],
+                    onChanged: (v) {
+                      if (v != null) setState(() => _adjIncreaseDue = v);
+                    },
+                  ),
+                ),
+                SizedBox(
+                  width: 140,
+                  child: HishabCurrencyField(
+                    label: 'Amount (${curr.symbol})',
+                    controller: _adjAmtCtrl,
+                  ),
+                ),
+                SizedBox(
+                  width: 180,
+                  child: HishabTextField(
+                    label: 'Reason (Required)',
+                    controller: _adjReasonCtrl,
+                  ),
+                ),
+                HishabSecondaryButton(
+                  label: 'Post Adjustment',
+                  isLoading: _adjusting,
+                  onPressed: () async {
+                    final amt = UnitConversionCalculator.parseMoneyToPaisa(
+                      _adjAmtCtrl.text,
+                    );
+                    if (amt <= 0 || _adjReasonCtrl.text.trim().isEmpty) {
+                      setState(
+                        () => _error =
+                            'Enter positive amount and adjustment reason.',
+                      );
+                      return;
+                    }
+                    setState(() {
+                      _adjusting = true;
+                      _error = null;
+                    });
+                    try {
+                      final repo = await widget.ref.read(
+                        posRepositoryProvider.future,
+                      );
+                      await repo.adjustCustomerLedger(
+                        session: widget.session,
+                        customerId: _customer.id,
+                        deltaPaisa: _adjIncreaseDue ? amt : -amt,
+                        reason: _adjReasonCtrl.text,
+                        idempotencyKey: _adjIdempKey,
+                      );
+                      _changed = true;
+                      _adjIdempKey = const Uuid().v7();
+                      _adjAmtCtrl.clear();
+                      _adjReasonCtrl.clear();
+                      await _load();
+                      if (mounted) {
+                        setState(() {
+                          _adjusting = false;
+                          _showAdjustBox = false;
+                        });
+                      }
+                    } on Object catch (e) {
+                      if (mounted) {
+                        setState(() {
+                          _adjusting = false;
+                          _error = e.toString();
+                        });
+                      }
+                    }
+                  },
+                ),
+              ],
+            ),
+          ],
         ],
         const SizedBox(height: HishabSpacing.md),
         Text('Ledger Entries', style: HishabTypography.bodyStrong),

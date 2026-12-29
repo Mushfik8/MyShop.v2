@@ -740,6 +740,250 @@ class HeldCarts extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+class SupplierLedgerEntries extends Table {
+  TextColumn get id => text()();
+  TextColumn get businessId => text().references(Businesses, #id)();
+  TextColumn get storeId => text().nullable().references(Stores, #id)();
+  TextColumn get supplierId => text().references(ProductSuppliers, #id)();
+  TextColumn get entryType => text()();
+  IntColumn get amountPaisa => integer()();
+  IntColumn get balanceAfterPaisa => integer()();
+  TextColumn get referenceType => text().nullable()();
+  TextColumn get referenceId => text().nullable()();
+  TextColumn get paymentMethod => text().nullable()();
+  TextColumn get notes => text().nullable()();
+  BoolColumn get paidFromCashDrawer =>
+      boolean().withDefault(const Constant(false))();
+  TextColumn get shiftId => text().nullable()();
+  TextColumn get actorUserId => text()();
+  TextColumn get idempotencyKey => text().nullable()();
+  IntColumn get createdAt => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+class Purchases extends Table {
+  TextColumn get id => text()();
+  TextColumn get businessId => text().references(Businesses, #id)();
+  TextColumn get storeId => text().references(Stores, #id)();
+  TextColumn get supplierId => text().references(ProductSuppliers, #id)();
+  TextColumn get deviceId => text()();
+  TextColumn get shiftId => text().nullable().references(CashShifts, #id)();
+  TextColumn get purchaseNumber => text()();
+  TextColumn get supplierInvoiceNo => text().nullable()();
+  TextColumn get status => text().withDefault(const Constant('received'))();
+  IntColumn get subtotalPaisa => integer()();
+  IntColumn get discountPaisa => integer().withDefault(const Constant(0))();
+  IntColumn get taxPaisa => integer().withDefault(const Constant(0))();
+  IntColumn get totalPaisa => integer()();
+  IntColumn get paidPaisa => integer().withDefault(const Constant(0))();
+  IntColumn get duePaisa => integer().withDefault(const Constant(0))();
+  TextColumn get receivedByUserId => text()();
+  TextColumn get notes => text().nullable()();
+  TextColumn get idempotencyKey => text()();
+  IntColumn get purchasedAt => integer()();
+  TextColumn get syncState =>
+      text().withDefault(const Constant('local_only'))();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+
+  @override
+  List<Set<Column<Object>>> get uniqueKeys => [
+    {businessId, purchaseNumber},
+    {businessId, idempotencyKey},
+  ];
+}
+
+class PurchaseItems extends Table {
+  TextColumn get id => text()();
+  TextColumn get businessId => text().references(Businesses, #id)();
+  TextColumn get purchaseId => text().references(Purchases, #id)();
+  TextColumn get productId => text().references(Products, #id)();
+  TextColumn get variantId => text().references(ProductVariants, #id)();
+  TextColumn get batchId => text().nullable().references(ProductBatches, #id)();
+  TextColumn get batchNumber => text().nullable()();
+  IntColumn get expiryDate => integer().nullable()();
+  TextColumn get unitId => text().nullable().references(MeasureUnits, #id)();
+  TextColumn get unitSymbolSnapshot =>
+      text().withDefault(const Constant('pcs'))();
+  TextColumn get productNameSnapshot => text()();
+  TextColumn get variantNameSnapshot =>
+      text().withDefault(const Constant('Default'))();
+  IntColumn get qtyScaled => integer()();
+  IntColumn get baseQtyScaled => integer()();
+  IntColumn get unitMultiplierScaled =>
+      integer().withDefault(const Constant(10000))();
+  IntColumn get unitCostPaisa => integer()();
+  IntColumn get discountPaisa => integer().withDefault(const Constant(0))();
+  IntColumn get taxRateBps => integer().withDefault(const Constant(0))();
+  IntColumn get taxPaisa => integer().withDefault(const Constant(0))();
+  IntColumn get lineTotalPaisa => integer()();
+  IntColumn get returnedQtyScaled => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+class PurchasePayments extends Table {
+  TextColumn get id => text()();
+  TextColumn get businessId => text().references(Businesses, #id)();
+  TextColumn get purchaseId => text().references(Purchases, #id)();
+  TextColumn get supplierId => text().references(ProductSuppliers, #id)();
+  TextColumn get paymentMethod => text()();
+  IntColumn get amountPaisa => integer()();
+  TextColumn get transactionRef => text().nullable()();
+  BoolColumn get paidFromCashDrawer =>
+      boolean().withDefault(const Constant(false))();
+  TextColumn get shiftId => text().nullable()();
+  TextColumn get notes => text().nullable()();
+  TextColumn get actorUserId => text()();
+  TextColumn get idempotencyKey => text()();
+  IntColumn get paidAt => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+
+  @override
+  List<Set<Column<Object>>> get uniqueKeys => [
+    {businessId, idempotencyKey},
+  ];
+}
+
+class PurchaseReturns extends Table {
+  TextColumn get id => text()();
+  TextColumn get businessId => text().references(Businesses, #id)();
+  TextColumn get storeId => text().references(Stores, #id)();
+  TextColumn get deviceId => text()();
+  TextColumn get purchaseId => text().references(Purchases, #id)();
+  TextColumn get supplierId => text().references(ProductSuppliers, #id)();
+  TextColumn get shiftId => text().nullable().references(CashShifts, #id)();
+  TextColumn get returnNumber => text()();
+  IntColumn get totalRefundPaisa => integer()();
+  TextColumn get settlementMethod => text()();
+  BoolColumn get paidToCashDrawer =>
+      boolean().withDefault(const Constant(false))();
+  TextColumn get reason => text()();
+  TextColumn get actorUserId => text()();
+  TextColumn get idempotencyKey => text()();
+  IntColumn get createdAt => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+
+  @override
+  List<Set<Column<Object>>> get uniqueKeys => [
+    {businessId, returnNumber},
+    {businessId, idempotencyKey},
+  ];
+}
+
+class PurchaseReturnItems extends Table {
+  TextColumn get id => text()();
+  TextColumn get businessId => text().references(Businesses, #id)();
+  TextColumn get purchaseReturnId => text().references(PurchaseReturns, #id)();
+  TextColumn get purchaseItemId => text().references(PurchaseItems, #id)();
+  TextColumn get variantId => text()();
+  TextColumn get batchId => text().nullable()();
+  IntColumn get qtyScaled => integer()();
+  IntColumn get baseQtyScaled => integer()();
+  IntColumn get refundAmountPaisa => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+class ExpenseCategories extends Table {
+  TextColumn get id => text()();
+  TextColumn get businessId => text().references(Businesses, #id)();
+  TextColumn get name => text()();
+  BoolColumn get isSystemDefault =>
+      boolean().withDefault(const Constant(false))();
+  IntColumn get createdAt => integer()();
+  IntColumn get deletedAt => integer().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+class Expenses extends Table {
+  TextColumn get id => text()();
+  TextColumn get businessId => text().references(Businesses, #id)();
+  TextColumn get storeId => text().references(Stores, #id)();
+  TextColumn get deviceId => text()();
+  TextColumn get shiftId => text().nullable().references(CashShifts, #id)();
+  TextColumn get categoryId => text().references(ExpenseCategories, #id)();
+  TextColumn get title => text()();
+  IntColumn get amountPaisa => integer()();
+  TextColumn get paymentMethod => text()();
+  BoolColumn get paidFromCashDrawer =>
+      boolean().withDefault(const Constant(false))();
+  TextColumn get receiptNote => text().nullable()();
+  TextColumn get recordedByUserId => text()();
+  BoolColumn get isReversed => boolean().withDefault(const Constant(false))();
+  TextColumn get reversedByUserId => text().nullable()();
+  TextColumn get reversedReason => text().nullable()();
+  TextColumn get idempotencyKey => text()();
+  IntColumn get incurredAt => integer()();
+  TextColumn get syncState =>
+      text().withDefault(const Constant('local_only'))();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+
+  @override
+  List<Set<Column<Object>>> get uniqueKeys => [
+    {businessId, idempotencyKey},
+  ];
+}
+
+class StockAudits extends Table {
+  TextColumn get id => text()();
+  TextColumn get businessId => text().references(Businesses, #id)();
+  TextColumn get storeId => text().references(Stores, #id)();
+  TextColumn get deviceId => text()();
+  TextColumn get auditNumber => text()();
+  TextColumn get status => text().withDefault(const Constant('posted'))();
+  TextColumn get notes => text().nullable()();
+  IntColumn get totalVarianceQtyScaled =>
+      integer().withDefault(const Constant(0))();
+  IntColumn get totalVarianceCostPaisa =>
+      integer().withDefault(const Constant(0))();
+  TextColumn get conductedByUserId => text()();
+  TextColumn get idempotencyKey => text()();
+  IntColumn get createdAt => integer()();
+  IntColumn get postedAt => integer().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+
+  @override
+  List<Set<Column<Object>>> get uniqueKeys => [
+    {businessId, auditNumber},
+    {businessId, idempotencyKey},
+  ];
+}
+
+class StockAuditItems extends Table {
+  TextColumn get id => text()();
+  TextColumn get businessId => text().references(Businesses, #id)();
+  TextColumn get stockAuditId => text().references(StockAudits, #id)();
+  TextColumn get productId => text().references(Products, #id)();
+  TextColumn get variantId => text().references(ProductVariants, #id)();
+  TextColumn get batchId => text().nullable()();
+  TextColumn get batchNumber => text().nullable()();
+  IntColumn get systemQtyScaled => integer()();
+  IntColumn get countedQtyScaled => integer()();
+  IntColumn get varianceQtyScaled => integer()();
+  IntColumn get unitCostPaisa => integer().withDefault(const Constant(0))();
+  IntColumn get varianceCostPaisa => integer().withDefault(const Constant(0))();
+  TextColumn get notes => text().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
 @DriftDatabase(
   tables: <Type>[
     Businesses,
@@ -777,6 +1021,16 @@ class HeldCarts extends Table {
     SaleReturns,
     SaleReturnItems,
     HeldCarts,
+    SupplierLedgerEntries,
+    Purchases,
+    PurchaseItems,
+    PurchasePayments,
+    PurchaseReturns,
+    PurchaseReturnItems,
+    ExpenseCategories,
+    Expenses,
+    StockAudits,
+    StockAuditItems,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -823,7 +1077,28 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
+
+  Future<void> _createFinanceIndexes() async {
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_supplier_ledger_sup ON supplier_ledger_entries (business_id, supplier_id, created_at DESC);',
+    );
+    await customStatement(
+      'CREATE UNIQUE INDEX IF NOT EXISTS idx_supplier_ledger_idemp ON supplier_ledger_entries (business_id, idempotency_key) WHERE idempotency_key IS NOT NULL;',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_purchases_store_date ON purchases (business_id, store_id, purchased_at DESC);',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_purchase_items_pur ON purchase_items (purchase_id);',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_expenses_store_date ON expenses (business_id, store_id, incurred_at DESC);',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_stock_audits_store ON stock_audits (business_id, store_id, created_at DESC);',
+    );
+  }
 
   Future<void> _createPosIndexes() async {
     await customStatement(
@@ -897,6 +1172,7 @@ class AppDatabase extends _$AppDatabase {
       );
       await _createCatalogInventoryIndexes();
       await _createPosIndexes();
+      await _createFinanceIndexes();
     },
     onUpgrade: (Migrator m, int from, int to) async {
       if (from < 2) {
@@ -982,6 +1258,19 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(saleReturnItems);
         await m.createTable(heldCarts);
         await _createPosIndexes();
+      }
+      if (from < 5) {
+        await m.createTable(supplierLedgerEntries);
+        await m.createTable(purchases);
+        await m.createTable(purchaseItems);
+        await m.createTable(purchasePayments);
+        await m.createTable(purchaseReturns);
+        await m.createTable(purchaseReturnItems);
+        await m.createTable(expenseCategories);
+        await m.createTable(expenses);
+        await m.createTable(stockAudits);
+        await m.createTable(stockAuditItems);
+        await _createFinanceIndexes();
       }
     },
     beforeOpen: (OpeningDetails details) async {

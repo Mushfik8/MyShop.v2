@@ -26157,6 +26157,8699 @@ class HeldCartsCompanion extends UpdateCompanion<HeldCart> {
   }
 }
 
+class $SupplierLedgerEntriesTable extends SupplierLedgerEntries
+    with TableInfo<$SupplierLedgerEntriesTable, SupplierLedgerEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SupplierLedgerEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _businessIdMeta = const VerificationMeta(
+    'businessId',
+  );
+  @override
+  late final GeneratedColumn<String> businessId = GeneratedColumn<String>(
+    'business_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES businesses (id)',
+    ),
+  );
+  static const VerificationMeta _storeIdMeta = const VerificationMeta(
+    'storeId',
+  );
+  @override
+  late final GeneratedColumn<String> storeId = GeneratedColumn<String>(
+    'store_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES stores (id)',
+    ),
+  );
+  static const VerificationMeta _supplierIdMeta = const VerificationMeta(
+    'supplierId',
+  );
+  @override
+  late final GeneratedColumn<String> supplierId = GeneratedColumn<String>(
+    'supplier_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES product_suppliers (id)',
+    ),
+  );
+  static const VerificationMeta _entryTypeMeta = const VerificationMeta(
+    'entryType',
+  );
+  @override
+  late final GeneratedColumn<String> entryType = GeneratedColumn<String>(
+    'entry_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _amountPaisaMeta = const VerificationMeta(
+    'amountPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> amountPaisa = GeneratedColumn<int>(
+    'amount_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _balanceAfterPaisaMeta = const VerificationMeta(
+    'balanceAfterPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> balanceAfterPaisa = GeneratedColumn<int>(
+    'balance_after_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _referenceTypeMeta = const VerificationMeta(
+    'referenceType',
+  );
+  @override
+  late final GeneratedColumn<String> referenceType = GeneratedColumn<String>(
+    'reference_type',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _referenceIdMeta = const VerificationMeta(
+    'referenceId',
+  );
+  @override
+  late final GeneratedColumn<String> referenceId = GeneratedColumn<String>(
+    'reference_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _paymentMethodMeta = const VerificationMeta(
+    'paymentMethod',
+  );
+  @override
+  late final GeneratedColumn<String> paymentMethod = GeneratedColumn<String>(
+    'payment_method',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _paidFromCashDrawerMeta =
+      const VerificationMeta('paidFromCashDrawer');
+  @override
+  late final GeneratedColumn<bool> paidFromCashDrawer = GeneratedColumn<bool>(
+    'paid_from_cash_drawer',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("paid_from_cash_drawer" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _shiftIdMeta = const VerificationMeta(
+    'shiftId',
+  );
+  @override
+  late final GeneratedColumn<String> shiftId = GeneratedColumn<String>(
+    'shift_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _actorUserIdMeta = const VerificationMeta(
+    'actorUserId',
+  );
+  @override
+  late final GeneratedColumn<String> actorUserId = GeneratedColumn<String>(
+    'actor_user_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _idempotencyKeyMeta = const VerificationMeta(
+    'idempotencyKey',
+  );
+  @override
+  late final GeneratedColumn<String> idempotencyKey = GeneratedColumn<String>(
+    'idempotency_key',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    businessId,
+    storeId,
+    supplierId,
+    entryType,
+    amountPaisa,
+    balanceAfterPaisa,
+    referenceType,
+    referenceId,
+    paymentMethod,
+    notes,
+    paidFromCashDrawer,
+    shiftId,
+    actorUserId,
+    idempotencyKey,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'supplier_ledger_entries';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SupplierLedgerEntry> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('business_id')) {
+      context.handle(
+        _businessIdMeta,
+        businessId.isAcceptableOrUnknown(data['business_id']!, _businessIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_businessIdMeta);
+    }
+    if (data.containsKey('store_id')) {
+      context.handle(
+        _storeIdMeta,
+        storeId.isAcceptableOrUnknown(data['store_id']!, _storeIdMeta),
+      );
+    }
+    if (data.containsKey('supplier_id')) {
+      context.handle(
+        _supplierIdMeta,
+        supplierId.isAcceptableOrUnknown(data['supplier_id']!, _supplierIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_supplierIdMeta);
+    }
+    if (data.containsKey('entry_type')) {
+      context.handle(
+        _entryTypeMeta,
+        entryType.isAcceptableOrUnknown(data['entry_type']!, _entryTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entryTypeMeta);
+    }
+    if (data.containsKey('amount_paisa')) {
+      context.handle(
+        _amountPaisaMeta,
+        amountPaisa.isAcceptableOrUnknown(
+          data['amount_paisa']!,
+          _amountPaisaMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_amountPaisaMeta);
+    }
+    if (data.containsKey('balance_after_paisa')) {
+      context.handle(
+        _balanceAfterPaisaMeta,
+        balanceAfterPaisa.isAcceptableOrUnknown(
+          data['balance_after_paisa']!,
+          _balanceAfterPaisaMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_balanceAfterPaisaMeta);
+    }
+    if (data.containsKey('reference_type')) {
+      context.handle(
+        _referenceTypeMeta,
+        referenceType.isAcceptableOrUnknown(
+          data['reference_type']!,
+          _referenceTypeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('reference_id')) {
+      context.handle(
+        _referenceIdMeta,
+        referenceId.isAcceptableOrUnknown(
+          data['reference_id']!,
+          _referenceIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('payment_method')) {
+      context.handle(
+        _paymentMethodMeta,
+        paymentMethod.isAcceptableOrUnknown(
+          data['payment_method']!,
+          _paymentMethodMeta,
+        ),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('paid_from_cash_drawer')) {
+      context.handle(
+        _paidFromCashDrawerMeta,
+        paidFromCashDrawer.isAcceptableOrUnknown(
+          data['paid_from_cash_drawer']!,
+          _paidFromCashDrawerMeta,
+        ),
+      );
+    }
+    if (data.containsKey('shift_id')) {
+      context.handle(
+        _shiftIdMeta,
+        shiftId.isAcceptableOrUnknown(data['shift_id']!, _shiftIdMeta),
+      );
+    }
+    if (data.containsKey('actor_user_id')) {
+      context.handle(
+        _actorUserIdMeta,
+        actorUserId.isAcceptableOrUnknown(
+          data['actor_user_id']!,
+          _actorUserIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_actorUserIdMeta);
+    }
+    if (data.containsKey('idempotency_key')) {
+      context.handle(
+        _idempotencyKeyMeta,
+        idempotencyKey.isAcceptableOrUnknown(
+          data['idempotency_key']!,
+          _idempotencyKeyMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SupplierLedgerEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SupplierLedgerEntry(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      businessId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}business_id'],
+      )!,
+      storeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}store_id'],
+      ),
+      supplierId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}supplier_id'],
+      )!,
+      entryType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entry_type'],
+      )!,
+      amountPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}amount_paisa'],
+      )!,
+      balanceAfterPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}balance_after_paisa'],
+      )!,
+      referenceType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reference_type'],
+      ),
+      referenceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reference_id'],
+      ),
+      paymentMethod: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payment_method'],
+      ),
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+      paidFromCashDrawer: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}paid_from_cash_drawer'],
+      )!,
+      shiftId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}shift_id'],
+      ),
+      actorUserId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}actor_user_id'],
+      )!,
+      idempotencyKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}idempotency_key'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $SupplierLedgerEntriesTable createAlias(String alias) {
+    return $SupplierLedgerEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class SupplierLedgerEntry extends DataClass
+    implements Insertable<SupplierLedgerEntry> {
+  final String id;
+  final String businessId;
+  final String? storeId;
+  final String supplierId;
+  final String entryType;
+  final int amountPaisa;
+  final int balanceAfterPaisa;
+  final String? referenceType;
+  final String? referenceId;
+  final String? paymentMethod;
+  final String? notes;
+  final bool paidFromCashDrawer;
+  final String? shiftId;
+  final String actorUserId;
+  final String? idempotencyKey;
+  final int createdAt;
+  const SupplierLedgerEntry({
+    required this.id,
+    required this.businessId,
+    this.storeId,
+    required this.supplierId,
+    required this.entryType,
+    required this.amountPaisa,
+    required this.balanceAfterPaisa,
+    this.referenceType,
+    this.referenceId,
+    this.paymentMethod,
+    this.notes,
+    required this.paidFromCashDrawer,
+    this.shiftId,
+    required this.actorUserId,
+    this.idempotencyKey,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['business_id'] = Variable<String>(businessId);
+    if (!nullToAbsent || storeId != null) {
+      map['store_id'] = Variable<String>(storeId);
+    }
+    map['supplier_id'] = Variable<String>(supplierId);
+    map['entry_type'] = Variable<String>(entryType);
+    map['amount_paisa'] = Variable<int>(amountPaisa);
+    map['balance_after_paisa'] = Variable<int>(balanceAfterPaisa);
+    if (!nullToAbsent || referenceType != null) {
+      map['reference_type'] = Variable<String>(referenceType);
+    }
+    if (!nullToAbsent || referenceId != null) {
+      map['reference_id'] = Variable<String>(referenceId);
+    }
+    if (!nullToAbsent || paymentMethod != null) {
+      map['payment_method'] = Variable<String>(paymentMethod);
+    }
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    map['paid_from_cash_drawer'] = Variable<bool>(paidFromCashDrawer);
+    if (!nullToAbsent || shiftId != null) {
+      map['shift_id'] = Variable<String>(shiftId);
+    }
+    map['actor_user_id'] = Variable<String>(actorUserId);
+    if (!nullToAbsent || idempotencyKey != null) {
+      map['idempotency_key'] = Variable<String>(idempotencyKey);
+    }
+    map['created_at'] = Variable<int>(createdAt);
+    return map;
+  }
+
+  SupplierLedgerEntriesCompanion toCompanion(bool nullToAbsent) {
+    return SupplierLedgerEntriesCompanion(
+      id: Value(id),
+      businessId: Value(businessId),
+      storeId: storeId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(storeId),
+      supplierId: Value(supplierId),
+      entryType: Value(entryType),
+      amountPaisa: Value(amountPaisa),
+      balanceAfterPaisa: Value(balanceAfterPaisa),
+      referenceType: referenceType == null && nullToAbsent
+          ? const Value.absent()
+          : Value(referenceType),
+      referenceId: referenceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(referenceId),
+      paymentMethod: paymentMethod == null && nullToAbsent
+          ? const Value.absent()
+          : Value(paymentMethod),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+      paidFromCashDrawer: Value(paidFromCashDrawer),
+      shiftId: shiftId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(shiftId),
+      actorUserId: Value(actorUserId),
+      idempotencyKey: idempotencyKey == null && nullToAbsent
+          ? const Value.absent()
+          : Value(idempotencyKey),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory SupplierLedgerEntry.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SupplierLedgerEntry(
+      id: serializer.fromJson<String>(json['id']),
+      businessId: serializer.fromJson<String>(json['businessId']),
+      storeId: serializer.fromJson<String?>(json['storeId']),
+      supplierId: serializer.fromJson<String>(json['supplierId']),
+      entryType: serializer.fromJson<String>(json['entryType']),
+      amountPaisa: serializer.fromJson<int>(json['amountPaisa']),
+      balanceAfterPaisa: serializer.fromJson<int>(json['balanceAfterPaisa']),
+      referenceType: serializer.fromJson<String?>(json['referenceType']),
+      referenceId: serializer.fromJson<String?>(json['referenceId']),
+      paymentMethod: serializer.fromJson<String?>(json['paymentMethod']),
+      notes: serializer.fromJson<String?>(json['notes']),
+      paidFromCashDrawer: serializer.fromJson<bool>(json['paidFromCashDrawer']),
+      shiftId: serializer.fromJson<String?>(json['shiftId']),
+      actorUserId: serializer.fromJson<String>(json['actorUserId']),
+      idempotencyKey: serializer.fromJson<String?>(json['idempotencyKey']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'businessId': serializer.toJson<String>(businessId),
+      'storeId': serializer.toJson<String?>(storeId),
+      'supplierId': serializer.toJson<String>(supplierId),
+      'entryType': serializer.toJson<String>(entryType),
+      'amountPaisa': serializer.toJson<int>(amountPaisa),
+      'balanceAfterPaisa': serializer.toJson<int>(balanceAfterPaisa),
+      'referenceType': serializer.toJson<String?>(referenceType),
+      'referenceId': serializer.toJson<String?>(referenceId),
+      'paymentMethod': serializer.toJson<String?>(paymentMethod),
+      'notes': serializer.toJson<String?>(notes),
+      'paidFromCashDrawer': serializer.toJson<bool>(paidFromCashDrawer),
+      'shiftId': serializer.toJson<String?>(shiftId),
+      'actorUserId': serializer.toJson<String>(actorUserId),
+      'idempotencyKey': serializer.toJson<String?>(idempotencyKey),
+      'createdAt': serializer.toJson<int>(createdAt),
+    };
+  }
+
+  SupplierLedgerEntry copyWith({
+    String? id,
+    String? businessId,
+    Value<String?> storeId = const Value.absent(),
+    String? supplierId,
+    String? entryType,
+    int? amountPaisa,
+    int? balanceAfterPaisa,
+    Value<String?> referenceType = const Value.absent(),
+    Value<String?> referenceId = const Value.absent(),
+    Value<String?> paymentMethod = const Value.absent(),
+    Value<String?> notes = const Value.absent(),
+    bool? paidFromCashDrawer,
+    Value<String?> shiftId = const Value.absent(),
+    String? actorUserId,
+    Value<String?> idempotencyKey = const Value.absent(),
+    int? createdAt,
+  }) => SupplierLedgerEntry(
+    id: id ?? this.id,
+    businessId: businessId ?? this.businessId,
+    storeId: storeId.present ? storeId.value : this.storeId,
+    supplierId: supplierId ?? this.supplierId,
+    entryType: entryType ?? this.entryType,
+    amountPaisa: amountPaisa ?? this.amountPaisa,
+    balanceAfterPaisa: balanceAfterPaisa ?? this.balanceAfterPaisa,
+    referenceType: referenceType.present
+        ? referenceType.value
+        : this.referenceType,
+    referenceId: referenceId.present ? referenceId.value : this.referenceId,
+    paymentMethod: paymentMethod.present
+        ? paymentMethod.value
+        : this.paymentMethod,
+    notes: notes.present ? notes.value : this.notes,
+    paidFromCashDrawer: paidFromCashDrawer ?? this.paidFromCashDrawer,
+    shiftId: shiftId.present ? shiftId.value : this.shiftId,
+    actorUserId: actorUserId ?? this.actorUserId,
+    idempotencyKey: idempotencyKey.present
+        ? idempotencyKey.value
+        : this.idempotencyKey,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  SupplierLedgerEntry copyWithCompanion(SupplierLedgerEntriesCompanion data) {
+    return SupplierLedgerEntry(
+      id: data.id.present ? data.id.value : this.id,
+      businessId: data.businessId.present
+          ? data.businessId.value
+          : this.businessId,
+      storeId: data.storeId.present ? data.storeId.value : this.storeId,
+      supplierId: data.supplierId.present
+          ? data.supplierId.value
+          : this.supplierId,
+      entryType: data.entryType.present ? data.entryType.value : this.entryType,
+      amountPaisa: data.amountPaisa.present
+          ? data.amountPaisa.value
+          : this.amountPaisa,
+      balanceAfterPaisa: data.balanceAfterPaisa.present
+          ? data.balanceAfterPaisa.value
+          : this.balanceAfterPaisa,
+      referenceType: data.referenceType.present
+          ? data.referenceType.value
+          : this.referenceType,
+      referenceId: data.referenceId.present
+          ? data.referenceId.value
+          : this.referenceId,
+      paymentMethod: data.paymentMethod.present
+          ? data.paymentMethod.value
+          : this.paymentMethod,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      paidFromCashDrawer: data.paidFromCashDrawer.present
+          ? data.paidFromCashDrawer.value
+          : this.paidFromCashDrawer,
+      shiftId: data.shiftId.present ? data.shiftId.value : this.shiftId,
+      actorUserId: data.actorUserId.present
+          ? data.actorUserId.value
+          : this.actorUserId,
+      idempotencyKey: data.idempotencyKey.present
+          ? data.idempotencyKey.value
+          : this.idempotencyKey,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SupplierLedgerEntry(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('storeId: $storeId, ')
+          ..write('supplierId: $supplierId, ')
+          ..write('entryType: $entryType, ')
+          ..write('amountPaisa: $amountPaisa, ')
+          ..write('balanceAfterPaisa: $balanceAfterPaisa, ')
+          ..write('referenceType: $referenceType, ')
+          ..write('referenceId: $referenceId, ')
+          ..write('paymentMethod: $paymentMethod, ')
+          ..write('notes: $notes, ')
+          ..write('paidFromCashDrawer: $paidFromCashDrawer, ')
+          ..write('shiftId: $shiftId, ')
+          ..write('actorUserId: $actorUserId, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    businessId,
+    storeId,
+    supplierId,
+    entryType,
+    amountPaisa,
+    balanceAfterPaisa,
+    referenceType,
+    referenceId,
+    paymentMethod,
+    notes,
+    paidFromCashDrawer,
+    shiftId,
+    actorUserId,
+    idempotencyKey,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SupplierLedgerEntry &&
+          other.id == this.id &&
+          other.businessId == this.businessId &&
+          other.storeId == this.storeId &&
+          other.supplierId == this.supplierId &&
+          other.entryType == this.entryType &&
+          other.amountPaisa == this.amountPaisa &&
+          other.balanceAfterPaisa == this.balanceAfterPaisa &&
+          other.referenceType == this.referenceType &&
+          other.referenceId == this.referenceId &&
+          other.paymentMethod == this.paymentMethod &&
+          other.notes == this.notes &&
+          other.paidFromCashDrawer == this.paidFromCashDrawer &&
+          other.shiftId == this.shiftId &&
+          other.actorUserId == this.actorUserId &&
+          other.idempotencyKey == this.idempotencyKey &&
+          other.createdAt == this.createdAt);
+}
+
+class SupplierLedgerEntriesCompanion
+    extends UpdateCompanion<SupplierLedgerEntry> {
+  final Value<String> id;
+  final Value<String> businessId;
+  final Value<String?> storeId;
+  final Value<String> supplierId;
+  final Value<String> entryType;
+  final Value<int> amountPaisa;
+  final Value<int> balanceAfterPaisa;
+  final Value<String?> referenceType;
+  final Value<String?> referenceId;
+  final Value<String?> paymentMethod;
+  final Value<String?> notes;
+  final Value<bool> paidFromCashDrawer;
+  final Value<String?> shiftId;
+  final Value<String> actorUserId;
+  final Value<String?> idempotencyKey;
+  final Value<int> createdAt;
+  final Value<int> rowid;
+  const SupplierLedgerEntriesCompanion({
+    this.id = const Value.absent(),
+    this.businessId = const Value.absent(),
+    this.storeId = const Value.absent(),
+    this.supplierId = const Value.absent(),
+    this.entryType = const Value.absent(),
+    this.amountPaisa = const Value.absent(),
+    this.balanceAfterPaisa = const Value.absent(),
+    this.referenceType = const Value.absent(),
+    this.referenceId = const Value.absent(),
+    this.paymentMethod = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.paidFromCashDrawer = const Value.absent(),
+    this.shiftId = const Value.absent(),
+    this.actorUserId = const Value.absent(),
+    this.idempotencyKey = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SupplierLedgerEntriesCompanion.insert({
+    required String id,
+    required String businessId,
+    this.storeId = const Value.absent(),
+    required String supplierId,
+    required String entryType,
+    required int amountPaisa,
+    required int balanceAfterPaisa,
+    this.referenceType = const Value.absent(),
+    this.referenceId = const Value.absent(),
+    this.paymentMethod = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.paidFromCashDrawer = const Value.absent(),
+    this.shiftId = const Value.absent(),
+    required String actorUserId,
+    this.idempotencyKey = const Value.absent(),
+    required int createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       businessId = Value(businessId),
+       supplierId = Value(supplierId),
+       entryType = Value(entryType),
+       amountPaisa = Value(amountPaisa),
+       balanceAfterPaisa = Value(balanceAfterPaisa),
+       actorUserId = Value(actorUserId),
+       createdAt = Value(createdAt);
+  static Insertable<SupplierLedgerEntry> custom({
+    Expression<String>? id,
+    Expression<String>? businessId,
+    Expression<String>? storeId,
+    Expression<String>? supplierId,
+    Expression<String>? entryType,
+    Expression<int>? amountPaisa,
+    Expression<int>? balanceAfterPaisa,
+    Expression<String>? referenceType,
+    Expression<String>? referenceId,
+    Expression<String>? paymentMethod,
+    Expression<String>? notes,
+    Expression<bool>? paidFromCashDrawer,
+    Expression<String>? shiftId,
+    Expression<String>? actorUserId,
+    Expression<String>? idempotencyKey,
+    Expression<int>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (businessId != null) 'business_id': businessId,
+      if (storeId != null) 'store_id': storeId,
+      if (supplierId != null) 'supplier_id': supplierId,
+      if (entryType != null) 'entry_type': entryType,
+      if (amountPaisa != null) 'amount_paisa': amountPaisa,
+      if (balanceAfterPaisa != null) 'balance_after_paisa': balanceAfterPaisa,
+      if (referenceType != null) 'reference_type': referenceType,
+      if (referenceId != null) 'reference_id': referenceId,
+      if (paymentMethod != null) 'payment_method': paymentMethod,
+      if (notes != null) 'notes': notes,
+      if (paidFromCashDrawer != null)
+        'paid_from_cash_drawer': paidFromCashDrawer,
+      if (shiftId != null) 'shift_id': shiftId,
+      if (actorUserId != null) 'actor_user_id': actorUserId,
+      if (idempotencyKey != null) 'idempotency_key': idempotencyKey,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SupplierLedgerEntriesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? businessId,
+    Value<String?>? storeId,
+    Value<String>? supplierId,
+    Value<String>? entryType,
+    Value<int>? amountPaisa,
+    Value<int>? balanceAfterPaisa,
+    Value<String?>? referenceType,
+    Value<String?>? referenceId,
+    Value<String?>? paymentMethod,
+    Value<String?>? notes,
+    Value<bool>? paidFromCashDrawer,
+    Value<String?>? shiftId,
+    Value<String>? actorUserId,
+    Value<String?>? idempotencyKey,
+    Value<int>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return SupplierLedgerEntriesCompanion(
+      id: id ?? this.id,
+      businessId: businessId ?? this.businessId,
+      storeId: storeId ?? this.storeId,
+      supplierId: supplierId ?? this.supplierId,
+      entryType: entryType ?? this.entryType,
+      amountPaisa: amountPaisa ?? this.amountPaisa,
+      balanceAfterPaisa: balanceAfterPaisa ?? this.balanceAfterPaisa,
+      referenceType: referenceType ?? this.referenceType,
+      referenceId: referenceId ?? this.referenceId,
+      paymentMethod: paymentMethod ?? this.paymentMethod,
+      notes: notes ?? this.notes,
+      paidFromCashDrawer: paidFromCashDrawer ?? this.paidFromCashDrawer,
+      shiftId: shiftId ?? this.shiftId,
+      actorUserId: actorUserId ?? this.actorUserId,
+      idempotencyKey: idempotencyKey ?? this.idempotencyKey,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (businessId.present) {
+      map['business_id'] = Variable<String>(businessId.value);
+    }
+    if (storeId.present) {
+      map['store_id'] = Variable<String>(storeId.value);
+    }
+    if (supplierId.present) {
+      map['supplier_id'] = Variable<String>(supplierId.value);
+    }
+    if (entryType.present) {
+      map['entry_type'] = Variable<String>(entryType.value);
+    }
+    if (amountPaisa.present) {
+      map['amount_paisa'] = Variable<int>(amountPaisa.value);
+    }
+    if (balanceAfterPaisa.present) {
+      map['balance_after_paisa'] = Variable<int>(balanceAfterPaisa.value);
+    }
+    if (referenceType.present) {
+      map['reference_type'] = Variable<String>(referenceType.value);
+    }
+    if (referenceId.present) {
+      map['reference_id'] = Variable<String>(referenceId.value);
+    }
+    if (paymentMethod.present) {
+      map['payment_method'] = Variable<String>(paymentMethod.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (paidFromCashDrawer.present) {
+      map['paid_from_cash_drawer'] = Variable<bool>(paidFromCashDrawer.value);
+    }
+    if (shiftId.present) {
+      map['shift_id'] = Variable<String>(shiftId.value);
+    }
+    if (actorUserId.present) {
+      map['actor_user_id'] = Variable<String>(actorUserId.value);
+    }
+    if (idempotencyKey.present) {
+      map['idempotency_key'] = Variable<String>(idempotencyKey.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SupplierLedgerEntriesCompanion(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('storeId: $storeId, ')
+          ..write('supplierId: $supplierId, ')
+          ..write('entryType: $entryType, ')
+          ..write('amountPaisa: $amountPaisa, ')
+          ..write('balanceAfterPaisa: $balanceAfterPaisa, ')
+          ..write('referenceType: $referenceType, ')
+          ..write('referenceId: $referenceId, ')
+          ..write('paymentMethod: $paymentMethod, ')
+          ..write('notes: $notes, ')
+          ..write('paidFromCashDrawer: $paidFromCashDrawer, ')
+          ..write('shiftId: $shiftId, ')
+          ..write('actorUserId: $actorUserId, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PurchasesTable extends Purchases
+    with TableInfo<$PurchasesTable, Purchase> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PurchasesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _businessIdMeta = const VerificationMeta(
+    'businessId',
+  );
+  @override
+  late final GeneratedColumn<String> businessId = GeneratedColumn<String>(
+    'business_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES businesses (id)',
+    ),
+  );
+  static const VerificationMeta _storeIdMeta = const VerificationMeta(
+    'storeId',
+  );
+  @override
+  late final GeneratedColumn<String> storeId = GeneratedColumn<String>(
+    'store_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES stores (id)',
+    ),
+  );
+  static const VerificationMeta _supplierIdMeta = const VerificationMeta(
+    'supplierId',
+  );
+  @override
+  late final GeneratedColumn<String> supplierId = GeneratedColumn<String>(
+    'supplier_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES product_suppliers (id)',
+    ),
+  );
+  static const VerificationMeta _deviceIdMeta = const VerificationMeta(
+    'deviceId',
+  );
+  @override
+  late final GeneratedColumn<String> deviceId = GeneratedColumn<String>(
+    'device_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _shiftIdMeta = const VerificationMeta(
+    'shiftId',
+  );
+  @override
+  late final GeneratedColumn<String> shiftId = GeneratedColumn<String>(
+    'shift_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES cash_shifts (id)',
+    ),
+  );
+  static const VerificationMeta _purchaseNumberMeta = const VerificationMeta(
+    'purchaseNumber',
+  );
+  @override
+  late final GeneratedColumn<String> purchaseNumber = GeneratedColumn<String>(
+    'purchase_number',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _supplierInvoiceNoMeta = const VerificationMeta(
+    'supplierInvoiceNo',
+  );
+  @override
+  late final GeneratedColumn<String> supplierInvoiceNo =
+      GeneratedColumn<String>(
+        'supplier_invoice_no',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('received'),
+  );
+  static const VerificationMeta _subtotalPaisaMeta = const VerificationMeta(
+    'subtotalPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> subtotalPaisa = GeneratedColumn<int>(
+    'subtotal_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _discountPaisaMeta = const VerificationMeta(
+    'discountPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> discountPaisa = GeneratedColumn<int>(
+    'discount_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _taxPaisaMeta = const VerificationMeta(
+    'taxPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> taxPaisa = GeneratedColumn<int>(
+    'tax_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _totalPaisaMeta = const VerificationMeta(
+    'totalPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> totalPaisa = GeneratedColumn<int>(
+    'total_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _paidPaisaMeta = const VerificationMeta(
+    'paidPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> paidPaisa = GeneratedColumn<int>(
+    'paid_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _duePaisaMeta = const VerificationMeta(
+    'duePaisa',
+  );
+  @override
+  late final GeneratedColumn<int> duePaisa = GeneratedColumn<int>(
+    'due_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _receivedByUserIdMeta = const VerificationMeta(
+    'receivedByUserId',
+  );
+  @override
+  late final GeneratedColumn<String> receivedByUserId = GeneratedColumn<String>(
+    'received_by_user_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _idempotencyKeyMeta = const VerificationMeta(
+    'idempotencyKey',
+  );
+  @override
+  late final GeneratedColumn<String> idempotencyKey = GeneratedColumn<String>(
+    'idempotency_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _purchasedAtMeta = const VerificationMeta(
+    'purchasedAt',
+  );
+  @override
+  late final GeneratedColumn<int> purchasedAt = GeneratedColumn<int>(
+    'purchased_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _syncStateMeta = const VerificationMeta(
+    'syncState',
+  );
+  @override
+  late final GeneratedColumn<String> syncState = GeneratedColumn<String>(
+    'sync_state',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('local_only'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    businessId,
+    storeId,
+    supplierId,
+    deviceId,
+    shiftId,
+    purchaseNumber,
+    supplierInvoiceNo,
+    status,
+    subtotalPaisa,
+    discountPaisa,
+    taxPaisa,
+    totalPaisa,
+    paidPaisa,
+    duePaisa,
+    receivedByUserId,
+    notes,
+    idempotencyKey,
+    purchasedAt,
+    syncState,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'purchases';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Purchase> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('business_id')) {
+      context.handle(
+        _businessIdMeta,
+        businessId.isAcceptableOrUnknown(data['business_id']!, _businessIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_businessIdMeta);
+    }
+    if (data.containsKey('store_id')) {
+      context.handle(
+        _storeIdMeta,
+        storeId.isAcceptableOrUnknown(data['store_id']!, _storeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_storeIdMeta);
+    }
+    if (data.containsKey('supplier_id')) {
+      context.handle(
+        _supplierIdMeta,
+        supplierId.isAcceptableOrUnknown(data['supplier_id']!, _supplierIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_supplierIdMeta);
+    }
+    if (data.containsKey('device_id')) {
+      context.handle(
+        _deviceIdMeta,
+        deviceId.isAcceptableOrUnknown(data['device_id']!, _deviceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_deviceIdMeta);
+    }
+    if (data.containsKey('shift_id')) {
+      context.handle(
+        _shiftIdMeta,
+        shiftId.isAcceptableOrUnknown(data['shift_id']!, _shiftIdMeta),
+      );
+    }
+    if (data.containsKey('purchase_number')) {
+      context.handle(
+        _purchaseNumberMeta,
+        purchaseNumber.isAcceptableOrUnknown(
+          data['purchase_number']!,
+          _purchaseNumberMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_purchaseNumberMeta);
+    }
+    if (data.containsKey('supplier_invoice_no')) {
+      context.handle(
+        _supplierInvoiceNoMeta,
+        supplierInvoiceNo.isAcceptableOrUnknown(
+          data['supplier_invoice_no']!,
+          _supplierInvoiceNoMeta,
+        ),
+      );
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    if (data.containsKey('subtotal_paisa')) {
+      context.handle(
+        _subtotalPaisaMeta,
+        subtotalPaisa.isAcceptableOrUnknown(
+          data['subtotal_paisa']!,
+          _subtotalPaisaMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_subtotalPaisaMeta);
+    }
+    if (data.containsKey('discount_paisa')) {
+      context.handle(
+        _discountPaisaMeta,
+        discountPaisa.isAcceptableOrUnknown(
+          data['discount_paisa']!,
+          _discountPaisaMeta,
+        ),
+      );
+    }
+    if (data.containsKey('tax_paisa')) {
+      context.handle(
+        _taxPaisaMeta,
+        taxPaisa.isAcceptableOrUnknown(data['tax_paisa']!, _taxPaisaMeta),
+      );
+    }
+    if (data.containsKey('total_paisa')) {
+      context.handle(
+        _totalPaisaMeta,
+        totalPaisa.isAcceptableOrUnknown(data['total_paisa']!, _totalPaisaMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_totalPaisaMeta);
+    }
+    if (data.containsKey('paid_paisa')) {
+      context.handle(
+        _paidPaisaMeta,
+        paidPaisa.isAcceptableOrUnknown(data['paid_paisa']!, _paidPaisaMeta),
+      );
+    }
+    if (data.containsKey('due_paisa')) {
+      context.handle(
+        _duePaisaMeta,
+        duePaisa.isAcceptableOrUnknown(data['due_paisa']!, _duePaisaMeta),
+      );
+    }
+    if (data.containsKey('received_by_user_id')) {
+      context.handle(
+        _receivedByUserIdMeta,
+        receivedByUserId.isAcceptableOrUnknown(
+          data['received_by_user_id']!,
+          _receivedByUserIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_receivedByUserIdMeta);
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('idempotency_key')) {
+      context.handle(
+        _idempotencyKeyMeta,
+        idempotencyKey.isAcceptableOrUnknown(
+          data['idempotency_key']!,
+          _idempotencyKeyMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_idempotencyKeyMeta);
+    }
+    if (data.containsKey('purchased_at')) {
+      context.handle(
+        _purchasedAtMeta,
+        purchasedAt.isAcceptableOrUnknown(
+          data['purchased_at']!,
+          _purchasedAtMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_purchasedAtMeta);
+    }
+    if (data.containsKey('sync_state')) {
+      context.handle(
+        _syncStateMeta,
+        syncState.isAcceptableOrUnknown(data['sync_state']!, _syncStateMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {businessId, purchaseNumber},
+    {businessId, idempotencyKey},
+  ];
+  @override
+  Purchase map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Purchase(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      businessId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}business_id'],
+      )!,
+      storeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}store_id'],
+      )!,
+      supplierId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}supplier_id'],
+      )!,
+      deviceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}device_id'],
+      )!,
+      shiftId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}shift_id'],
+      ),
+      purchaseNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}purchase_number'],
+      )!,
+      supplierInvoiceNo: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}supplier_invoice_no'],
+      ),
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      subtotalPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}subtotal_paisa'],
+      )!,
+      discountPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}discount_paisa'],
+      )!,
+      taxPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}tax_paisa'],
+      )!,
+      totalPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}total_paisa'],
+      )!,
+      paidPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}paid_paisa'],
+      )!,
+      duePaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}due_paisa'],
+      )!,
+      receivedByUserId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}received_by_user_id'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+      idempotencyKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}idempotency_key'],
+      )!,
+      purchasedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}purchased_at'],
+      )!,
+      syncState: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sync_state'],
+      )!,
+    );
+  }
+
+  @override
+  $PurchasesTable createAlias(String alias) {
+    return $PurchasesTable(attachedDatabase, alias);
+  }
+}
+
+class Purchase extends DataClass implements Insertable<Purchase> {
+  final String id;
+  final String businessId;
+  final String storeId;
+  final String supplierId;
+  final String deviceId;
+  final String? shiftId;
+  final String purchaseNumber;
+  final String? supplierInvoiceNo;
+  final String status;
+  final int subtotalPaisa;
+  final int discountPaisa;
+  final int taxPaisa;
+  final int totalPaisa;
+  final int paidPaisa;
+  final int duePaisa;
+  final String receivedByUserId;
+  final String? notes;
+  final String idempotencyKey;
+  final int purchasedAt;
+  final String syncState;
+  const Purchase({
+    required this.id,
+    required this.businessId,
+    required this.storeId,
+    required this.supplierId,
+    required this.deviceId,
+    this.shiftId,
+    required this.purchaseNumber,
+    this.supplierInvoiceNo,
+    required this.status,
+    required this.subtotalPaisa,
+    required this.discountPaisa,
+    required this.taxPaisa,
+    required this.totalPaisa,
+    required this.paidPaisa,
+    required this.duePaisa,
+    required this.receivedByUserId,
+    this.notes,
+    required this.idempotencyKey,
+    required this.purchasedAt,
+    required this.syncState,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['business_id'] = Variable<String>(businessId);
+    map['store_id'] = Variable<String>(storeId);
+    map['supplier_id'] = Variable<String>(supplierId);
+    map['device_id'] = Variable<String>(deviceId);
+    if (!nullToAbsent || shiftId != null) {
+      map['shift_id'] = Variable<String>(shiftId);
+    }
+    map['purchase_number'] = Variable<String>(purchaseNumber);
+    if (!nullToAbsent || supplierInvoiceNo != null) {
+      map['supplier_invoice_no'] = Variable<String>(supplierInvoiceNo);
+    }
+    map['status'] = Variable<String>(status);
+    map['subtotal_paisa'] = Variable<int>(subtotalPaisa);
+    map['discount_paisa'] = Variable<int>(discountPaisa);
+    map['tax_paisa'] = Variable<int>(taxPaisa);
+    map['total_paisa'] = Variable<int>(totalPaisa);
+    map['paid_paisa'] = Variable<int>(paidPaisa);
+    map['due_paisa'] = Variable<int>(duePaisa);
+    map['received_by_user_id'] = Variable<String>(receivedByUserId);
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    map['idempotency_key'] = Variable<String>(idempotencyKey);
+    map['purchased_at'] = Variable<int>(purchasedAt);
+    map['sync_state'] = Variable<String>(syncState);
+    return map;
+  }
+
+  PurchasesCompanion toCompanion(bool nullToAbsent) {
+    return PurchasesCompanion(
+      id: Value(id),
+      businessId: Value(businessId),
+      storeId: Value(storeId),
+      supplierId: Value(supplierId),
+      deviceId: Value(deviceId),
+      shiftId: shiftId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(shiftId),
+      purchaseNumber: Value(purchaseNumber),
+      supplierInvoiceNo: supplierInvoiceNo == null && nullToAbsent
+          ? const Value.absent()
+          : Value(supplierInvoiceNo),
+      status: Value(status),
+      subtotalPaisa: Value(subtotalPaisa),
+      discountPaisa: Value(discountPaisa),
+      taxPaisa: Value(taxPaisa),
+      totalPaisa: Value(totalPaisa),
+      paidPaisa: Value(paidPaisa),
+      duePaisa: Value(duePaisa),
+      receivedByUserId: Value(receivedByUserId),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+      idempotencyKey: Value(idempotencyKey),
+      purchasedAt: Value(purchasedAt),
+      syncState: Value(syncState),
+    );
+  }
+
+  factory Purchase.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Purchase(
+      id: serializer.fromJson<String>(json['id']),
+      businessId: serializer.fromJson<String>(json['businessId']),
+      storeId: serializer.fromJson<String>(json['storeId']),
+      supplierId: serializer.fromJson<String>(json['supplierId']),
+      deviceId: serializer.fromJson<String>(json['deviceId']),
+      shiftId: serializer.fromJson<String?>(json['shiftId']),
+      purchaseNumber: serializer.fromJson<String>(json['purchaseNumber']),
+      supplierInvoiceNo: serializer.fromJson<String?>(
+        json['supplierInvoiceNo'],
+      ),
+      status: serializer.fromJson<String>(json['status']),
+      subtotalPaisa: serializer.fromJson<int>(json['subtotalPaisa']),
+      discountPaisa: serializer.fromJson<int>(json['discountPaisa']),
+      taxPaisa: serializer.fromJson<int>(json['taxPaisa']),
+      totalPaisa: serializer.fromJson<int>(json['totalPaisa']),
+      paidPaisa: serializer.fromJson<int>(json['paidPaisa']),
+      duePaisa: serializer.fromJson<int>(json['duePaisa']),
+      receivedByUserId: serializer.fromJson<String>(json['receivedByUserId']),
+      notes: serializer.fromJson<String?>(json['notes']),
+      idempotencyKey: serializer.fromJson<String>(json['idempotencyKey']),
+      purchasedAt: serializer.fromJson<int>(json['purchasedAt']),
+      syncState: serializer.fromJson<String>(json['syncState']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'businessId': serializer.toJson<String>(businessId),
+      'storeId': serializer.toJson<String>(storeId),
+      'supplierId': serializer.toJson<String>(supplierId),
+      'deviceId': serializer.toJson<String>(deviceId),
+      'shiftId': serializer.toJson<String?>(shiftId),
+      'purchaseNumber': serializer.toJson<String>(purchaseNumber),
+      'supplierInvoiceNo': serializer.toJson<String?>(supplierInvoiceNo),
+      'status': serializer.toJson<String>(status),
+      'subtotalPaisa': serializer.toJson<int>(subtotalPaisa),
+      'discountPaisa': serializer.toJson<int>(discountPaisa),
+      'taxPaisa': serializer.toJson<int>(taxPaisa),
+      'totalPaisa': serializer.toJson<int>(totalPaisa),
+      'paidPaisa': serializer.toJson<int>(paidPaisa),
+      'duePaisa': serializer.toJson<int>(duePaisa),
+      'receivedByUserId': serializer.toJson<String>(receivedByUserId),
+      'notes': serializer.toJson<String?>(notes),
+      'idempotencyKey': serializer.toJson<String>(idempotencyKey),
+      'purchasedAt': serializer.toJson<int>(purchasedAt),
+      'syncState': serializer.toJson<String>(syncState),
+    };
+  }
+
+  Purchase copyWith({
+    String? id,
+    String? businessId,
+    String? storeId,
+    String? supplierId,
+    String? deviceId,
+    Value<String?> shiftId = const Value.absent(),
+    String? purchaseNumber,
+    Value<String?> supplierInvoiceNo = const Value.absent(),
+    String? status,
+    int? subtotalPaisa,
+    int? discountPaisa,
+    int? taxPaisa,
+    int? totalPaisa,
+    int? paidPaisa,
+    int? duePaisa,
+    String? receivedByUserId,
+    Value<String?> notes = const Value.absent(),
+    String? idempotencyKey,
+    int? purchasedAt,
+    String? syncState,
+  }) => Purchase(
+    id: id ?? this.id,
+    businessId: businessId ?? this.businessId,
+    storeId: storeId ?? this.storeId,
+    supplierId: supplierId ?? this.supplierId,
+    deviceId: deviceId ?? this.deviceId,
+    shiftId: shiftId.present ? shiftId.value : this.shiftId,
+    purchaseNumber: purchaseNumber ?? this.purchaseNumber,
+    supplierInvoiceNo: supplierInvoiceNo.present
+        ? supplierInvoiceNo.value
+        : this.supplierInvoiceNo,
+    status: status ?? this.status,
+    subtotalPaisa: subtotalPaisa ?? this.subtotalPaisa,
+    discountPaisa: discountPaisa ?? this.discountPaisa,
+    taxPaisa: taxPaisa ?? this.taxPaisa,
+    totalPaisa: totalPaisa ?? this.totalPaisa,
+    paidPaisa: paidPaisa ?? this.paidPaisa,
+    duePaisa: duePaisa ?? this.duePaisa,
+    receivedByUserId: receivedByUserId ?? this.receivedByUserId,
+    notes: notes.present ? notes.value : this.notes,
+    idempotencyKey: idempotencyKey ?? this.idempotencyKey,
+    purchasedAt: purchasedAt ?? this.purchasedAt,
+    syncState: syncState ?? this.syncState,
+  );
+  Purchase copyWithCompanion(PurchasesCompanion data) {
+    return Purchase(
+      id: data.id.present ? data.id.value : this.id,
+      businessId: data.businessId.present
+          ? data.businessId.value
+          : this.businessId,
+      storeId: data.storeId.present ? data.storeId.value : this.storeId,
+      supplierId: data.supplierId.present
+          ? data.supplierId.value
+          : this.supplierId,
+      deviceId: data.deviceId.present ? data.deviceId.value : this.deviceId,
+      shiftId: data.shiftId.present ? data.shiftId.value : this.shiftId,
+      purchaseNumber: data.purchaseNumber.present
+          ? data.purchaseNumber.value
+          : this.purchaseNumber,
+      supplierInvoiceNo: data.supplierInvoiceNo.present
+          ? data.supplierInvoiceNo.value
+          : this.supplierInvoiceNo,
+      status: data.status.present ? data.status.value : this.status,
+      subtotalPaisa: data.subtotalPaisa.present
+          ? data.subtotalPaisa.value
+          : this.subtotalPaisa,
+      discountPaisa: data.discountPaisa.present
+          ? data.discountPaisa.value
+          : this.discountPaisa,
+      taxPaisa: data.taxPaisa.present ? data.taxPaisa.value : this.taxPaisa,
+      totalPaisa: data.totalPaisa.present
+          ? data.totalPaisa.value
+          : this.totalPaisa,
+      paidPaisa: data.paidPaisa.present ? data.paidPaisa.value : this.paidPaisa,
+      duePaisa: data.duePaisa.present ? data.duePaisa.value : this.duePaisa,
+      receivedByUserId: data.receivedByUserId.present
+          ? data.receivedByUserId.value
+          : this.receivedByUserId,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      idempotencyKey: data.idempotencyKey.present
+          ? data.idempotencyKey.value
+          : this.idempotencyKey,
+      purchasedAt: data.purchasedAt.present
+          ? data.purchasedAt.value
+          : this.purchasedAt,
+      syncState: data.syncState.present ? data.syncState.value : this.syncState,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Purchase(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('storeId: $storeId, ')
+          ..write('supplierId: $supplierId, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('shiftId: $shiftId, ')
+          ..write('purchaseNumber: $purchaseNumber, ')
+          ..write('supplierInvoiceNo: $supplierInvoiceNo, ')
+          ..write('status: $status, ')
+          ..write('subtotalPaisa: $subtotalPaisa, ')
+          ..write('discountPaisa: $discountPaisa, ')
+          ..write('taxPaisa: $taxPaisa, ')
+          ..write('totalPaisa: $totalPaisa, ')
+          ..write('paidPaisa: $paidPaisa, ')
+          ..write('duePaisa: $duePaisa, ')
+          ..write('receivedByUserId: $receivedByUserId, ')
+          ..write('notes: $notes, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('purchasedAt: $purchasedAt, ')
+          ..write('syncState: $syncState')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    businessId,
+    storeId,
+    supplierId,
+    deviceId,
+    shiftId,
+    purchaseNumber,
+    supplierInvoiceNo,
+    status,
+    subtotalPaisa,
+    discountPaisa,
+    taxPaisa,
+    totalPaisa,
+    paidPaisa,
+    duePaisa,
+    receivedByUserId,
+    notes,
+    idempotencyKey,
+    purchasedAt,
+    syncState,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Purchase &&
+          other.id == this.id &&
+          other.businessId == this.businessId &&
+          other.storeId == this.storeId &&
+          other.supplierId == this.supplierId &&
+          other.deviceId == this.deviceId &&
+          other.shiftId == this.shiftId &&
+          other.purchaseNumber == this.purchaseNumber &&
+          other.supplierInvoiceNo == this.supplierInvoiceNo &&
+          other.status == this.status &&
+          other.subtotalPaisa == this.subtotalPaisa &&
+          other.discountPaisa == this.discountPaisa &&
+          other.taxPaisa == this.taxPaisa &&
+          other.totalPaisa == this.totalPaisa &&
+          other.paidPaisa == this.paidPaisa &&
+          other.duePaisa == this.duePaisa &&
+          other.receivedByUserId == this.receivedByUserId &&
+          other.notes == this.notes &&
+          other.idempotencyKey == this.idempotencyKey &&
+          other.purchasedAt == this.purchasedAt &&
+          other.syncState == this.syncState);
+}
+
+class PurchasesCompanion extends UpdateCompanion<Purchase> {
+  final Value<String> id;
+  final Value<String> businessId;
+  final Value<String> storeId;
+  final Value<String> supplierId;
+  final Value<String> deviceId;
+  final Value<String?> shiftId;
+  final Value<String> purchaseNumber;
+  final Value<String?> supplierInvoiceNo;
+  final Value<String> status;
+  final Value<int> subtotalPaisa;
+  final Value<int> discountPaisa;
+  final Value<int> taxPaisa;
+  final Value<int> totalPaisa;
+  final Value<int> paidPaisa;
+  final Value<int> duePaisa;
+  final Value<String> receivedByUserId;
+  final Value<String?> notes;
+  final Value<String> idempotencyKey;
+  final Value<int> purchasedAt;
+  final Value<String> syncState;
+  final Value<int> rowid;
+  const PurchasesCompanion({
+    this.id = const Value.absent(),
+    this.businessId = const Value.absent(),
+    this.storeId = const Value.absent(),
+    this.supplierId = const Value.absent(),
+    this.deviceId = const Value.absent(),
+    this.shiftId = const Value.absent(),
+    this.purchaseNumber = const Value.absent(),
+    this.supplierInvoiceNo = const Value.absent(),
+    this.status = const Value.absent(),
+    this.subtotalPaisa = const Value.absent(),
+    this.discountPaisa = const Value.absent(),
+    this.taxPaisa = const Value.absent(),
+    this.totalPaisa = const Value.absent(),
+    this.paidPaisa = const Value.absent(),
+    this.duePaisa = const Value.absent(),
+    this.receivedByUserId = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.idempotencyKey = const Value.absent(),
+    this.purchasedAt = const Value.absent(),
+    this.syncState = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PurchasesCompanion.insert({
+    required String id,
+    required String businessId,
+    required String storeId,
+    required String supplierId,
+    required String deviceId,
+    this.shiftId = const Value.absent(),
+    required String purchaseNumber,
+    this.supplierInvoiceNo = const Value.absent(),
+    this.status = const Value.absent(),
+    required int subtotalPaisa,
+    this.discountPaisa = const Value.absent(),
+    this.taxPaisa = const Value.absent(),
+    required int totalPaisa,
+    this.paidPaisa = const Value.absent(),
+    this.duePaisa = const Value.absent(),
+    required String receivedByUserId,
+    this.notes = const Value.absent(),
+    required String idempotencyKey,
+    required int purchasedAt,
+    this.syncState = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       businessId = Value(businessId),
+       storeId = Value(storeId),
+       supplierId = Value(supplierId),
+       deviceId = Value(deviceId),
+       purchaseNumber = Value(purchaseNumber),
+       subtotalPaisa = Value(subtotalPaisa),
+       totalPaisa = Value(totalPaisa),
+       receivedByUserId = Value(receivedByUserId),
+       idempotencyKey = Value(idempotencyKey),
+       purchasedAt = Value(purchasedAt);
+  static Insertable<Purchase> custom({
+    Expression<String>? id,
+    Expression<String>? businessId,
+    Expression<String>? storeId,
+    Expression<String>? supplierId,
+    Expression<String>? deviceId,
+    Expression<String>? shiftId,
+    Expression<String>? purchaseNumber,
+    Expression<String>? supplierInvoiceNo,
+    Expression<String>? status,
+    Expression<int>? subtotalPaisa,
+    Expression<int>? discountPaisa,
+    Expression<int>? taxPaisa,
+    Expression<int>? totalPaisa,
+    Expression<int>? paidPaisa,
+    Expression<int>? duePaisa,
+    Expression<String>? receivedByUserId,
+    Expression<String>? notes,
+    Expression<String>? idempotencyKey,
+    Expression<int>? purchasedAt,
+    Expression<String>? syncState,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (businessId != null) 'business_id': businessId,
+      if (storeId != null) 'store_id': storeId,
+      if (supplierId != null) 'supplier_id': supplierId,
+      if (deviceId != null) 'device_id': deviceId,
+      if (shiftId != null) 'shift_id': shiftId,
+      if (purchaseNumber != null) 'purchase_number': purchaseNumber,
+      if (supplierInvoiceNo != null) 'supplier_invoice_no': supplierInvoiceNo,
+      if (status != null) 'status': status,
+      if (subtotalPaisa != null) 'subtotal_paisa': subtotalPaisa,
+      if (discountPaisa != null) 'discount_paisa': discountPaisa,
+      if (taxPaisa != null) 'tax_paisa': taxPaisa,
+      if (totalPaisa != null) 'total_paisa': totalPaisa,
+      if (paidPaisa != null) 'paid_paisa': paidPaisa,
+      if (duePaisa != null) 'due_paisa': duePaisa,
+      if (receivedByUserId != null) 'received_by_user_id': receivedByUserId,
+      if (notes != null) 'notes': notes,
+      if (idempotencyKey != null) 'idempotency_key': idempotencyKey,
+      if (purchasedAt != null) 'purchased_at': purchasedAt,
+      if (syncState != null) 'sync_state': syncState,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PurchasesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? businessId,
+    Value<String>? storeId,
+    Value<String>? supplierId,
+    Value<String>? deviceId,
+    Value<String?>? shiftId,
+    Value<String>? purchaseNumber,
+    Value<String?>? supplierInvoiceNo,
+    Value<String>? status,
+    Value<int>? subtotalPaisa,
+    Value<int>? discountPaisa,
+    Value<int>? taxPaisa,
+    Value<int>? totalPaisa,
+    Value<int>? paidPaisa,
+    Value<int>? duePaisa,
+    Value<String>? receivedByUserId,
+    Value<String?>? notes,
+    Value<String>? idempotencyKey,
+    Value<int>? purchasedAt,
+    Value<String>? syncState,
+    Value<int>? rowid,
+  }) {
+    return PurchasesCompanion(
+      id: id ?? this.id,
+      businessId: businessId ?? this.businessId,
+      storeId: storeId ?? this.storeId,
+      supplierId: supplierId ?? this.supplierId,
+      deviceId: deviceId ?? this.deviceId,
+      shiftId: shiftId ?? this.shiftId,
+      purchaseNumber: purchaseNumber ?? this.purchaseNumber,
+      supplierInvoiceNo: supplierInvoiceNo ?? this.supplierInvoiceNo,
+      status: status ?? this.status,
+      subtotalPaisa: subtotalPaisa ?? this.subtotalPaisa,
+      discountPaisa: discountPaisa ?? this.discountPaisa,
+      taxPaisa: taxPaisa ?? this.taxPaisa,
+      totalPaisa: totalPaisa ?? this.totalPaisa,
+      paidPaisa: paidPaisa ?? this.paidPaisa,
+      duePaisa: duePaisa ?? this.duePaisa,
+      receivedByUserId: receivedByUserId ?? this.receivedByUserId,
+      notes: notes ?? this.notes,
+      idempotencyKey: idempotencyKey ?? this.idempotencyKey,
+      purchasedAt: purchasedAt ?? this.purchasedAt,
+      syncState: syncState ?? this.syncState,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (businessId.present) {
+      map['business_id'] = Variable<String>(businessId.value);
+    }
+    if (storeId.present) {
+      map['store_id'] = Variable<String>(storeId.value);
+    }
+    if (supplierId.present) {
+      map['supplier_id'] = Variable<String>(supplierId.value);
+    }
+    if (deviceId.present) {
+      map['device_id'] = Variable<String>(deviceId.value);
+    }
+    if (shiftId.present) {
+      map['shift_id'] = Variable<String>(shiftId.value);
+    }
+    if (purchaseNumber.present) {
+      map['purchase_number'] = Variable<String>(purchaseNumber.value);
+    }
+    if (supplierInvoiceNo.present) {
+      map['supplier_invoice_no'] = Variable<String>(supplierInvoiceNo.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (subtotalPaisa.present) {
+      map['subtotal_paisa'] = Variable<int>(subtotalPaisa.value);
+    }
+    if (discountPaisa.present) {
+      map['discount_paisa'] = Variable<int>(discountPaisa.value);
+    }
+    if (taxPaisa.present) {
+      map['tax_paisa'] = Variable<int>(taxPaisa.value);
+    }
+    if (totalPaisa.present) {
+      map['total_paisa'] = Variable<int>(totalPaisa.value);
+    }
+    if (paidPaisa.present) {
+      map['paid_paisa'] = Variable<int>(paidPaisa.value);
+    }
+    if (duePaisa.present) {
+      map['due_paisa'] = Variable<int>(duePaisa.value);
+    }
+    if (receivedByUserId.present) {
+      map['received_by_user_id'] = Variable<String>(receivedByUserId.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (idempotencyKey.present) {
+      map['idempotency_key'] = Variable<String>(idempotencyKey.value);
+    }
+    if (purchasedAt.present) {
+      map['purchased_at'] = Variable<int>(purchasedAt.value);
+    }
+    if (syncState.present) {
+      map['sync_state'] = Variable<String>(syncState.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PurchasesCompanion(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('storeId: $storeId, ')
+          ..write('supplierId: $supplierId, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('shiftId: $shiftId, ')
+          ..write('purchaseNumber: $purchaseNumber, ')
+          ..write('supplierInvoiceNo: $supplierInvoiceNo, ')
+          ..write('status: $status, ')
+          ..write('subtotalPaisa: $subtotalPaisa, ')
+          ..write('discountPaisa: $discountPaisa, ')
+          ..write('taxPaisa: $taxPaisa, ')
+          ..write('totalPaisa: $totalPaisa, ')
+          ..write('paidPaisa: $paidPaisa, ')
+          ..write('duePaisa: $duePaisa, ')
+          ..write('receivedByUserId: $receivedByUserId, ')
+          ..write('notes: $notes, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('purchasedAt: $purchasedAt, ')
+          ..write('syncState: $syncState, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PurchaseItemsTable extends PurchaseItems
+    with TableInfo<$PurchaseItemsTable, PurchaseItem> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PurchaseItemsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _businessIdMeta = const VerificationMeta(
+    'businessId',
+  );
+  @override
+  late final GeneratedColumn<String> businessId = GeneratedColumn<String>(
+    'business_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES businesses (id)',
+    ),
+  );
+  static const VerificationMeta _purchaseIdMeta = const VerificationMeta(
+    'purchaseId',
+  );
+  @override
+  late final GeneratedColumn<String> purchaseId = GeneratedColumn<String>(
+    'purchase_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES purchases (id)',
+    ),
+  );
+  static const VerificationMeta _productIdMeta = const VerificationMeta(
+    'productId',
+  );
+  @override
+  late final GeneratedColumn<String> productId = GeneratedColumn<String>(
+    'product_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES products (id)',
+    ),
+  );
+  static const VerificationMeta _variantIdMeta = const VerificationMeta(
+    'variantId',
+  );
+  @override
+  late final GeneratedColumn<String> variantId = GeneratedColumn<String>(
+    'variant_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES product_variants (id)',
+    ),
+  );
+  static const VerificationMeta _batchIdMeta = const VerificationMeta(
+    'batchId',
+  );
+  @override
+  late final GeneratedColumn<String> batchId = GeneratedColumn<String>(
+    'batch_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES product_batches (id)',
+    ),
+  );
+  static const VerificationMeta _batchNumberMeta = const VerificationMeta(
+    'batchNumber',
+  );
+  @override
+  late final GeneratedColumn<String> batchNumber = GeneratedColumn<String>(
+    'batch_number',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _expiryDateMeta = const VerificationMeta(
+    'expiryDate',
+  );
+  @override
+  late final GeneratedColumn<int> expiryDate = GeneratedColumn<int>(
+    'expiry_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _unitIdMeta = const VerificationMeta('unitId');
+  @override
+  late final GeneratedColumn<String> unitId = GeneratedColumn<String>(
+    'unit_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES measure_units (id)',
+    ),
+  );
+  static const VerificationMeta _unitSymbolSnapshotMeta =
+      const VerificationMeta('unitSymbolSnapshot');
+  @override
+  late final GeneratedColumn<String> unitSymbolSnapshot =
+      GeneratedColumn<String>(
+        'unit_symbol_snapshot',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: const Constant('pcs'),
+      );
+  static const VerificationMeta _productNameSnapshotMeta =
+      const VerificationMeta('productNameSnapshot');
+  @override
+  late final GeneratedColumn<String> productNameSnapshot =
+      GeneratedColumn<String>(
+        'product_name_snapshot',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _variantNameSnapshotMeta =
+      const VerificationMeta('variantNameSnapshot');
+  @override
+  late final GeneratedColumn<String> variantNameSnapshot =
+      GeneratedColumn<String>(
+        'variant_name_snapshot',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: const Constant('Default'),
+      );
+  static const VerificationMeta _qtyScaledMeta = const VerificationMeta(
+    'qtyScaled',
+  );
+  @override
+  late final GeneratedColumn<int> qtyScaled = GeneratedColumn<int>(
+    'qty_scaled',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _baseQtyScaledMeta = const VerificationMeta(
+    'baseQtyScaled',
+  );
+  @override
+  late final GeneratedColumn<int> baseQtyScaled = GeneratedColumn<int>(
+    'base_qty_scaled',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _unitMultiplierScaledMeta =
+      const VerificationMeta('unitMultiplierScaled');
+  @override
+  late final GeneratedColumn<int> unitMultiplierScaled = GeneratedColumn<int>(
+    'unit_multiplier_scaled',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(10000),
+  );
+  static const VerificationMeta _unitCostPaisaMeta = const VerificationMeta(
+    'unitCostPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> unitCostPaisa = GeneratedColumn<int>(
+    'unit_cost_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _discountPaisaMeta = const VerificationMeta(
+    'discountPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> discountPaisa = GeneratedColumn<int>(
+    'discount_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _taxRateBpsMeta = const VerificationMeta(
+    'taxRateBps',
+  );
+  @override
+  late final GeneratedColumn<int> taxRateBps = GeneratedColumn<int>(
+    'tax_rate_bps',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _taxPaisaMeta = const VerificationMeta(
+    'taxPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> taxPaisa = GeneratedColumn<int>(
+    'tax_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _lineTotalPaisaMeta = const VerificationMeta(
+    'lineTotalPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> lineTotalPaisa = GeneratedColumn<int>(
+    'line_total_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _returnedQtyScaledMeta = const VerificationMeta(
+    'returnedQtyScaled',
+  );
+  @override
+  late final GeneratedColumn<int> returnedQtyScaled = GeneratedColumn<int>(
+    'returned_qty_scaled',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    businessId,
+    purchaseId,
+    productId,
+    variantId,
+    batchId,
+    batchNumber,
+    expiryDate,
+    unitId,
+    unitSymbolSnapshot,
+    productNameSnapshot,
+    variantNameSnapshot,
+    qtyScaled,
+    baseQtyScaled,
+    unitMultiplierScaled,
+    unitCostPaisa,
+    discountPaisa,
+    taxRateBps,
+    taxPaisa,
+    lineTotalPaisa,
+    returnedQtyScaled,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'purchase_items';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PurchaseItem> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('business_id')) {
+      context.handle(
+        _businessIdMeta,
+        businessId.isAcceptableOrUnknown(data['business_id']!, _businessIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_businessIdMeta);
+    }
+    if (data.containsKey('purchase_id')) {
+      context.handle(
+        _purchaseIdMeta,
+        purchaseId.isAcceptableOrUnknown(data['purchase_id']!, _purchaseIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_purchaseIdMeta);
+    }
+    if (data.containsKey('product_id')) {
+      context.handle(
+        _productIdMeta,
+        productId.isAcceptableOrUnknown(data['product_id']!, _productIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_productIdMeta);
+    }
+    if (data.containsKey('variant_id')) {
+      context.handle(
+        _variantIdMeta,
+        variantId.isAcceptableOrUnknown(data['variant_id']!, _variantIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_variantIdMeta);
+    }
+    if (data.containsKey('batch_id')) {
+      context.handle(
+        _batchIdMeta,
+        batchId.isAcceptableOrUnknown(data['batch_id']!, _batchIdMeta),
+      );
+    }
+    if (data.containsKey('batch_number')) {
+      context.handle(
+        _batchNumberMeta,
+        batchNumber.isAcceptableOrUnknown(
+          data['batch_number']!,
+          _batchNumberMeta,
+        ),
+      );
+    }
+    if (data.containsKey('expiry_date')) {
+      context.handle(
+        _expiryDateMeta,
+        expiryDate.isAcceptableOrUnknown(data['expiry_date']!, _expiryDateMeta),
+      );
+    }
+    if (data.containsKey('unit_id')) {
+      context.handle(
+        _unitIdMeta,
+        unitId.isAcceptableOrUnknown(data['unit_id']!, _unitIdMeta),
+      );
+    }
+    if (data.containsKey('unit_symbol_snapshot')) {
+      context.handle(
+        _unitSymbolSnapshotMeta,
+        unitSymbolSnapshot.isAcceptableOrUnknown(
+          data['unit_symbol_snapshot']!,
+          _unitSymbolSnapshotMeta,
+        ),
+      );
+    }
+    if (data.containsKey('product_name_snapshot')) {
+      context.handle(
+        _productNameSnapshotMeta,
+        productNameSnapshot.isAcceptableOrUnknown(
+          data['product_name_snapshot']!,
+          _productNameSnapshotMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_productNameSnapshotMeta);
+    }
+    if (data.containsKey('variant_name_snapshot')) {
+      context.handle(
+        _variantNameSnapshotMeta,
+        variantNameSnapshot.isAcceptableOrUnknown(
+          data['variant_name_snapshot']!,
+          _variantNameSnapshotMeta,
+        ),
+      );
+    }
+    if (data.containsKey('qty_scaled')) {
+      context.handle(
+        _qtyScaledMeta,
+        qtyScaled.isAcceptableOrUnknown(data['qty_scaled']!, _qtyScaledMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_qtyScaledMeta);
+    }
+    if (data.containsKey('base_qty_scaled')) {
+      context.handle(
+        _baseQtyScaledMeta,
+        baseQtyScaled.isAcceptableOrUnknown(
+          data['base_qty_scaled']!,
+          _baseQtyScaledMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_baseQtyScaledMeta);
+    }
+    if (data.containsKey('unit_multiplier_scaled')) {
+      context.handle(
+        _unitMultiplierScaledMeta,
+        unitMultiplierScaled.isAcceptableOrUnknown(
+          data['unit_multiplier_scaled']!,
+          _unitMultiplierScaledMeta,
+        ),
+      );
+    }
+    if (data.containsKey('unit_cost_paisa')) {
+      context.handle(
+        _unitCostPaisaMeta,
+        unitCostPaisa.isAcceptableOrUnknown(
+          data['unit_cost_paisa']!,
+          _unitCostPaisaMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_unitCostPaisaMeta);
+    }
+    if (data.containsKey('discount_paisa')) {
+      context.handle(
+        _discountPaisaMeta,
+        discountPaisa.isAcceptableOrUnknown(
+          data['discount_paisa']!,
+          _discountPaisaMeta,
+        ),
+      );
+    }
+    if (data.containsKey('tax_rate_bps')) {
+      context.handle(
+        _taxRateBpsMeta,
+        taxRateBps.isAcceptableOrUnknown(
+          data['tax_rate_bps']!,
+          _taxRateBpsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('tax_paisa')) {
+      context.handle(
+        _taxPaisaMeta,
+        taxPaisa.isAcceptableOrUnknown(data['tax_paisa']!, _taxPaisaMeta),
+      );
+    }
+    if (data.containsKey('line_total_paisa')) {
+      context.handle(
+        _lineTotalPaisaMeta,
+        lineTotalPaisa.isAcceptableOrUnknown(
+          data['line_total_paisa']!,
+          _lineTotalPaisaMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_lineTotalPaisaMeta);
+    }
+    if (data.containsKey('returned_qty_scaled')) {
+      context.handle(
+        _returnedQtyScaledMeta,
+        returnedQtyScaled.isAcceptableOrUnknown(
+          data['returned_qty_scaled']!,
+          _returnedQtyScaledMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PurchaseItem map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PurchaseItem(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      businessId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}business_id'],
+      )!,
+      purchaseId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}purchase_id'],
+      )!,
+      productId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}product_id'],
+      )!,
+      variantId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}variant_id'],
+      )!,
+      batchId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}batch_id'],
+      ),
+      batchNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}batch_number'],
+      ),
+      expiryDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}expiry_date'],
+      ),
+      unitId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}unit_id'],
+      ),
+      unitSymbolSnapshot: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}unit_symbol_snapshot'],
+      )!,
+      productNameSnapshot: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}product_name_snapshot'],
+      )!,
+      variantNameSnapshot: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}variant_name_snapshot'],
+      )!,
+      qtyScaled: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}qty_scaled'],
+      )!,
+      baseQtyScaled: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}base_qty_scaled'],
+      )!,
+      unitMultiplierScaled: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}unit_multiplier_scaled'],
+      )!,
+      unitCostPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}unit_cost_paisa'],
+      )!,
+      discountPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}discount_paisa'],
+      )!,
+      taxRateBps: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}tax_rate_bps'],
+      )!,
+      taxPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}tax_paisa'],
+      )!,
+      lineTotalPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}line_total_paisa'],
+      )!,
+      returnedQtyScaled: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}returned_qty_scaled'],
+      )!,
+    );
+  }
+
+  @override
+  $PurchaseItemsTable createAlias(String alias) {
+    return $PurchaseItemsTable(attachedDatabase, alias);
+  }
+}
+
+class PurchaseItem extends DataClass implements Insertable<PurchaseItem> {
+  final String id;
+  final String businessId;
+  final String purchaseId;
+  final String productId;
+  final String variantId;
+  final String? batchId;
+  final String? batchNumber;
+  final int? expiryDate;
+  final String? unitId;
+  final String unitSymbolSnapshot;
+  final String productNameSnapshot;
+  final String variantNameSnapshot;
+  final int qtyScaled;
+  final int baseQtyScaled;
+  final int unitMultiplierScaled;
+  final int unitCostPaisa;
+  final int discountPaisa;
+  final int taxRateBps;
+  final int taxPaisa;
+  final int lineTotalPaisa;
+  final int returnedQtyScaled;
+  const PurchaseItem({
+    required this.id,
+    required this.businessId,
+    required this.purchaseId,
+    required this.productId,
+    required this.variantId,
+    this.batchId,
+    this.batchNumber,
+    this.expiryDate,
+    this.unitId,
+    required this.unitSymbolSnapshot,
+    required this.productNameSnapshot,
+    required this.variantNameSnapshot,
+    required this.qtyScaled,
+    required this.baseQtyScaled,
+    required this.unitMultiplierScaled,
+    required this.unitCostPaisa,
+    required this.discountPaisa,
+    required this.taxRateBps,
+    required this.taxPaisa,
+    required this.lineTotalPaisa,
+    required this.returnedQtyScaled,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['business_id'] = Variable<String>(businessId);
+    map['purchase_id'] = Variable<String>(purchaseId);
+    map['product_id'] = Variable<String>(productId);
+    map['variant_id'] = Variable<String>(variantId);
+    if (!nullToAbsent || batchId != null) {
+      map['batch_id'] = Variable<String>(batchId);
+    }
+    if (!nullToAbsent || batchNumber != null) {
+      map['batch_number'] = Variable<String>(batchNumber);
+    }
+    if (!nullToAbsent || expiryDate != null) {
+      map['expiry_date'] = Variable<int>(expiryDate);
+    }
+    if (!nullToAbsent || unitId != null) {
+      map['unit_id'] = Variable<String>(unitId);
+    }
+    map['unit_symbol_snapshot'] = Variable<String>(unitSymbolSnapshot);
+    map['product_name_snapshot'] = Variable<String>(productNameSnapshot);
+    map['variant_name_snapshot'] = Variable<String>(variantNameSnapshot);
+    map['qty_scaled'] = Variable<int>(qtyScaled);
+    map['base_qty_scaled'] = Variable<int>(baseQtyScaled);
+    map['unit_multiplier_scaled'] = Variable<int>(unitMultiplierScaled);
+    map['unit_cost_paisa'] = Variable<int>(unitCostPaisa);
+    map['discount_paisa'] = Variable<int>(discountPaisa);
+    map['tax_rate_bps'] = Variable<int>(taxRateBps);
+    map['tax_paisa'] = Variable<int>(taxPaisa);
+    map['line_total_paisa'] = Variable<int>(lineTotalPaisa);
+    map['returned_qty_scaled'] = Variable<int>(returnedQtyScaled);
+    return map;
+  }
+
+  PurchaseItemsCompanion toCompanion(bool nullToAbsent) {
+    return PurchaseItemsCompanion(
+      id: Value(id),
+      businessId: Value(businessId),
+      purchaseId: Value(purchaseId),
+      productId: Value(productId),
+      variantId: Value(variantId),
+      batchId: batchId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(batchId),
+      batchNumber: batchNumber == null && nullToAbsent
+          ? const Value.absent()
+          : Value(batchNumber),
+      expiryDate: expiryDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(expiryDate),
+      unitId: unitId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(unitId),
+      unitSymbolSnapshot: Value(unitSymbolSnapshot),
+      productNameSnapshot: Value(productNameSnapshot),
+      variantNameSnapshot: Value(variantNameSnapshot),
+      qtyScaled: Value(qtyScaled),
+      baseQtyScaled: Value(baseQtyScaled),
+      unitMultiplierScaled: Value(unitMultiplierScaled),
+      unitCostPaisa: Value(unitCostPaisa),
+      discountPaisa: Value(discountPaisa),
+      taxRateBps: Value(taxRateBps),
+      taxPaisa: Value(taxPaisa),
+      lineTotalPaisa: Value(lineTotalPaisa),
+      returnedQtyScaled: Value(returnedQtyScaled),
+    );
+  }
+
+  factory PurchaseItem.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PurchaseItem(
+      id: serializer.fromJson<String>(json['id']),
+      businessId: serializer.fromJson<String>(json['businessId']),
+      purchaseId: serializer.fromJson<String>(json['purchaseId']),
+      productId: serializer.fromJson<String>(json['productId']),
+      variantId: serializer.fromJson<String>(json['variantId']),
+      batchId: serializer.fromJson<String?>(json['batchId']),
+      batchNumber: serializer.fromJson<String?>(json['batchNumber']),
+      expiryDate: serializer.fromJson<int?>(json['expiryDate']),
+      unitId: serializer.fromJson<String?>(json['unitId']),
+      unitSymbolSnapshot: serializer.fromJson<String>(
+        json['unitSymbolSnapshot'],
+      ),
+      productNameSnapshot: serializer.fromJson<String>(
+        json['productNameSnapshot'],
+      ),
+      variantNameSnapshot: serializer.fromJson<String>(
+        json['variantNameSnapshot'],
+      ),
+      qtyScaled: serializer.fromJson<int>(json['qtyScaled']),
+      baseQtyScaled: serializer.fromJson<int>(json['baseQtyScaled']),
+      unitMultiplierScaled: serializer.fromJson<int>(
+        json['unitMultiplierScaled'],
+      ),
+      unitCostPaisa: serializer.fromJson<int>(json['unitCostPaisa']),
+      discountPaisa: serializer.fromJson<int>(json['discountPaisa']),
+      taxRateBps: serializer.fromJson<int>(json['taxRateBps']),
+      taxPaisa: serializer.fromJson<int>(json['taxPaisa']),
+      lineTotalPaisa: serializer.fromJson<int>(json['lineTotalPaisa']),
+      returnedQtyScaled: serializer.fromJson<int>(json['returnedQtyScaled']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'businessId': serializer.toJson<String>(businessId),
+      'purchaseId': serializer.toJson<String>(purchaseId),
+      'productId': serializer.toJson<String>(productId),
+      'variantId': serializer.toJson<String>(variantId),
+      'batchId': serializer.toJson<String?>(batchId),
+      'batchNumber': serializer.toJson<String?>(batchNumber),
+      'expiryDate': serializer.toJson<int?>(expiryDate),
+      'unitId': serializer.toJson<String?>(unitId),
+      'unitSymbolSnapshot': serializer.toJson<String>(unitSymbolSnapshot),
+      'productNameSnapshot': serializer.toJson<String>(productNameSnapshot),
+      'variantNameSnapshot': serializer.toJson<String>(variantNameSnapshot),
+      'qtyScaled': serializer.toJson<int>(qtyScaled),
+      'baseQtyScaled': serializer.toJson<int>(baseQtyScaled),
+      'unitMultiplierScaled': serializer.toJson<int>(unitMultiplierScaled),
+      'unitCostPaisa': serializer.toJson<int>(unitCostPaisa),
+      'discountPaisa': serializer.toJson<int>(discountPaisa),
+      'taxRateBps': serializer.toJson<int>(taxRateBps),
+      'taxPaisa': serializer.toJson<int>(taxPaisa),
+      'lineTotalPaisa': serializer.toJson<int>(lineTotalPaisa),
+      'returnedQtyScaled': serializer.toJson<int>(returnedQtyScaled),
+    };
+  }
+
+  PurchaseItem copyWith({
+    String? id,
+    String? businessId,
+    String? purchaseId,
+    String? productId,
+    String? variantId,
+    Value<String?> batchId = const Value.absent(),
+    Value<String?> batchNumber = const Value.absent(),
+    Value<int?> expiryDate = const Value.absent(),
+    Value<String?> unitId = const Value.absent(),
+    String? unitSymbolSnapshot,
+    String? productNameSnapshot,
+    String? variantNameSnapshot,
+    int? qtyScaled,
+    int? baseQtyScaled,
+    int? unitMultiplierScaled,
+    int? unitCostPaisa,
+    int? discountPaisa,
+    int? taxRateBps,
+    int? taxPaisa,
+    int? lineTotalPaisa,
+    int? returnedQtyScaled,
+  }) => PurchaseItem(
+    id: id ?? this.id,
+    businessId: businessId ?? this.businessId,
+    purchaseId: purchaseId ?? this.purchaseId,
+    productId: productId ?? this.productId,
+    variantId: variantId ?? this.variantId,
+    batchId: batchId.present ? batchId.value : this.batchId,
+    batchNumber: batchNumber.present ? batchNumber.value : this.batchNumber,
+    expiryDate: expiryDate.present ? expiryDate.value : this.expiryDate,
+    unitId: unitId.present ? unitId.value : this.unitId,
+    unitSymbolSnapshot: unitSymbolSnapshot ?? this.unitSymbolSnapshot,
+    productNameSnapshot: productNameSnapshot ?? this.productNameSnapshot,
+    variantNameSnapshot: variantNameSnapshot ?? this.variantNameSnapshot,
+    qtyScaled: qtyScaled ?? this.qtyScaled,
+    baseQtyScaled: baseQtyScaled ?? this.baseQtyScaled,
+    unitMultiplierScaled: unitMultiplierScaled ?? this.unitMultiplierScaled,
+    unitCostPaisa: unitCostPaisa ?? this.unitCostPaisa,
+    discountPaisa: discountPaisa ?? this.discountPaisa,
+    taxRateBps: taxRateBps ?? this.taxRateBps,
+    taxPaisa: taxPaisa ?? this.taxPaisa,
+    lineTotalPaisa: lineTotalPaisa ?? this.lineTotalPaisa,
+    returnedQtyScaled: returnedQtyScaled ?? this.returnedQtyScaled,
+  );
+  PurchaseItem copyWithCompanion(PurchaseItemsCompanion data) {
+    return PurchaseItem(
+      id: data.id.present ? data.id.value : this.id,
+      businessId: data.businessId.present
+          ? data.businessId.value
+          : this.businessId,
+      purchaseId: data.purchaseId.present
+          ? data.purchaseId.value
+          : this.purchaseId,
+      productId: data.productId.present ? data.productId.value : this.productId,
+      variantId: data.variantId.present ? data.variantId.value : this.variantId,
+      batchId: data.batchId.present ? data.batchId.value : this.batchId,
+      batchNumber: data.batchNumber.present
+          ? data.batchNumber.value
+          : this.batchNumber,
+      expiryDate: data.expiryDate.present
+          ? data.expiryDate.value
+          : this.expiryDate,
+      unitId: data.unitId.present ? data.unitId.value : this.unitId,
+      unitSymbolSnapshot: data.unitSymbolSnapshot.present
+          ? data.unitSymbolSnapshot.value
+          : this.unitSymbolSnapshot,
+      productNameSnapshot: data.productNameSnapshot.present
+          ? data.productNameSnapshot.value
+          : this.productNameSnapshot,
+      variantNameSnapshot: data.variantNameSnapshot.present
+          ? data.variantNameSnapshot.value
+          : this.variantNameSnapshot,
+      qtyScaled: data.qtyScaled.present ? data.qtyScaled.value : this.qtyScaled,
+      baseQtyScaled: data.baseQtyScaled.present
+          ? data.baseQtyScaled.value
+          : this.baseQtyScaled,
+      unitMultiplierScaled: data.unitMultiplierScaled.present
+          ? data.unitMultiplierScaled.value
+          : this.unitMultiplierScaled,
+      unitCostPaisa: data.unitCostPaisa.present
+          ? data.unitCostPaisa.value
+          : this.unitCostPaisa,
+      discountPaisa: data.discountPaisa.present
+          ? data.discountPaisa.value
+          : this.discountPaisa,
+      taxRateBps: data.taxRateBps.present
+          ? data.taxRateBps.value
+          : this.taxRateBps,
+      taxPaisa: data.taxPaisa.present ? data.taxPaisa.value : this.taxPaisa,
+      lineTotalPaisa: data.lineTotalPaisa.present
+          ? data.lineTotalPaisa.value
+          : this.lineTotalPaisa,
+      returnedQtyScaled: data.returnedQtyScaled.present
+          ? data.returnedQtyScaled.value
+          : this.returnedQtyScaled,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PurchaseItem(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('purchaseId: $purchaseId, ')
+          ..write('productId: $productId, ')
+          ..write('variantId: $variantId, ')
+          ..write('batchId: $batchId, ')
+          ..write('batchNumber: $batchNumber, ')
+          ..write('expiryDate: $expiryDate, ')
+          ..write('unitId: $unitId, ')
+          ..write('unitSymbolSnapshot: $unitSymbolSnapshot, ')
+          ..write('productNameSnapshot: $productNameSnapshot, ')
+          ..write('variantNameSnapshot: $variantNameSnapshot, ')
+          ..write('qtyScaled: $qtyScaled, ')
+          ..write('baseQtyScaled: $baseQtyScaled, ')
+          ..write('unitMultiplierScaled: $unitMultiplierScaled, ')
+          ..write('unitCostPaisa: $unitCostPaisa, ')
+          ..write('discountPaisa: $discountPaisa, ')
+          ..write('taxRateBps: $taxRateBps, ')
+          ..write('taxPaisa: $taxPaisa, ')
+          ..write('lineTotalPaisa: $lineTotalPaisa, ')
+          ..write('returnedQtyScaled: $returnedQtyScaled')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hashAll([
+    id,
+    businessId,
+    purchaseId,
+    productId,
+    variantId,
+    batchId,
+    batchNumber,
+    expiryDate,
+    unitId,
+    unitSymbolSnapshot,
+    productNameSnapshot,
+    variantNameSnapshot,
+    qtyScaled,
+    baseQtyScaled,
+    unitMultiplierScaled,
+    unitCostPaisa,
+    discountPaisa,
+    taxRateBps,
+    taxPaisa,
+    lineTotalPaisa,
+    returnedQtyScaled,
+  ]);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PurchaseItem &&
+          other.id == this.id &&
+          other.businessId == this.businessId &&
+          other.purchaseId == this.purchaseId &&
+          other.productId == this.productId &&
+          other.variantId == this.variantId &&
+          other.batchId == this.batchId &&
+          other.batchNumber == this.batchNumber &&
+          other.expiryDate == this.expiryDate &&
+          other.unitId == this.unitId &&
+          other.unitSymbolSnapshot == this.unitSymbolSnapshot &&
+          other.productNameSnapshot == this.productNameSnapshot &&
+          other.variantNameSnapshot == this.variantNameSnapshot &&
+          other.qtyScaled == this.qtyScaled &&
+          other.baseQtyScaled == this.baseQtyScaled &&
+          other.unitMultiplierScaled == this.unitMultiplierScaled &&
+          other.unitCostPaisa == this.unitCostPaisa &&
+          other.discountPaisa == this.discountPaisa &&
+          other.taxRateBps == this.taxRateBps &&
+          other.taxPaisa == this.taxPaisa &&
+          other.lineTotalPaisa == this.lineTotalPaisa &&
+          other.returnedQtyScaled == this.returnedQtyScaled);
+}
+
+class PurchaseItemsCompanion extends UpdateCompanion<PurchaseItem> {
+  final Value<String> id;
+  final Value<String> businessId;
+  final Value<String> purchaseId;
+  final Value<String> productId;
+  final Value<String> variantId;
+  final Value<String?> batchId;
+  final Value<String?> batchNumber;
+  final Value<int?> expiryDate;
+  final Value<String?> unitId;
+  final Value<String> unitSymbolSnapshot;
+  final Value<String> productNameSnapshot;
+  final Value<String> variantNameSnapshot;
+  final Value<int> qtyScaled;
+  final Value<int> baseQtyScaled;
+  final Value<int> unitMultiplierScaled;
+  final Value<int> unitCostPaisa;
+  final Value<int> discountPaisa;
+  final Value<int> taxRateBps;
+  final Value<int> taxPaisa;
+  final Value<int> lineTotalPaisa;
+  final Value<int> returnedQtyScaled;
+  final Value<int> rowid;
+  const PurchaseItemsCompanion({
+    this.id = const Value.absent(),
+    this.businessId = const Value.absent(),
+    this.purchaseId = const Value.absent(),
+    this.productId = const Value.absent(),
+    this.variantId = const Value.absent(),
+    this.batchId = const Value.absent(),
+    this.batchNumber = const Value.absent(),
+    this.expiryDate = const Value.absent(),
+    this.unitId = const Value.absent(),
+    this.unitSymbolSnapshot = const Value.absent(),
+    this.productNameSnapshot = const Value.absent(),
+    this.variantNameSnapshot = const Value.absent(),
+    this.qtyScaled = const Value.absent(),
+    this.baseQtyScaled = const Value.absent(),
+    this.unitMultiplierScaled = const Value.absent(),
+    this.unitCostPaisa = const Value.absent(),
+    this.discountPaisa = const Value.absent(),
+    this.taxRateBps = const Value.absent(),
+    this.taxPaisa = const Value.absent(),
+    this.lineTotalPaisa = const Value.absent(),
+    this.returnedQtyScaled = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PurchaseItemsCompanion.insert({
+    required String id,
+    required String businessId,
+    required String purchaseId,
+    required String productId,
+    required String variantId,
+    this.batchId = const Value.absent(),
+    this.batchNumber = const Value.absent(),
+    this.expiryDate = const Value.absent(),
+    this.unitId = const Value.absent(),
+    this.unitSymbolSnapshot = const Value.absent(),
+    required String productNameSnapshot,
+    this.variantNameSnapshot = const Value.absent(),
+    required int qtyScaled,
+    required int baseQtyScaled,
+    this.unitMultiplierScaled = const Value.absent(),
+    required int unitCostPaisa,
+    this.discountPaisa = const Value.absent(),
+    this.taxRateBps = const Value.absent(),
+    this.taxPaisa = const Value.absent(),
+    required int lineTotalPaisa,
+    this.returnedQtyScaled = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       businessId = Value(businessId),
+       purchaseId = Value(purchaseId),
+       productId = Value(productId),
+       variantId = Value(variantId),
+       productNameSnapshot = Value(productNameSnapshot),
+       qtyScaled = Value(qtyScaled),
+       baseQtyScaled = Value(baseQtyScaled),
+       unitCostPaisa = Value(unitCostPaisa),
+       lineTotalPaisa = Value(lineTotalPaisa);
+  static Insertable<PurchaseItem> custom({
+    Expression<String>? id,
+    Expression<String>? businessId,
+    Expression<String>? purchaseId,
+    Expression<String>? productId,
+    Expression<String>? variantId,
+    Expression<String>? batchId,
+    Expression<String>? batchNumber,
+    Expression<int>? expiryDate,
+    Expression<String>? unitId,
+    Expression<String>? unitSymbolSnapshot,
+    Expression<String>? productNameSnapshot,
+    Expression<String>? variantNameSnapshot,
+    Expression<int>? qtyScaled,
+    Expression<int>? baseQtyScaled,
+    Expression<int>? unitMultiplierScaled,
+    Expression<int>? unitCostPaisa,
+    Expression<int>? discountPaisa,
+    Expression<int>? taxRateBps,
+    Expression<int>? taxPaisa,
+    Expression<int>? lineTotalPaisa,
+    Expression<int>? returnedQtyScaled,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (businessId != null) 'business_id': businessId,
+      if (purchaseId != null) 'purchase_id': purchaseId,
+      if (productId != null) 'product_id': productId,
+      if (variantId != null) 'variant_id': variantId,
+      if (batchId != null) 'batch_id': batchId,
+      if (batchNumber != null) 'batch_number': batchNumber,
+      if (expiryDate != null) 'expiry_date': expiryDate,
+      if (unitId != null) 'unit_id': unitId,
+      if (unitSymbolSnapshot != null)
+        'unit_symbol_snapshot': unitSymbolSnapshot,
+      if (productNameSnapshot != null)
+        'product_name_snapshot': productNameSnapshot,
+      if (variantNameSnapshot != null)
+        'variant_name_snapshot': variantNameSnapshot,
+      if (qtyScaled != null) 'qty_scaled': qtyScaled,
+      if (baseQtyScaled != null) 'base_qty_scaled': baseQtyScaled,
+      if (unitMultiplierScaled != null)
+        'unit_multiplier_scaled': unitMultiplierScaled,
+      if (unitCostPaisa != null) 'unit_cost_paisa': unitCostPaisa,
+      if (discountPaisa != null) 'discount_paisa': discountPaisa,
+      if (taxRateBps != null) 'tax_rate_bps': taxRateBps,
+      if (taxPaisa != null) 'tax_paisa': taxPaisa,
+      if (lineTotalPaisa != null) 'line_total_paisa': lineTotalPaisa,
+      if (returnedQtyScaled != null) 'returned_qty_scaled': returnedQtyScaled,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PurchaseItemsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? businessId,
+    Value<String>? purchaseId,
+    Value<String>? productId,
+    Value<String>? variantId,
+    Value<String?>? batchId,
+    Value<String?>? batchNumber,
+    Value<int?>? expiryDate,
+    Value<String?>? unitId,
+    Value<String>? unitSymbolSnapshot,
+    Value<String>? productNameSnapshot,
+    Value<String>? variantNameSnapshot,
+    Value<int>? qtyScaled,
+    Value<int>? baseQtyScaled,
+    Value<int>? unitMultiplierScaled,
+    Value<int>? unitCostPaisa,
+    Value<int>? discountPaisa,
+    Value<int>? taxRateBps,
+    Value<int>? taxPaisa,
+    Value<int>? lineTotalPaisa,
+    Value<int>? returnedQtyScaled,
+    Value<int>? rowid,
+  }) {
+    return PurchaseItemsCompanion(
+      id: id ?? this.id,
+      businessId: businessId ?? this.businessId,
+      purchaseId: purchaseId ?? this.purchaseId,
+      productId: productId ?? this.productId,
+      variantId: variantId ?? this.variantId,
+      batchId: batchId ?? this.batchId,
+      batchNumber: batchNumber ?? this.batchNumber,
+      expiryDate: expiryDate ?? this.expiryDate,
+      unitId: unitId ?? this.unitId,
+      unitSymbolSnapshot: unitSymbolSnapshot ?? this.unitSymbolSnapshot,
+      productNameSnapshot: productNameSnapshot ?? this.productNameSnapshot,
+      variantNameSnapshot: variantNameSnapshot ?? this.variantNameSnapshot,
+      qtyScaled: qtyScaled ?? this.qtyScaled,
+      baseQtyScaled: baseQtyScaled ?? this.baseQtyScaled,
+      unitMultiplierScaled: unitMultiplierScaled ?? this.unitMultiplierScaled,
+      unitCostPaisa: unitCostPaisa ?? this.unitCostPaisa,
+      discountPaisa: discountPaisa ?? this.discountPaisa,
+      taxRateBps: taxRateBps ?? this.taxRateBps,
+      taxPaisa: taxPaisa ?? this.taxPaisa,
+      lineTotalPaisa: lineTotalPaisa ?? this.lineTotalPaisa,
+      returnedQtyScaled: returnedQtyScaled ?? this.returnedQtyScaled,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (businessId.present) {
+      map['business_id'] = Variable<String>(businessId.value);
+    }
+    if (purchaseId.present) {
+      map['purchase_id'] = Variable<String>(purchaseId.value);
+    }
+    if (productId.present) {
+      map['product_id'] = Variable<String>(productId.value);
+    }
+    if (variantId.present) {
+      map['variant_id'] = Variable<String>(variantId.value);
+    }
+    if (batchId.present) {
+      map['batch_id'] = Variable<String>(batchId.value);
+    }
+    if (batchNumber.present) {
+      map['batch_number'] = Variable<String>(batchNumber.value);
+    }
+    if (expiryDate.present) {
+      map['expiry_date'] = Variable<int>(expiryDate.value);
+    }
+    if (unitId.present) {
+      map['unit_id'] = Variable<String>(unitId.value);
+    }
+    if (unitSymbolSnapshot.present) {
+      map['unit_symbol_snapshot'] = Variable<String>(unitSymbolSnapshot.value);
+    }
+    if (productNameSnapshot.present) {
+      map['product_name_snapshot'] = Variable<String>(
+        productNameSnapshot.value,
+      );
+    }
+    if (variantNameSnapshot.present) {
+      map['variant_name_snapshot'] = Variable<String>(
+        variantNameSnapshot.value,
+      );
+    }
+    if (qtyScaled.present) {
+      map['qty_scaled'] = Variable<int>(qtyScaled.value);
+    }
+    if (baseQtyScaled.present) {
+      map['base_qty_scaled'] = Variable<int>(baseQtyScaled.value);
+    }
+    if (unitMultiplierScaled.present) {
+      map['unit_multiplier_scaled'] = Variable<int>(unitMultiplierScaled.value);
+    }
+    if (unitCostPaisa.present) {
+      map['unit_cost_paisa'] = Variable<int>(unitCostPaisa.value);
+    }
+    if (discountPaisa.present) {
+      map['discount_paisa'] = Variable<int>(discountPaisa.value);
+    }
+    if (taxRateBps.present) {
+      map['tax_rate_bps'] = Variable<int>(taxRateBps.value);
+    }
+    if (taxPaisa.present) {
+      map['tax_paisa'] = Variable<int>(taxPaisa.value);
+    }
+    if (lineTotalPaisa.present) {
+      map['line_total_paisa'] = Variable<int>(lineTotalPaisa.value);
+    }
+    if (returnedQtyScaled.present) {
+      map['returned_qty_scaled'] = Variable<int>(returnedQtyScaled.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PurchaseItemsCompanion(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('purchaseId: $purchaseId, ')
+          ..write('productId: $productId, ')
+          ..write('variantId: $variantId, ')
+          ..write('batchId: $batchId, ')
+          ..write('batchNumber: $batchNumber, ')
+          ..write('expiryDate: $expiryDate, ')
+          ..write('unitId: $unitId, ')
+          ..write('unitSymbolSnapshot: $unitSymbolSnapshot, ')
+          ..write('productNameSnapshot: $productNameSnapshot, ')
+          ..write('variantNameSnapshot: $variantNameSnapshot, ')
+          ..write('qtyScaled: $qtyScaled, ')
+          ..write('baseQtyScaled: $baseQtyScaled, ')
+          ..write('unitMultiplierScaled: $unitMultiplierScaled, ')
+          ..write('unitCostPaisa: $unitCostPaisa, ')
+          ..write('discountPaisa: $discountPaisa, ')
+          ..write('taxRateBps: $taxRateBps, ')
+          ..write('taxPaisa: $taxPaisa, ')
+          ..write('lineTotalPaisa: $lineTotalPaisa, ')
+          ..write('returnedQtyScaled: $returnedQtyScaled, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PurchasePaymentsTable extends PurchasePayments
+    with TableInfo<$PurchasePaymentsTable, PurchasePayment> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PurchasePaymentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _businessIdMeta = const VerificationMeta(
+    'businessId',
+  );
+  @override
+  late final GeneratedColumn<String> businessId = GeneratedColumn<String>(
+    'business_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES businesses (id)',
+    ),
+  );
+  static const VerificationMeta _purchaseIdMeta = const VerificationMeta(
+    'purchaseId',
+  );
+  @override
+  late final GeneratedColumn<String> purchaseId = GeneratedColumn<String>(
+    'purchase_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES purchases (id)',
+    ),
+  );
+  static const VerificationMeta _supplierIdMeta = const VerificationMeta(
+    'supplierId',
+  );
+  @override
+  late final GeneratedColumn<String> supplierId = GeneratedColumn<String>(
+    'supplier_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES product_suppliers (id)',
+    ),
+  );
+  static const VerificationMeta _paymentMethodMeta = const VerificationMeta(
+    'paymentMethod',
+  );
+  @override
+  late final GeneratedColumn<String> paymentMethod = GeneratedColumn<String>(
+    'payment_method',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _amountPaisaMeta = const VerificationMeta(
+    'amountPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> amountPaisa = GeneratedColumn<int>(
+    'amount_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _transactionRefMeta = const VerificationMeta(
+    'transactionRef',
+  );
+  @override
+  late final GeneratedColumn<String> transactionRef = GeneratedColumn<String>(
+    'transaction_ref',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _paidFromCashDrawerMeta =
+      const VerificationMeta('paidFromCashDrawer');
+  @override
+  late final GeneratedColumn<bool> paidFromCashDrawer = GeneratedColumn<bool>(
+    'paid_from_cash_drawer',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("paid_from_cash_drawer" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _shiftIdMeta = const VerificationMeta(
+    'shiftId',
+  );
+  @override
+  late final GeneratedColumn<String> shiftId = GeneratedColumn<String>(
+    'shift_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _actorUserIdMeta = const VerificationMeta(
+    'actorUserId',
+  );
+  @override
+  late final GeneratedColumn<String> actorUserId = GeneratedColumn<String>(
+    'actor_user_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _idempotencyKeyMeta = const VerificationMeta(
+    'idempotencyKey',
+  );
+  @override
+  late final GeneratedColumn<String> idempotencyKey = GeneratedColumn<String>(
+    'idempotency_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _paidAtMeta = const VerificationMeta('paidAt');
+  @override
+  late final GeneratedColumn<int> paidAt = GeneratedColumn<int>(
+    'paid_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    businessId,
+    purchaseId,
+    supplierId,
+    paymentMethod,
+    amountPaisa,
+    transactionRef,
+    paidFromCashDrawer,
+    shiftId,
+    notes,
+    actorUserId,
+    idempotencyKey,
+    paidAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'purchase_payments';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PurchasePayment> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('business_id')) {
+      context.handle(
+        _businessIdMeta,
+        businessId.isAcceptableOrUnknown(data['business_id']!, _businessIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_businessIdMeta);
+    }
+    if (data.containsKey('purchase_id')) {
+      context.handle(
+        _purchaseIdMeta,
+        purchaseId.isAcceptableOrUnknown(data['purchase_id']!, _purchaseIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_purchaseIdMeta);
+    }
+    if (data.containsKey('supplier_id')) {
+      context.handle(
+        _supplierIdMeta,
+        supplierId.isAcceptableOrUnknown(data['supplier_id']!, _supplierIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_supplierIdMeta);
+    }
+    if (data.containsKey('payment_method')) {
+      context.handle(
+        _paymentMethodMeta,
+        paymentMethod.isAcceptableOrUnknown(
+          data['payment_method']!,
+          _paymentMethodMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_paymentMethodMeta);
+    }
+    if (data.containsKey('amount_paisa')) {
+      context.handle(
+        _amountPaisaMeta,
+        amountPaisa.isAcceptableOrUnknown(
+          data['amount_paisa']!,
+          _amountPaisaMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_amountPaisaMeta);
+    }
+    if (data.containsKey('transaction_ref')) {
+      context.handle(
+        _transactionRefMeta,
+        transactionRef.isAcceptableOrUnknown(
+          data['transaction_ref']!,
+          _transactionRefMeta,
+        ),
+      );
+    }
+    if (data.containsKey('paid_from_cash_drawer')) {
+      context.handle(
+        _paidFromCashDrawerMeta,
+        paidFromCashDrawer.isAcceptableOrUnknown(
+          data['paid_from_cash_drawer']!,
+          _paidFromCashDrawerMeta,
+        ),
+      );
+    }
+    if (data.containsKey('shift_id')) {
+      context.handle(
+        _shiftIdMeta,
+        shiftId.isAcceptableOrUnknown(data['shift_id']!, _shiftIdMeta),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('actor_user_id')) {
+      context.handle(
+        _actorUserIdMeta,
+        actorUserId.isAcceptableOrUnknown(
+          data['actor_user_id']!,
+          _actorUserIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_actorUserIdMeta);
+    }
+    if (data.containsKey('idempotency_key')) {
+      context.handle(
+        _idempotencyKeyMeta,
+        idempotencyKey.isAcceptableOrUnknown(
+          data['idempotency_key']!,
+          _idempotencyKeyMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_idempotencyKeyMeta);
+    }
+    if (data.containsKey('paid_at')) {
+      context.handle(
+        _paidAtMeta,
+        paidAt.isAcceptableOrUnknown(data['paid_at']!, _paidAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_paidAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {businessId, idempotencyKey},
+  ];
+  @override
+  PurchasePayment map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PurchasePayment(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      businessId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}business_id'],
+      )!,
+      purchaseId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}purchase_id'],
+      )!,
+      supplierId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}supplier_id'],
+      )!,
+      paymentMethod: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payment_method'],
+      )!,
+      amountPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}amount_paisa'],
+      )!,
+      transactionRef: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}transaction_ref'],
+      ),
+      paidFromCashDrawer: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}paid_from_cash_drawer'],
+      )!,
+      shiftId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}shift_id'],
+      ),
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+      actorUserId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}actor_user_id'],
+      )!,
+      idempotencyKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}idempotency_key'],
+      )!,
+      paidAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}paid_at'],
+      )!,
+    );
+  }
+
+  @override
+  $PurchasePaymentsTable createAlias(String alias) {
+    return $PurchasePaymentsTable(attachedDatabase, alias);
+  }
+}
+
+class PurchasePayment extends DataClass implements Insertable<PurchasePayment> {
+  final String id;
+  final String businessId;
+  final String purchaseId;
+  final String supplierId;
+  final String paymentMethod;
+  final int amountPaisa;
+  final String? transactionRef;
+  final bool paidFromCashDrawer;
+  final String? shiftId;
+  final String? notes;
+  final String actorUserId;
+  final String idempotencyKey;
+  final int paidAt;
+  const PurchasePayment({
+    required this.id,
+    required this.businessId,
+    required this.purchaseId,
+    required this.supplierId,
+    required this.paymentMethod,
+    required this.amountPaisa,
+    this.transactionRef,
+    required this.paidFromCashDrawer,
+    this.shiftId,
+    this.notes,
+    required this.actorUserId,
+    required this.idempotencyKey,
+    required this.paidAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['business_id'] = Variable<String>(businessId);
+    map['purchase_id'] = Variable<String>(purchaseId);
+    map['supplier_id'] = Variable<String>(supplierId);
+    map['payment_method'] = Variable<String>(paymentMethod);
+    map['amount_paisa'] = Variable<int>(amountPaisa);
+    if (!nullToAbsent || transactionRef != null) {
+      map['transaction_ref'] = Variable<String>(transactionRef);
+    }
+    map['paid_from_cash_drawer'] = Variable<bool>(paidFromCashDrawer);
+    if (!nullToAbsent || shiftId != null) {
+      map['shift_id'] = Variable<String>(shiftId);
+    }
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    map['actor_user_id'] = Variable<String>(actorUserId);
+    map['idempotency_key'] = Variable<String>(idempotencyKey);
+    map['paid_at'] = Variable<int>(paidAt);
+    return map;
+  }
+
+  PurchasePaymentsCompanion toCompanion(bool nullToAbsent) {
+    return PurchasePaymentsCompanion(
+      id: Value(id),
+      businessId: Value(businessId),
+      purchaseId: Value(purchaseId),
+      supplierId: Value(supplierId),
+      paymentMethod: Value(paymentMethod),
+      amountPaisa: Value(amountPaisa),
+      transactionRef: transactionRef == null && nullToAbsent
+          ? const Value.absent()
+          : Value(transactionRef),
+      paidFromCashDrawer: Value(paidFromCashDrawer),
+      shiftId: shiftId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(shiftId),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+      actorUserId: Value(actorUserId),
+      idempotencyKey: Value(idempotencyKey),
+      paidAt: Value(paidAt),
+    );
+  }
+
+  factory PurchasePayment.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PurchasePayment(
+      id: serializer.fromJson<String>(json['id']),
+      businessId: serializer.fromJson<String>(json['businessId']),
+      purchaseId: serializer.fromJson<String>(json['purchaseId']),
+      supplierId: serializer.fromJson<String>(json['supplierId']),
+      paymentMethod: serializer.fromJson<String>(json['paymentMethod']),
+      amountPaisa: serializer.fromJson<int>(json['amountPaisa']),
+      transactionRef: serializer.fromJson<String?>(json['transactionRef']),
+      paidFromCashDrawer: serializer.fromJson<bool>(json['paidFromCashDrawer']),
+      shiftId: serializer.fromJson<String?>(json['shiftId']),
+      notes: serializer.fromJson<String?>(json['notes']),
+      actorUserId: serializer.fromJson<String>(json['actorUserId']),
+      idempotencyKey: serializer.fromJson<String>(json['idempotencyKey']),
+      paidAt: serializer.fromJson<int>(json['paidAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'businessId': serializer.toJson<String>(businessId),
+      'purchaseId': serializer.toJson<String>(purchaseId),
+      'supplierId': serializer.toJson<String>(supplierId),
+      'paymentMethod': serializer.toJson<String>(paymentMethod),
+      'amountPaisa': serializer.toJson<int>(amountPaisa),
+      'transactionRef': serializer.toJson<String?>(transactionRef),
+      'paidFromCashDrawer': serializer.toJson<bool>(paidFromCashDrawer),
+      'shiftId': serializer.toJson<String?>(shiftId),
+      'notes': serializer.toJson<String?>(notes),
+      'actorUserId': serializer.toJson<String>(actorUserId),
+      'idempotencyKey': serializer.toJson<String>(idempotencyKey),
+      'paidAt': serializer.toJson<int>(paidAt),
+    };
+  }
+
+  PurchasePayment copyWith({
+    String? id,
+    String? businessId,
+    String? purchaseId,
+    String? supplierId,
+    String? paymentMethod,
+    int? amountPaisa,
+    Value<String?> transactionRef = const Value.absent(),
+    bool? paidFromCashDrawer,
+    Value<String?> shiftId = const Value.absent(),
+    Value<String?> notes = const Value.absent(),
+    String? actorUserId,
+    String? idempotencyKey,
+    int? paidAt,
+  }) => PurchasePayment(
+    id: id ?? this.id,
+    businessId: businessId ?? this.businessId,
+    purchaseId: purchaseId ?? this.purchaseId,
+    supplierId: supplierId ?? this.supplierId,
+    paymentMethod: paymentMethod ?? this.paymentMethod,
+    amountPaisa: amountPaisa ?? this.amountPaisa,
+    transactionRef: transactionRef.present
+        ? transactionRef.value
+        : this.transactionRef,
+    paidFromCashDrawer: paidFromCashDrawer ?? this.paidFromCashDrawer,
+    shiftId: shiftId.present ? shiftId.value : this.shiftId,
+    notes: notes.present ? notes.value : this.notes,
+    actorUserId: actorUserId ?? this.actorUserId,
+    idempotencyKey: idempotencyKey ?? this.idempotencyKey,
+    paidAt: paidAt ?? this.paidAt,
+  );
+  PurchasePayment copyWithCompanion(PurchasePaymentsCompanion data) {
+    return PurchasePayment(
+      id: data.id.present ? data.id.value : this.id,
+      businessId: data.businessId.present
+          ? data.businessId.value
+          : this.businessId,
+      purchaseId: data.purchaseId.present
+          ? data.purchaseId.value
+          : this.purchaseId,
+      supplierId: data.supplierId.present
+          ? data.supplierId.value
+          : this.supplierId,
+      paymentMethod: data.paymentMethod.present
+          ? data.paymentMethod.value
+          : this.paymentMethod,
+      amountPaisa: data.amountPaisa.present
+          ? data.amountPaisa.value
+          : this.amountPaisa,
+      transactionRef: data.transactionRef.present
+          ? data.transactionRef.value
+          : this.transactionRef,
+      paidFromCashDrawer: data.paidFromCashDrawer.present
+          ? data.paidFromCashDrawer.value
+          : this.paidFromCashDrawer,
+      shiftId: data.shiftId.present ? data.shiftId.value : this.shiftId,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      actorUserId: data.actorUserId.present
+          ? data.actorUserId.value
+          : this.actorUserId,
+      idempotencyKey: data.idempotencyKey.present
+          ? data.idempotencyKey.value
+          : this.idempotencyKey,
+      paidAt: data.paidAt.present ? data.paidAt.value : this.paidAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PurchasePayment(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('purchaseId: $purchaseId, ')
+          ..write('supplierId: $supplierId, ')
+          ..write('paymentMethod: $paymentMethod, ')
+          ..write('amountPaisa: $amountPaisa, ')
+          ..write('transactionRef: $transactionRef, ')
+          ..write('paidFromCashDrawer: $paidFromCashDrawer, ')
+          ..write('shiftId: $shiftId, ')
+          ..write('notes: $notes, ')
+          ..write('actorUserId: $actorUserId, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('paidAt: $paidAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    businessId,
+    purchaseId,
+    supplierId,
+    paymentMethod,
+    amountPaisa,
+    transactionRef,
+    paidFromCashDrawer,
+    shiftId,
+    notes,
+    actorUserId,
+    idempotencyKey,
+    paidAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PurchasePayment &&
+          other.id == this.id &&
+          other.businessId == this.businessId &&
+          other.purchaseId == this.purchaseId &&
+          other.supplierId == this.supplierId &&
+          other.paymentMethod == this.paymentMethod &&
+          other.amountPaisa == this.amountPaisa &&
+          other.transactionRef == this.transactionRef &&
+          other.paidFromCashDrawer == this.paidFromCashDrawer &&
+          other.shiftId == this.shiftId &&
+          other.notes == this.notes &&
+          other.actorUserId == this.actorUserId &&
+          other.idempotencyKey == this.idempotencyKey &&
+          other.paidAt == this.paidAt);
+}
+
+class PurchasePaymentsCompanion extends UpdateCompanion<PurchasePayment> {
+  final Value<String> id;
+  final Value<String> businessId;
+  final Value<String> purchaseId;
+  final Value<String> supplierId;
+  final Value<String> paymentMethod;
+  final Value<int> amountPaisa;
+  final Value<String?> transactionRef;
+  final Value<bool> paidFromCashDrawer;
+  final Value<String?> shiftId;
+  final Value<String?> notes;
+  final Value<String> actorUserId;
+  final Value<String> idempotencyKey;
+  final Value<int> paidAt;
+  final Value<int> rowid;
+  const PurchasePaymentsCompanion({
+    this.id = const Value.absent(),
+    this.businessId = const Value.absent(),
+    this.purchaseId = const Value.absent(),
+    this.supplierId = const Value.absent(),
+    this.paymentMethod = const Value.absent(),
+    this.amountPaisa = const Value.absent(),
+    this.transactionRef = const Value.absent(),
+    this.paidFromCashDrawer = const Value.absent(),
+    this.shiftId = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.actorUserId = const Value.absent(),
+    this.idempotencyKey = const Value.absent(),
+    this.paidAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PurchasePaymentsCompanion.insert({
+    required String id,
+    required String businessId,
+    required String purchaseId,
+    required String supplierId,
+    required String paymentMethod,
+    required int amountPaisa,
+    this.transactionRef = const Value.absent(),
+    this.paidFromCashDrawer = const Value.absent(),
+    this.shiftId = const Value.absent(),
+    this.notes = const Value.absent(),
+    required String actorUserId,
+    required String idempotencyKey,
+    required int paidAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       businessId = Value(businessId),
+       purchaseId = Value(purchaseId),
+       supplierId = Value(supplierId),
+       paymentMethod = Value(paymentMethod),
+       amountPaisa = Value(amountPaisa),
+       actorUserId = Value(actorUserId),
+       idempotencyKey = Value(idempotencyKey),
+       paidAt = Value(paidAt);
+  static Insertable<PurchasePayment> custom({
+    Expression<String>? id,
+    Expression<String>? businessId,
+    Expression<String>? purchaseId,
+    Expression<String>? supplierId,
+    Expression<String>? paymentMethod,
+    Expression<int>? amountPaisa,
+    Expression<String>? transactionRef,
+    Expression<bool>? paidFromCashDrawer,
+    Expression<String>? shiftId,
+    Expression<String>? notes,
+    Expression<String>? actorUserId,
+    Expression<String>? idempotencyKey,
+    Expression<int>? paidAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (businessId != null) 'business_id': businessId,
+      if (purchaseId != null) 'purchase_id': purchaseId,
+      if (supplierId != null) 'supplier_id': supplierId,
+      if (paymentMethod != null) 'payment_method': paymentMethod,
+      if (amountPaisa != null) 'amount_paisa': amountPaisa,
+      if (transactionRef != null) 'transaction_ref': transactionRef,
+      if (paidFromCashDrawer != null)
+        'paid_from_cash_drawer': paidFromCashDrawer,
+      if (shiftId != null) 'shift_id': shiftId,
+      if (notes != null) 'notes': notes,
+      if (actorUserId != null) 'actor_user_id': actorUserId,
+      if (idempotencyKey != null) 'idempotency_key': idempotencyKey,
+      if (paidAt != null) 'paid_at': paidAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PurchasePaymentsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? businessId,
+    Value<String>? purchaseId,
+    Value<String>? supplierId,
+    Value<String>? paymentMethod,
+    Value<int>? amountPaisa,
+    Value<String?>? transactionRef,
+    Value<bool>? paidFromCashDrawer,
+    Value<String?>? shiftId,
+    Value<String?>? notes,
+    Value<String>? actorUserId,
+    Value<String>? idempotencyKey,
+    Value<int>? paidAt,
+    Value<int>? rowid,
+  }) {
+    return PurchasePaymentsCompanion(
+      id: id ?? this.id,
+      businessId: businessId ?? this.businessId,
+      purchaseId: purchaseId ?? this.purchaseId,
+      supplierId: supplierId ?? this.supplierId,
+      paymentMethod: paymentMethod ?? this.paymentMethod,
+      amountPaisa: amountPaisa ?? this.amountPaisa,
+      transactionRef: transactionRef ?? this.transactionRef,
+      paidFromCashDrawer: paidFromCashDrawer ?? this.paidFromCashDrawer,
+      shiftId: shiftId ?? this.shiftId,
+      notes: notes ?? this.notes,
+      actorUserId: actorUserId ?? this.actorUserId,
+      idempotencyKey: idempotencyKey ?? this.idempotencyKey,
+      paidAt: paidAt ?? this.paidAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (businessId.present) {
+      map['business_id'] = Variable<String>(businessId.value);
+    }
+    if (purchaseId.present) {
+      map['purchase_id'] = Variable<String>(purchaseId.value);
+    }
+    if (supplierId.present) {
+      map['supplier_id'] = Variable<String>(supplierId.value);
+    }
+    if (paymentMethod.present) {
+      map['payment_method'] = Variable<String>(paymentMethod.value);
+    }
+    if (amountPaisa.present) {
+      map['amount_paisa'] = Variable<int>(amountPaisa.value);
+    }
+    if (transactionRef.present) {
+      map['transaction_ref'] = Variable<String>(transactionRef.value);
+    }
+    if (paidFromCashDrawer.present) {
+      map['paid_from_cash_drawer'] = Variable<bool>(paidFromCashDrawer.value);
+    }
+    if (shiftId.present) {
+      map['shift_id'] = Variable<String>(shiftId.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (actorUserId.present) {
+      map['actor_user_id'] = Variable<String>(actorUserId.value);
+    }
+    if (idempotencyKey.present) {
+      map['idempotency_key'] = Variable<String>(idempotencyKey.value);
+    }
+    if (paidAt.present) {
+      map['paid_at'] = Variable<int>(paidAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PurchasePaymentsCompanion(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('purchaseId: $purchaseId, ')
+          ..write('supplierId: $supplierId, ')
+          ..write('paymentMethod: $paymentMethod, ')
+          ..write('amountPaisa: $amountPaisa, ')
+          ..write('transactionRef: $transactionRef, ')
+          ..write('paidFromCashDrawer: $paidFromCashDrawer, ')
+          ..write('shiftId: $shiftId, ')
+          ..write('notes: $notes, ')
+          ..write('actorUserId: $actorUserId, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('paidAt: $paidAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PurchaseReturnsTable extends PurchaseReturns
+    with TableInfo<$PurchaseReturnsTable, PurchaseReturn> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PurchaseReturnsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _businessIdMeta = const VerificationMeta(
+    'businessId',
+  );
+  @override
+  late final GeneratedColumn<String> businessId = GeneratedColumn<String>(
+    'business_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES businesses (id)',
+    ),
+  );
+  static const VerificationMeta _storeIdMeta = const VerificationMeta(
+    'storeId',
+  );
+  @override
+  late final GeneratedColumn<String> storeId = GeneratedColumn<String>(
+    'store_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES stores (id)',
+    ),
+  );
+  static const VerificationMeta _deviceIdMeta = const VerificationMeta(
+    'deviceId',
+  );
+  @override
+  late final GeneratedColumn<String> deviceId = GeneratedColumn<String>(
+    'device_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _purchaseIdMeta = const VerificationMeta(
+    'purchaseId',
+  );
+  @override
+  late final GeneratedColumn<String> purchaseId = GeneratedColumn<String>(
+    'purchase_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES purchases (id)',
+    ),
+  );
+  static const VerificationMeta _supplierIdMeta = const VerificationMeta(
+    'supplierId',
+  );
+  @override
+  late final GeneratedColumn<String> supplierId = GeneratedColumn<String>(
+    'supplier_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES product_suppliers (id)',
+    ),
+  );
+  static const VerificationMeta _shiftIdMeta = const VerificationMeta(
+    'shiftId',
+  );
+  @override
+  late final GeneratedColumn<String> shiftId = GeneratedColumn<String>(
+    'shift_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES cash_shifts (id)',
+    ),
+  );
+  static const VerificationMeta _returnNumberMeta = const VerificationMeta(
+    'returnNumber',
+  );
+  @override
+  late final GeneratedColumn<String> returnNumber = GeneratedColumn<String>(
+    'return_number',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _totalRefundPaisaMeta = const VerificationMeta(
+    'totalRefundPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> totalRefundPaisa = GeneratedColumn<int>(
+    'total_refund_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _settlementMethodMeta = const VerificationMeta(
+    'settlementMethod',
+  );
+  @override
+  late final GeneratedColumn<String> settlementMethod = GeneratedColumn<String>(
+    'settlement_method',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _paidToCashDrawerMeta = const VerificationMeta(
+    'paidToCashDrawer',
+  );
+  @override
+  late final GeneratedColumn<bool> paidToCashDrawer = GeneratedColumn<bool>(
+    'paid_to_cash_drawer',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("paid_to_cash_drawer" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _reasonMeta = const VerificationMeta('reason');
+  @override
+  late final GeneratedColumn<String> reason = GeneratedColumn<String>(
+    'reason',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _actorUserIdMeta = const VerificationMeta(
+    'actorUserId',
+  );
+  @override
+  late final GeneratedColumn<String> actorUserId = GeneratedColumn<String>(
+    'actor_user_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _idempotencyKeyMeta = const VerificationMeta(
+    'idempotencyKey',
+  );
+  @override
+  late final GeneratedColumn<String> idempotencyKey = GeneratedColumn<String>(
+    'idempotency_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    businessId,
+    storeId,
+    deviceId,
+    purchaseId,
+    supplierId,
+    shiftId,
+    returnNumber,
+    totalRefundPaisa,
+    settlementMethod,
+    paidToCashDrawer,
+    reason,
+    actorUserId,
+    idempotencyKey,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'purchase_returns';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PurchaseReturn> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('business_id')) {
+      context.handle(
+        _businessIdMeta,
+        businessId.isAcceptableOrUnknown(data['business_id']!, _businessIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_businessIdMeta);
+    }
+    if (data.containsKey('store_id')) {
+      context.handle(
+        _storeIdMeta,
+        storeId.isAcceptableOrUnknown(data['store_id']!, _storeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_storeIdMeta);
+    }
+    if (data.containsKey('device_id')) {
+      context.handle(
+        _deviceIdMeta,
+        deviceId.isAcceptableOrUnknown(data['device_id']!, _deviceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_deviceIdMeta);
+    }
+    if (data.containsKey('purchase_id')) {
+      context.handle(
+        _purchaseIdMeta,
+        purchaseId.isAcceptableOrUnknown(data['purchase_id']!, _purchaseIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_purchaseIdMeta);
+    }
+    if (data.containsKey('supplier_id')) {
+      context.handle(
+        _supplierIdMeta,
+        supplierId.isAcceptableOrUnknown(data['supplier_id']!, _supplierIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_supplierIdMeta);
+    }
+    if (data.containsKey('shift_id')) {
+      context.handle(
+        _shiftIdMeta,
+        shiftId.isAcceptableOrUnknown(data['shift_id']!, _shiftIdMeta),
+      );
+    }
+    if (data.containsKey('return_number')) {
+      context.handle(
+        _returnNumberMeta,
+        returnNumber.isAcceptableOrUnknown(
+          data['return_number']!,
+          _returnNumberMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_returnNumberMeta);
+    }
+    if (data.containsKey('total_refund_paisa')) {
+      context.handle(
+        _totalRefundPaisaMeta,
+        totalRefundPaisa.isAcceptableOrUnknown(
+          data['total_refund_paisa']!,
+          _totalRefundPaisaMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_totalRefundPaisaMeta);
+    }
+    if (data.containsKey('settlement_method')) {
+      context.handle(
+        _settlementMethodMeta,
+        settlementMethod.isAcceptableOrUnknown(
+          data['settlement_method']!,
+          _settlementMethodMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_settlementMethodMeta);
+    }
+    if (data.containsKey('paid_to_cash_drawer')) {
+      context.handle(
+        _paidToCashDrawerMeta,
+        paidToCashDrawer.isAcceptableOrUnknown(
+          data['paid_to_cash_drawer']!,
+          _paidToCashDrawerMeta,
+        ),
+      );
+    }
+    if (data.containsKey('reason')) {
+      context.handle(
+        _reasonMeta,
+        reason.isAcceptableOrUnknown(data['reason']!, _reasonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_reasonMeta);
+    }
+    if (data.containsKey('actor_user_id')) {
+      context.handle(
+        _actorUserIdMeta,
+        actorUserId.isAcceptableOrUnknown(
+          data['actor_user_id']!,
+          _actorUserIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_actorUserIdMeta);
+    }
+    if (data.containsKey('idempotency_key')) {
+      context.handle(
+        _idempotencyKeyMeta,
+        idempotencyKey.isAcceptableOrUnknown(
+          data['idempotency_key']!,
+          _idempotencyKeyMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_idempotencyKeyMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {businessId, returnNumber},
+    {businessId, idempotencyKey},
+  ];
+  @override
+  PurchaseReturn map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PurchaseReturn(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      businessId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}business_id'],
+      )!,
+      storeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}store_id'],
+      )!,
+      deviceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}device_id'],
+      )!,
+      purchaseId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}purchase_id'],
+      )!,
+      supplierId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}supplier_id'],
+      )!,
+      shiftId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}shift_id'],
+      ),
+      returnNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}return_number'],
+      )!,
+      totalRefundPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}total_refund_paisa'],
+      )!,
+      settlementMethod: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}settlement_method'],
+      )!,
+      paidToCashDrawer: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}paid_to_cash_drawer'],
+      )!,
+      reason: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reason'],
+      )!,
+      actorUserId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}actor_user_id'],
+      )!,
+      idempotencyKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}idempotency_key'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $PurchaseReturnsTable createAlias(String alias) {
+    return $PurchaseReturnsTable(attachedDatabase, alias);
+  }
+}
+
+class PurchaseReturn extends DataClass implements Insertable<PurchaseReturn> {
+  final String id;
+  final String businessId;
+  final String storeId;
+  final String deviceId;
+  final String purchaseId;
+  final String supplierId;
+  final String? shiftId;
+  final String returnNumber;
+  final int totalRefundPaisa;
+  final String settlementMethod;
+  final bool paidToCashDrawer;
+  final String reason;
+  final String actorUserId;
+  final String idempotencyKey;
+  final int createdAt;
+  const PurchaseReturn({
+    required this.id,
+    required this.businessId,
+    required this.storeId,
+    required this.deviceId,
+    required this.purchaseId,
+    required this.supplierId,
+    this.shiftId,
+    required this.returnNumber,
+    required this.totalRefundPaisa,
+    required this.settlementMethod,
+    required this.paidToCashDrawer,
+    required this.reason,
+    required this.actorUserId,
+    required this.idempotencyKey,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['business_id'] = Variable<String>(businessId);
+    map['store_id'] = Variable<String>(storeId);
+    map['device_id'] = Variable<String>(deviceId);
+    map['purchase_id'] = Variable<String>(purchaseId);
+    map['supplier_id'] = Variable<String>(supplierId);
+    if (!nullToAbsent || shiftId != null) {
+      map['shift_id'] = Variable<String>(shiftId);
+    }
+    map['return_number'] = Variable<String>(returnNumber);
+    map['total_refund_paisa'] = Variable<int>(totalRefundPaisa);
+    map['settlement_method'] = Variable<String>(settlementMethod);
+    map['paid_to_cash_drawer'] = Variable<bool>(paidToCashDrawer);
+    map['reason'] = Variable<String>(reason);
+    map['actor_user_id'] = Variable<String>(actorUserId);
+    map['idempotency_key'] = Variable<String>(idempotencyKey);
+    map['created_at'] = Variable<int>(createdAt);
+    return map;
+  }
+
+  PurchaseReturnsCompanion toCompanion(bool nullToAbsent) {
+    return PurchaseReturnsCompanion(
+      id: Value(id),
+      businessId: Value(businessId),
+      storeId: Value(storeId),
+      deviceId: Value(deviceId),
+      purchaseId: Value(purchaseId),
+      supplierId: Value(supplierId),
+      shiftId: shiftId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(shiftId),
+      returnNumber: Value(returnNumber),
+      totalRefundPaisa: Value(totalRefundPaisa),
+      settlementMethod: Value(settlementMethod),
+      paidToCashDrawer: Value(paidToCashDrawer),
+      reason: Value(reason),
+      actorUserId: Value(actorUserId),
+      idempotencyKey: Value(idempotencyKey),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory PurchaseReturn.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PurchaseReturn(
+      id: serializer.fromJson<String>(json['id']),
+      businessId: serializer.fromJson<String>(json['businessId']),
+      storeId: serializer.fromJson<String>(json['storeId']),
+      deviceId: serializer.fromJson<String>(json['deviceId']),
+      purchaseId: serializer.fromJson<String>(json['purchaseId']),
+      supplierId: serializer.fromJson<String>(json['supplierId']),
+      shiftId: serializer.fromJson<String?>(json['shiftId']),
+      returnNumber: serializer.fromJson<String>(json['returnNumber']),
+      totalRefundPaisa: serializer.fromJson<int>(json['totalRefundPaisa']),
+      settlementMethod: serializer.fromJson<String>(json['settlementMethod']),
+      paidToCashDrawer: serializer.fromJson<bool>(json['paidToCashDrawer']),
+      reason: serializer.fromJson<String>(json['reason']),
+      actorUserId: serializer.fromJson<String>(json['actorUserId']),
+      idempotencyKey: serializer.fromJson<String>(json['idempotencyKey']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'businessId': serializer.toJson<String>(businessId),
+      'storeId': serializer.toJson<String>(storeId),
+      'deviceId': serializer.toJson<String>(deviceId),
+      'purchaseId': serializer.toJson<String>(purchaseId),
+      'supplierId': serializer.toJson<String>(supplierId),
+      'shiftId': serializer.toJson<String?>(shiftId),
+      'returnNumber': serializer.toJson<String>(returnNumber),
+      'totalRefundPaisa': serializer.toJson<int>(totalRefundPaisa),
+      'settlementMethod': serializer.toJson<String>(settlementMethod),
+      'paidToCashDrawer': serializer.toJson<bool>(paidToCashDrawer),
+      'reason': serializer.toJson<String>(reason),
+      'actorUserId': serializer.toJson<String>(actorUserId),
+      'idempotencyKey': serializer.toJson<String>(idempotencyKey),
+      'createdAt': serializer.toJson<int>(createdAt),
+    };
+  }
+
+  PurchaseReturn copyWith({
+    String? id,
+    String? businessId,
+    String? storeId,
+    String? deviceId,
+    String? purchaseId,
+    String? supplierId,
+    Value<String?> shiftId = const Value.absent(),
+    String? returnNumber,
+    int? totalRefundPaisa,
+    String? settlementMethod,
+    bool? paidToCashDrawer,
+    String? reason,
+    String? actorUserId,
+    String? idempotencyKey,
+    int? createdAt,
+  }) => PurchaseReturn(
+    id: id ?? this.id,
+    businessId: businessId ?? this.businessId,
+    storeId: storeId ?? this.storeId,
+    deviceId: deviceId ?? this.deviceId,
+    purchaseId: purchaseId ?? this.purchaseId,
+    supplierId: supplierId ?? this.supplierId,
+    shiftId: shiftId.present ? shiftId.value : this.shiftId,
+    returnNumber: returnNumber ?? this.returnNumber,
+    totalRefundPaisa: totalRefundPaisa ?? this.totalRefundPaisa,
+    settlementMethod: settlementMethod ?? this.settlementMethod,
+    paidToCashDrawer: paidToCashDrawer ?? this.paidToCashDrawer,
+    reason: reason ?? this.reason,
+    actorUserId: actorUserId ?? this.actorUserId,
+    idempotencyKey: idempotencyKey ?? this.idempotencyKey,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  PurchaseReturn copyWithCompanion(PurchaseReturnsCompanion data) {
+    return PurchaseReturn(
+      id: data.id.present ? data.id.value : this.id,
+      businessId: data.businessId.present
+          ? data.businessId.value
+          : this.businessId,
+      storeId: data.storeId.present ? data.storeId.value : this.storeId,
+      deviceId: data.deviceId.present ? data.deviceId.value : this.deviceId,
+      purchaseId: data.purchaseId.present
+          ? data.purchaseId.value
+          : this.purchaseId,
+      supplierId: data.supplierId.present
+          ? data.supplierId.value
+          : this.supplierId,
+      shiftId: data.shiftId.present ? data.shiftId.value : this.shiftId,
+      returnNumber: data.returnNumber.present
+          ? data.returnNumber.value
+          : this.returnNumber,
+      totalRefundPaisa: data.totalRefundPaisa.present
+          ? data.totalRefundPaisa.value
+          : this.totalRefundPaisa,
+      settlementMethod: data.settlementMethod.present
+          ? data.settlementMethod.value
+          : this.settlementMethod,
+      paidToCashDrawer: data.paidToCashDrawer.present
+          ? data.paidToCashDrawer.value
+          : this.paidToCashDrawer,
+      reason: data.reason.present ? data.reason.value : this.reason,
+      actorUserId: data.actorUserId.present
+          ? data.actorUserId.value
+          : this.actorUserId,
+      idempotencyKey: data.idempotencyKey.present
+          ? data.idempotencyKey.value
+          : this.idempotencyKey,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PurchaseReturn(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('storeId: $storeId, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('purchaseId: $purchaseId, ')
+          ..write('supplierId: $supplierId, ')
+          ..write('shiftId: $shiftId, ')
+          ..write('returnNumber: $returnNumber, ')
+          ..write('totalRefundPaisa: $totalRefundPaisa, ')
+          ..write('settlementMethod: $settlementMethod, ')
+          ..write('paidToCashDrawer: $paidToCashDrawer, ')
+          ..write('reason: $reason, ')
+          ..write('actorUserId: $actorUserId, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    businessId,
+    storeId,
+    deviceId,
+    purchaseId,
+    supplierId,
+    shiftId,
+    returnNumber,
+    totalRefundPaisa,
+    settlementMethod,
+    paidToCashDrawer,
+    reason,
+    actorUserId,
+    idempotencyKey,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PurchaseReturn &&
+          other.id == this.id &&
+          other.businessId == this.businessId &&
+          other.storeId == this.storeId &&
+          other.deviceId == this.deviceId &&
+          other.purchaseId == this.purchaseId &&
+          other.supplierId == this.supplierId &&
+          other.shiftId == this.shiftId &&
+          other.returnNumber == this.returnNumber &&
+          other.totalRefundPaisa == this.totalRefundPaisa &&
+          other.settlementMethod == this.settlementMethod &&
+          other.paidToCashDrawer == this.paidToCashDrawer &&
+          other.reason == this.reason &&
+          other.actorUserId == this.actorUserId &&
+          other.idempotencyKey == this.idempotencyKey &&
+          other.createdAt == this.createdAt);
+}
+
+class PurchaseReturnsCompanion extends UpdateCompanion<PurchaseReturn> {
+  final Value<String> id;
+  final Value<String> businessId;
+  final Value<String> storeId;
+  final Value<String> deviceId;
+  final Value<String> purchaseId;
+  final Value<String> supplierId;
+  final Value<String?> shiftId;
+  final Value<String> returnNumber;
+  final Value<int> totalRefundPaisa;
+  final Value<String> settlementMethod;
+  final Value<bool> paidToCashDrawer;
+  final Value<String> reason;
+  final Value<String> actorUserId;
+  final Value<String> idempotencyKey;
+  final Value<int> createdAt;
+  final Value<int> rowid;
+  const PurchaseReturnsCompanion({
+    this.id = const Value.absent(),
+    this.businessId = const Value.absent(),
+    this.storeId = const Value.absent(),
+    this.deviceId = const Value.absent(),
+    this.purchaseId = const Value.absent(),
+    this.supplierId = const Value.absent(),
+    this.shiftId = const Value.absent(),
+    this.returnNumber = const Value.absent(),
+    this.totalRefundPaisa = const Value.absent(),
+    this.settlementMethod = const Value.absent(),
+    this.paidToCashDrawer = const Value.absent(),
+    this.reason = const Value.absent(),
+    this.actorUserId = const Value.absent(),
+    this.idempotencyKey = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PurchaseReturnsCompanion.insert({
+    required String id,
+    required String businessId,
+    required String storeId,
+    required String deviceId,
+    required String purchaseId,
+    required String supplierId,
+    this.shiftId = const Value.absent(),
+    required String returnNumber,
+    required int totalRefundPaisa,
+    required String settlementMethod,
+    this.paidToCashDrawer = const Value.absent(),
+    required String reason,
+    required String actorUserId,
+    required String idempotencyKey,
+    required int createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       businessId = Value(businessId),
+       storeId = Value(storeId),
+       deviceId = Value(deviceId),
+       purchaseId = Value(purchaseId),
+       supplierId = Value(supplierId),
+       returnNumber = Value(returnNumber),
+       totalRefundPaisa = Value(totalRefundPaisa),
+       settlementMethod = Value(settlementMethod),
+       reason = Value(reason),
+       actorUserId = Value(actorUserId),
+       idempotencyKey = Value(idempotencyKey),
+       createdAt = Value(createdAt);
+  static Insertable<PurchaseReturn> custom({
+    Expression<String>? id,
+    Expression<String>? businessId,
+    Expression<String>? storeId,
+    Expression<String>? deviceId,
+    Expression<String>? purchaseId,
+    Expression<String>? supplierId,
+    Expression<String>? shiftId,
+    Expression<String>? returnNumber,
+    Expression<int>? totalRefundPaisa,
+    Expression<String>? settlementMethod,
+    Expression<bool>? paidToCashDrawer,
+    Expression<String>? reason,
+    Expression<String>? actorUserId,
+    Expression<String>? idempotencyKey,
+    Expression<int>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (businessId != null) 'business_id': businessId,
+      if (storeId != null) 'store_id': storeId,
+      if (deviceId != null) 'device_id': deviceId,
+      if (purchaseId != null) 'purchase_id': purchaseId,
+      if (supplierId != null) 'supplier_id': supplierId,
+      if (shiftId != null) 'shift_id': shiftId,
+      if (returnNumber != null) 'return_number': returnNumber,
+      if (totalRefundPaisa != null) 'total_refund_paisa': totalRefundPaisa,
+      if (settlementMethod != null) 'settlement_method': settlementMethod,
+      if (paidToCashDrawer != null) 'paid_to_cash_drawer': paidToCashDrawer,
+      if (reason != null) 'reason': reason,
+      if (actorUserId != null) 'actor_user_id': actorUserId,
+      if (idempotencyKey != null) 'idempotency_key': idempotencyKey,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PurchaseReturnsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? businessId,
+    Value<String>? storeId,
+    Value<String>? deviceId,
+    Value<String>? purchaseId,
+    Value<String>? supplierId,
+    Value<String?>? shiftId,
+    Value<String>? returnNumber,
+    Value<int>? totalRefundPaisa,
+    Value<String>? settlementMethod,
+    Value<bool>? paidToCashDrawer,
+    Value<String>? reason,
+    Value<String>? actorUserId,
+    Value<String>? idempotencyKey,
+    Value<int>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return PurchaseReturnsCompanion(
+      id: id ?? this.id,
+      businessId: businessId ?? this.businessId,
+      storeId: storeId ?? this.storeId,
+      deviceId: deviceId ?? this.deviceId,
+      purchaseId: purchaseId ?? this.purchaseId,
+      supplierId: supplierId ?? this.supplierId,
+      shiftId: shiftId ?? this.shiftId,
+      returnNumber: returnNumber ?? this.returnNumber,
+      totalRefundPaisa: totalRefundPaisa ?? this.totalRefundPaisa,
+      settlementMethod: settlementMethod ?? this.settlementMethod,
+      paidToCashDrawer: paidToCashDrawer ?? this.paidToCashDrawer,
+      reason: reason ?? this.reason,
+      actorUserId: actorUserId ?? this.actorUserId,
+      idempotencyKey: idempotencyKey ?? this.idempotencyKey,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (businessId.present) {
+      map['business_id'] = Variable<String>(businessId.value);
+    }
+    if (storeId.present) {
+      map['store_id'] = Variable<String>(storeId.value);
+    }
+    if (deviceId.present) {
+      map['device_id'] = Variable<String>(deviceId.value);
+    }
+    if (purchaseId.present) {
+      map['purchase_id'] = Variable<String>(purchaseId.value);
+    }
+    if (supplierId.present) {
+      map['supplier_id'] = Variable<String>(supplierId.value);
+    }
+    if (shiftId.present) {
+      map['shift_id'] = Variable<String>(shiftId.value);
+    }
+    if (returnNumber.present) {
+      map['return_number'] = Variable<String>(returnNumber.value);
+    }
+    if (totalRefundPaisa.present) {
+      map['total_refund_paisa'] = Variable<int>(totalRefundPaisa.value);
+    }
+    if (settlementMethod.present) {
+      map['settlement_method'] = Variable<String>(settlementMethod.value);
+    }
+    if (paidToCashDrawer.present) {
+      map['paid_to_cash_drawer'] = Variable<bool>(paidToCashDrawer.value);
+    }
+    if (reason.present) {
+      map['reason'] = Variable<String>(reason.value);
+    }
+    if (actorUserId.present) {
+      map['actor_user_id'] = Variable<String>(actorUserId.value);
+    }
+    if (idempotencyKey.present) {
+      map['idempotency_key'] = Variable<String>(idempotencyKey.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PurchaseReturnsCompanion(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('storeId: $storeId, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('purchaseId: $purchaseId, ')
+          ..write('supplierId: $supplierId, ')
+          ..write('shiftId: $shiftId, ')
+          ..write('returnNumber: $returnNumber, ')
+          ..write('totalRefundPaisa: $totalRefundPaisa, ')
+          ..write('settlementMethod: $settlementMethod, ')
+          ..write('paidToCashDrawer: $paidToCashDrawer, ')
+          ..write('reason: $reason, ')
+          ..write('actorUserId: $actorUserId, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PurchaseReturnItemsTable extends PurchaseReturnItems
+    with TableInfo<$PurchaseReturnItemsTable, PurchaseReturnItem> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PurchaseReturnItemsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _businessIdMeta = const VerificationMeta(
+    'businessId',
+  );
+  @override
+  late final GeneratedColumn<String> businessId = GeneratedColumn<String>(
+    'business_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES businesses (id)',
+    ),
+  );
+  static const VerificationMeta _purchaseReturnIdMeta = const VerificationMeta(
+    'purchaseReturnId',
+  );
+  @override
+  late final GeneratedColumn<String> purchaseReturnId = GeneratedColumn<String>(
+    'purchase_return_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES purchase_returns (id)',
+    ),
+  );
+  static const VerificationMeta _purchaseItemIdMeta = const VerificationMeta(
+    'purchaseItemId',
+  );
+  @override
+  late final GeneratedColumn<String> purchaseItemId = GeneratedColumn<String>(
+    'purchase_item_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES purchase_items (id)',
+    ),
+  );
+  static const VerificationMeta _variantIdMeta = const VerificationMeta(
+    'variantId',
+  );
+  @override
+  late final GeneratedColumn<String> variantId = GeneratedColumn<String>(
+    'variant_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _batchIdMeta = const VerificationMeta(
+    'batchId',
+  );
+  @override
+  late final GeneratedColumn<String> batchId = GeneratedColumn<String>(
+    'batch_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _qtyScaledMeta = const VerificationMeta(
+    'qtyScaled',
+  );
+  @override
+  late final GeneratedColumn<int> qtyScaled = GeneratedColumn<int>(
+    'qty_scaled',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _baseQtyScaledMeta = const VerificationMeta(
+    'baseQtyScaled',
+  );
+  @override
+  late final GeneratedColumn<int> baseQtyScaled = GeneratedColumn<int>(
+    'base_qty_scaled',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _refundAmountPaisaMeta = const VerificationMeta(
+    'refundAmountPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> refundAmountPaisa = GeneratedColumn<int>(
+    'refund_amount_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    businessId,
+    purchaseReturnId,
+    purchaseItemId,
+    variantId,
+    batchId,
+    qtyScaled,
+    baseQtyScaled,
+    refundAmountPaisa,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'purchase_return_items';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PurchaseReturnItem> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('business_id')) {
+      context.handle(
+        _businessIdMeta,
+        businessId.isAcceptableOrUnknown(data['business_id']!, _businessIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_businessIdMeta);
+    }
+    if (data.containsKey('purchase_return_id')) {
+      context.handle(
+        _purchaseReturnIdMeta,
+        purchaseReturnId.isAcceptableOrUnknown(
+          data['purchase_return_id']!,
+          _purchaseReturnIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_purchaseReturnIdMeta);
+    }
+    if (data.containsKey('purchase_item_id')) {
+      context.handle(
+        _purchaseItemIdMeta,
+        purchaseItemId.isAcceptableOrUnknown(
+          data['purchase_item_id']!,
+          _purchaseItemIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_purchaseItemIdMeta);
+    }
+    if (data.containsKey('variant_id')) {
+      context.handle(
+        _variantIdMeta,
+        variantId.isAcceptableOrUnknown(data['variant_id']!, _variantIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_variantIdMeta);
+    }
+    if (data.containsKey('batch_id')) {
+      context.handle(
+        _batchIdMeta,
+        batchId.isAcceptableOrUnknown(data['batch_id']!, _batchIdMeta),
+      );
+    }
+    if (data.containsKey('qty_scaled')) {
+      context.handle(
+        _qtyScaledMeta,
+        qtyScaled.isAcceptableOrUnknown(data['qty_scaled']!, _qtyScaledMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_qtyScaledMeta);
+    }
+    if (data.containsKey('base_qty_scaled')) {
+      context.handle(
+        _baseQtyScaledMeta,
+        baseQtyScaled.isAcceptableOrUnknown(
+          data['base_qty_scaled']!,
+          _baseQtyScaledMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_baseQtyScaledMeta);
+    }
+    if (data.containsKey('refund_amount_paisa')) {
+      context.handle(
+        _refundAmountPaisaMeta,
+        refundAmountPaisa.isAcceptableOrUnknown(
+          data['refund_amount_paisa']!,
+          _refundAmountPaisaMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_refundAmountPaisaMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PurchaseReturnItem map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PurchaseReturnItem(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      businessId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}business_id'],
+      )!,
+      purchaseReturnId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}purchase_return_id'],
+      )!,
+      purchaseItemId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}purchase_item_id'],
+      )!,
+      variantId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}variant_id'],
+      )!,
+      batchId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}batch_id'],
+      ),
+      qtyScaled: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}qty_scaled'],
+      )!,
+      baseQtyScaled: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}base_qty_scaled'],
+      )!,
+      refundAmountPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}refund_amount_paisa'],
+      )!,
+    );
+  }
+
+  @override
+  $PurchaseReturnItemsTable createAlias(String alias) {
+    return $PurchaseReturnItemsTable(attachedDatabase, alias);
+  }
+}
+
+class PurchaseReturnItem extends DataClass
+    implements Insertable<PurchaseReturnItem> {
+  final String id;
+  final String businessId;
+  final String purchaseReturnId;
+  final String purchaseItemId;
+  final String variantId;
+  final String? batchId;
+  final int qtyScaled;
+  final int baseQtyScaled;
+  final int refundAmountPaisa;
+  const PurchaseReturnItem({
+    required this.id,
+    required this.businessId,
+    required this.purchaseReturnId,
+    required this.purchaseItemId,
+    required this.variantId,
+    this.batchId,
+    required this.qtyScaled,
+    required this.baseQtyScaled,
+    required this.refundAmountPaisa,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['business_id'] = Variable<String>(businessId);
+    map['purchase_return_id'] = Variable<String>(purchaseReturnId);
+    map['purchase_item_id'] = Variable<String>(purchaseItemId);
+    map['variant_id'] = Variable<String>(variantId);
+    if (!nullToAbsent || batchId != null) {
+      map['batch_id'] = Variable<String>(batchId);
+    }
+    map['qty_scaled'] = Variable<int>(qtyScaled);
+    map['base_qty_scaled'] = Variable<int>(baseQtyScaled);
+    map['refund_amount_paisa'] = Variable<int>(refundAmountPaisa);
+    return map;
+  }
+
+  PurchaseReturnItemsCompanion toCompanion(bool nullToAbsent) {
+    return PurchaseReturnItemsCompanion(
+      id: Value(id),
+      businessId: Value(businessId),
+      purchaseReturnId: Value(purchaseReturnId),
+      purchaseItemId: Value(purchaseItemId),
+      variantId: Value(variantId),
+      batchId: batchId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(batchId),
+      qtyScaled: Value(qtyScaled),
+      baseQtyScaled: Value(baseQtyScaled),
+      refundAmountPaisa: Value(refundAmountPaisa),
+    );
+  }
+
+  factory PurchaseReturnItem.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PurchaseReturnItem(
+      id: serializer.fromJson<String>(json['id']),
+      businessId: serializer.fromJson<String>(json['businessId']),
+      purchaseReturnId: serializer.fromJson<String>(json['purchaseReturnId']),
+      purchaseItemId: serializer.fromJson<String>(json['purchaseItemId']),
+      variantId: serializer.fromJson<String>(json['variantId']),
+      batchId: serializer.fromJson<String?>(json['batchId']),
+      qtyScaled: serializer.fromJson<int>(json['qtyScaled']),
+      baseQtyScaled: serializer.fromJson<int>(json['baseQtyScaled']),
+      refundAmountPaisa: serializer.fromJson<int>(json['refundAmountPaisa']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'businessId': serializer.toJson<String>(businessId),
+      'purchaseReturnId': serializer.toJson<String>(purchaseReturnId),
+      'purchaseItemId': serializer.toJson<String>(purchaseItemId),
+      'variantId': serializer.toJson<String>(variantId),
+      'batchId': serializer.toJson<String?>(batchId),
+      'qtyScaled': serializer.toJson<int>(qtyScaled),
+      'baseQtyScaled': serializer.toJson<int>(baseQtyScaled),
+      'refundAmountPaisa': serializer.toJson<int>(refundAmountPaisa),
+    };
+  }
+
+  PurchaseReturnItem copyWith({
+    String? id,
+    String? businessId,
+    String? purchaseReturnId,
+    String? purchaseItemId,
+    String? variantId,
+    Value<String?> batchId = const Value.absent(),
+    int? qtyScaled,
+    int? baseQtyScaled,
+    int? refundAmountPaisa,
+  }) => PurchaseReturnItem(
+    id: id ?? this.id,
+    businessId: businessId ?? this.businessId,
+    purchaseReturnId: purchaseReturnId ?? this.purchaseReturnId,
+    purchaseItemId: purchaseItemId ?? this.purchaseItemId,
+    variantId: variantId ?? this.variantId,
+    batchId: batchId.present ? batchId.value : this.batchId,
+    qtyScaled: qtyScaled ?? this.qtyScaled,
+    baseQtyScaled: baseQtyScaled ?? this.baseQtyScaled,
+    refundAmountPaisa: refundAmountPaisa ?? this.refundAmountPaisa,
+  );
+  PurchaseReturnItem copyWithCompanion(PurchaseReturnItemsCompanion data) {
+    return PurchaseReturnItem(
+      id: data.id.present ? data.id.value : this.id,
+      businessId: data.businessId.present
+          ? data.businessId.value
+          : this.businessId,
+      purchaseReturnId: data.purchaseReturnId.present
+          ? data.purchaseReturnId.value
+          : this.purchaseReturnId,
+      purchaseItemId: data.purchaseItemId.present
+          ? data.purchaseItemId.value
+          : this.purchaseItemId,
+      variantId: data.variantId.present ? data.variantId.value : this.variantId,
+      batchId: data.batchId.present ? data.batchId.value : this.batchId,
+      qtyScaled: data.qtyScaled.present ? data.qtyScaled.value : this.qtyScaled,
+      baseQtyScaled: data.baseQtyScaled.present
+          ? data.baseQtyScaled.value
+          : this.baseQtyScaled,
+      refundAmountPaisa: data.refundAmountPaisa.present
+          ? data.refundAmountPaisa.value
+          : this.refundAmountPaisa,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PurchaseReturnItem(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('purchaseReturnId: $purchaseReturnId, ')
+          ..write('purchaseItemId: $purchaseItemId, ')
+          ..write('variantId: $variantId, ')
+          ..write('batchId: $batchId, ')
+          ..write('qtyScaled: $qtyScaled, ')
+          ..write('baseQtyScaled: $baseQtyScaled, ')
+          ..write('refundAmountPaisa: $refundAmountPaisa')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    businessId,
+    purchaseReturnId,
+    purchaseItemId,
+    variantId,
+    batchId,
+    qtyScaled,
+    baseQtyScaled,
+    refundAmountPaisa,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PurchaseReturnItem &&
+          other.id == this.id &&
+          other.businessId == this.businessId &&
+          other.purchaseReturnId == this.purchaseReturnId &&
+          other.purchaseItemId == this.purchaseItemId &&
+          other.variantId == this.variantId &&
+          other.batchId == this.batchId &&
+          other.qtyScaled == this.qtyScaled &&
+          other.baseQtyScaled == this.baseQtyScaled &&
+          other.refundAmountPaisa == this.refundAmountPaisa);
+}
+
+class PurchaseReturnItemsCompanion extends UpdateCompanion<PurchaseReturnItem> {
+  final Value<String> id;
+  final Value<String> businessId;
+  final Value<String> purchaseReturnId;
+  final Value<String> purchaseItemId;
+  final Value<String> variantId;
+  final Value<String?> batchId;
+  final Value<int> qtyScaled;
+  final Value<int> baseQtyScaled;
+  final Value<int> refundAmountPaisa;
+  final Value<int> rowid;
+  const PurchaseReturnItemsCompanion({
+    this.id = const Value.absent(),
+    this.businessId = const Value.absent(),
+    this.purchaseReturnId = const Value.absent(),
+    this.purchaseItemId = const Value.absent(),
+    this.variantId = const Value.absent(),
+    this.batchId = const Value.absent(),
+    this.qtyScaled = const Value.absent(),
+    this.baseQtyScaled = const Value.absent(),
+    this.refundAmountPaisa = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PurchaseReturnItemsCompanion.insert({
+    required String id,
+    required String businessId,
+    required String purchaseReturnId,
+    required String purchaseItemId,
+    required String variantId,
+    this.batchId = const Value.absent(),
+    required int qtyScaled,
+    required int baseQtyScaled,
+    required int refundAmountPaisa,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       businessId = Value(businessId),
+       purchaseReturnId = Value(purchaseReturnId),
+       purchaseItemId = Value(purchaseItemId),
+       variantId = Value(variantId),
+       qtyScaled = Value(qtyScaled),
+       baseQtyScaled = Value(baseQtyScaled),
+       refundAmountPaisa = Value(refundAmountPaisa);
+  static Insertable<PurchaseReturnItem> custom({
+    Expression<String>? id,
+    Expression<String>? businessId,
+    Expression<String>? purchaseReturnId,
+    Expression<String>? purchaseItemId,
+    Expression<String>? variantId,
+    Expression<String>? batchId,
+    Expression<int>? qtyScaled,
+    Expression<int>? baseQtyScaled,
+    Expression<int>? refundAmountPaisa,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (businessId != null) 'business_id': businessId,
+      if (purchaseReturnId != null) 'purchase_return_id': purchaseReturnId,
+      if (purchaseItemId != null) 'purchase_item_id': purchaseItemId,
+      if (variantId != null) 'variant_id': variantId,
+      if (batchId != null) 'batch_id': batchId,
+      if (qtyScaled != null) 'qty_scaled': qtyScaled,
+      if (baseQtyScaled != null) 'base_qty_scaled': baseQtyScaled,
+      if (refundAmountPaisa != null) 'refund_amount_paisa': refundAmountPaisa,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PurchaseReturnItemsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? businessId,
+    Value<String>? purchaseReturnId,
+    Value<String>? purchaseItemId,
+    Value<String>? variantId,
+    Value<String?>? batchId,
+    Value<int>? qtyScaled,
+    Value<int>? baseQtyScaled,
+    Value<int>? refundAmountPaisa,
+    Value<int>? rowid,
+  }) {
+    return PurchaseReturnItemsCompanion(
+      id: id ?? this.id,
+      businessId: businessId ?? this.businessId,
+      purchaseReturnId: purchaseReturnId ?? this.purchaseReturnId,
+      purchaseItemId: purchaseItemId ?? this.purchaseItemId,
+      variantId: variantId ?? this.variantId,
+      batchId: batchId ?? this.batchId,
+      qtyScaled: qtyScaled ?? this.qtyScaled,
+      baseQtyScaled: baseQtyScaled ?? this.baseQtyScaled,
+      refundAmountPaisa: refundAmountPaisa ?? this.refundAmountPaisa,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (businessId.present) {
+      map['business_id'] = Variable<String>(businessId.value);
+    }
+    if (purchaseReturnId.present) {
+      map['purchase_return_id'] = Variable<String>(purchaseReturnId.value);
+    }
+    if (purchaseItemId.present) {
+      map['purchase_item_id'] = Variable<String>(purchaseItemId.value);
+    }
+    if (variantId.present) {
+      map['variant_id'] = Variable<String>(variantId.value);
+    }
+    if (batchId.present) {
+      map['batch_id'] = Variable<String>(batchId.value);
+    }
+    if (qtyScaled.present) {
+      map['qty_scaled'] = Variable<int>(qtyScaled.value);
+    }
+    if (baseQtyScaled.present) {
+      map['base_qty_scaled'] = Variable<int>(baseQtyScaled.value);
+    }
+    if (refundAmountPaisa.present) {
+      map['refund_amount_paisa'] = Variable<int>(refundAmountPaisa.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PurchaseReturnItemsCompanion(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('purchaseReturnId: $purchaseReturnId, ')
+          ..write('purchaseItemId: $purchaseItemId, ')
+          ..write('variantId: $variantId, ')
+          ..write('batchId: $batchId, ')
+          ..write('qtyScaled: $qtyScaled, ')
+          ..write('baseQtyScaled: $baseQtyScaled, ')
+          ..write('refundAmountPaisa: $refundAmountPaisa, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ExpenseCategoriesTable extends ExpenseCategories
+    with TableInfo<$ExpenseCategoriesTable, ExpenseCategory> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ExpenseCategoriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _businessIdMeta = const VerificationMeta(
+    'businessId',
+  );
+  @override
+  late final GeneratedColumn<String> businessId = GeneratedColumn<String>(
+    'business_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES businesses (id)',
+    ),
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _isSystemDefaultMeta = const VerificationMeta(
+    'isSystemDefault',
+  );
+  @override
+  late final GeneratedColumn<bool> isSystemDefault = GeneratedColumn<bool>(
+    'is_system_default',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_system_default" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    businessId,
+    name,
+    isSystemDefault,
+    createdAt,
+    deletedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'expense_categories';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ExpenseCategory> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('business_id')) {
+      context.handle(
+        _businessIdMeta,
+        businessId.isAcceptableOrUnknown(data['business_id']!, _businessIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_businessIdMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('is_system_default')) {
+      context.handle(
+        _isSystemDefaultMeta,
+        isSystemDefault.isAcceptableOrUnknown(
+          data['is_system_default']!,
+          _isSystemDefaultMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ExpenseCategory map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ExpenseCategory(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      businessId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}business_id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      isSystemDefault: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_system_default'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+    );
+  }
+
+  @override
+  $ExpenseCategoriesTable createAlias(String alias) {
+    return $ExpenseCategoriesTable(attachedDatabase, alias);
+  }
+}
+
+class ExpenseCategory extends DataClass implements Insertable<ExpenseCategory> {
+  final String id;
+  final String businessId;
+  final String name;
+  final bool isSystemDefault;
+  final int createdAt;
+  final int? deletedAt;
+  const ExpenseCategory({
+    required this.id,
+    required this.businessId,
+    required this.name,
+    required this.isSystemDefault,
+    required this.createdAt,
+    this.deletedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['business_id'] = Variable<String>(businessId);
+    map['name'] = Variable<String>(name);
+    map['is_system_default'] = Variable<bool>(isSystemDefault);
+    map['created_at'] = Variable<int>(createdAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    return map;
+  }
+
+  ExpenseCategoriesCompanion toCompanion(bool nullToAbsent) {
+    return ExpenseCategoriesCompanion(
+      id: Value(id),
+      businessId: Value(businessId),
+      name: Value(name),
+      isSystemDefault: Value(isSystemDefault),
+      createdAt: Value(createdAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+    );
+  }
+
+  factory ExpenseCategory.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ExpenseCategory(
+      id: serializer.fromJson<String>(json['id']),
+      businessId: serializer.fromJson<String>(json['businessId']),
+      name: serializer.fromJson<String>(json['name']),
+      isSystemDefault: serializer.fromJson<bool>(json['isSystemDefault']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'businessId': serializer.toJson<String>(businessId),
+      'name': serializer.toJson<String>(name),
+      'isSystemDefault': serializer.toJson<bool>(isSystemDefault),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+    };
+  }
+
+  ExpenseCategory copyWith({
+    String? id,
+    String? businessId,
+    String? name,
+    bool? isSystemDefault,
+    int? createdAt,
+    Value<int?> deletedAt = const Value.absent(),
+  }) => ExpenseCategory(
+    id: id ?? this.id,
+    businessId: businessId ?? this.businessId,
+    name: name ?? this.name,
+    isSystemDefault: isSystemDefault ?? this.isSystemDefault,
+    createdAt: createdAt ?? this.createdAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+  );
+  ExpenseCategory copyWithCompanion(ExpenseCategoriesCompanion data) {
+    return ExpenseCategory(
+      id: data.id.present ? data.id.value : this.id,
+      businessId: data.businessId.present
+          ? data.businessId.value
+          : this.businessId,
+      name: data.name.present ? data.name.value : this.name,
+      isSystemDefault: data.isSystemDefault.present
+          ? data.isSystemDefault.value
+          : this.isSystemDefault,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExpenseCategory(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('name: $name, ')
+          ..write('isSystemDefault: $isSystemDefault, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('deletedAt: $deletedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, businessId, name, isSystemDefault, createdAt, deletedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ExpenseCategory &&
+          other.id == this.id &&
+          other.businessId == this.businessId &&
+          other.name == this.name &&
+          other.isSystemDefault == this.isSystemDefault &&
+          other.createdAt == this.createdAt &&
+          other.deletedAt == this.deletedAt);
+}
+
+class ExpenseCategoriesCompanion extends UpdateCompanion<ExpenseCategory> {
+  final Value<String> id;
+  final Value<String> businessId;
+  final Value<String> name;
+  final Value<bool> isSystemDefault;
+  final Value<int> createdAt;
+  final Value<int?> deletedAt;
+  final Value<int> rowid;
+  const ExpenseCategoriesCompanion({
+    this.id = const Value.absent(),
+    this.businessId = const Value.absent(),
+    this.name = const Value.absent(),
+    this.isSystemDefault = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ExpenseCategoriesCompanion.insert({
+    required String id,
+    required String businessId,
+    required String name,
+    this.isSystemDefault = const Value.absent(),
+    required int createdAt,
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       businessId = Value(businessId),
+       name = Value(name),
+       createdAt = Value(createdAt);
+  static Insertable<ExpenseCategory> custom({
+    Expression<String>? id,
+    Expression<String>? businessId,
+    Expression<String>? name,
+    Expression<bool>? isSystemDefault,
+    Expression<int>? createdAt,
+    Expression<int>? deletedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (businessId != null) 'business_id': businessId,
+      if (name != null) 'name': name,
+      if (isSystemDefault != null) 'is_system_default': isSystemDefault,
+      if (createdAt != null) 'created_at': createdAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ExpenseCategoriesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? businessId,
+    Value<String>? name,
+    Value<bool>? isSystemDefault,
+    Value<int>? createdAt,
+    Value<int?>? deletedAt,
+    Value<int>? rowid,
+  }) {
+    return ExpenseCategoriesCompanion(
+      id: id ?? this.id,
+      businessId: businessId ?? this.businessId,
+      name: name ?? this.name,
+      isSystemDefault: isSystemDefault ?? this.isSystemDefault,
+      createdAt: createdAt ?? this.createdAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (businessId.present) {
+      map['business_id'] = Variable<String>(businessId.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (isSystemDefault.present) {
+      map['is_system_default'] = Variable<bool>(isSystemDefault.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExpenseCategoriesCompanion(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('name: $name, ')
+          ..write('isSystemDefault: $isSystemDefault, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ExpensesTable extends Expenses with TableInfo<$ExpensesTable, Expense> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ExpensesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _businessIdMeta = const VerificationMeta(
+    'businessId',
+  );
+  @override
+  late final GeneratedColumn<String> businessId = GeneratedColumn<String>(
+    'business_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES businesses (id)',
+    ),
+  );
+  static const VerificationMeta _storeIdMeta = const VerificationMeta(
+    'storeId',
+  );
+  @override
+  late final GeneratedColumn<String> storeId = GeneratedColumn<String>(
+    'store_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES stores (id)',
+    ),
+  );
+  static const VerificationMeta _deviceIdMeta = const VerificationMeta(
+    'deviceId',
+  );
+  @override
+  late final GeneratedColumn<String> deviceId = GeneratedColumn<String>(
+    'device_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _shiftIdMeta = const VerificationMeta(
+    'shiftId',
+  );
+  @override
+  late final GeneratedColumn<String> shiftId = GeneratedColumn<String>(
+    'shift_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES cash_shifts (id)',
+    ),
+  );
+  static const VerificationMeta _categoryIdMeta = const VerificationMeta(
+    'categoryId',
+  );
+  @override
+  late final GeneratedColumn<String> categoryId = GeneratedColumn<String>(
+    'category_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES expense_categories (id)',
+    ),
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _amountPaisaMeta = const VerificationMeta(
+    'amountPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> amountPaisa = GeneratedColumn<int>(
+    'amount_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _paymentMethodMeta = const VerificationMeta(
+    'paymentMethod',
+  );
+  @override
+  late final GeneratedColumn<String> paymentMethod = GeneratedColumn<String>(
+    'payment_method',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _paidFromCashDrawerMeta =
+      const VerificationMeta('paidFromCashDrawer');
+  @override
+  late final GeneratedColumn<bool> paidFromCashDrawer = GeneratedColumn<bool>(
+    'paid_from_cash_drawer',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("paid_from_cash_drawer" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _receiptNoteMeta = const VerificationMeta(
+    'receiptNote',
+  );
+  @override
+  late final GeneratedColumn<String> receiptNote = GeneratedColumn<String>(
+    'receipt_note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _recordedByUserIdMeta = const VerificationMeta(
+    'recordedByUserId',
+  );
+  @override
+  late final GeneratedColumn<String> recordedByUserId = GeneratedColumn<String>(
+    'recorded_by_user_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _isReversedMeta = const VerificationMeta(
+    'isReversed',
+  );
+  @override
+  late final GeneratedColumn<bool> isReversed = GeneratedColumn<bool>(
+    'is_reversed',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_reversed" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _reversedByUserIdMeta = const VerificationMeta(
+    'reversedByUserId',
+  );
+  @override
+  late final GeneratedColumn<String> reversedByUserId = GeneratedColumn<String>(
+    'reversed_by_user_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _reversedReasonMeta = const VerificationMeta(
+    'reversedReason',
+  );
+  @override
+  late final GeneratedColumn<String> reversedReason = GeneratedColumn<String>(
+    'reversed_reason',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _idempotencyKeyMeta = const VerificationMeta(
+    'idempotencyKey',
+  );
+  @override
+  late final GeneratedColumn<String> idempotencyKey = GeneratedColumn<String>(
+    'idempotency_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _incurredAtMeta = const VerificationMeta(
+    'incurredAt',
+  );
+  @override
+  late final GeneratedColumn<int> incurredAt = GeneratedColumn<int>(
+    'incurred_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _syncStateMeta = const VerificationMeta(
+    'syncState',
+  );
+  @override
+  late final GeneratedColumn<String> syncState = GeneratedColumn<String>(
+    'sync_state',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('local_only'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    businessId,
+    storeId,
+    deviceId,
+    shiftId,
+    categoryId,
+    title,
+    amountPaisa,
+    paymentMethod,
+    paidFromCashDrawer,
+    receiptNote,
+    recordedByUserId,
+    isReversed,
+    reversedByUserId,
+    reversedReason,
+    idempotencyKey,
+    incurredAt,
+    syncState,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'expenses';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Expense> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('business_id')) {
+      context.handle(
+        _businessIdMeta,
+        businessId.isAcceptableOrUnknown(data['business_id']!, _businessIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_businessIdMeta);
+    }
+    if (data.containsKey('store_id')) {
+      context.handle(
+        _storeIdMeta,
+        storeId.isAcceptableOrUnknown(data['store_id']!, _storeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_storeIdMeta);
+    }
+    if (data.containsKey('device_id')) {
+      context.handle(
+        _deviceIdMeta,
+        deviceId.isAcceptableOrUnknown(data['device_id']!, _deviceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_deviceIdMeta);
+    }
+    if (data.containsKey('shift_id')) {
+      context.handle(
+        _shiftIdMeta,
+        shiftId.isAcceptableOrUnknown(data['shift_id']!, _shiftIdMeta),
+      );
+    }
+    if (data.containsKey('category_id')) {
+      context.handle(
+        _categoryIdMeta,
+        categoryId.isAcceptableOrUnknown(data['category_id']!, _categoryIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_categoryIdMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('amount_paisa')) {
+      context.handle(
+        _amountPaisaMeta,
+        amountPaisa.isAcceptableOrUnknown(
+          data['amount_paisa']!,
+          _amountPaisaMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_amountPaisaMeta);
+    }
+    if (data.containsKey('payment_method')) {
+      context.handle(
+        _paymentMethodMeta,
+        paymentMethod.isAcceptableOrUnknown(
+          data['payment_method']!,
+          _paymentMethodMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_paymentMethodMeta);
+    }
+    if (data.containsKey('paid_from_cash_drawer')) {
+      context.handle(
+        _paidFromCashDrawerMeta,
+        paidFromCashDrawer.isAcceptableOrUnknown(
+          data['paid_from_cash_drawer']!,
+          _paidFromCashDrawerMeta,
+        ),
+      );
+    }
+    if (data.containsKey('receipt_note')) {
+      context.handle(
+        _receiptNoteMeta,
+        receiptNote.isAcceptableOrUnknown(
+          data['receipt_note']!,
+          _receiptNoteMeta,
+        ),
+      );
+    }
+    if (data.containsKey('recorded_by_user_id')) {
+      context.handle(
+        _recordedByUserIdMeta,
+        recordedByUserId.isAcceptableOrUnknown(
+          data['recorded_by_user_id']!,
+          _recordedByUserIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_recordedByUserIdMeta);
+    }
+    if (data.containsKey('is_reversed')) {
+      context.handle(
+        _isReversedMeta,
+        isReversed.isAcceptableOrUnknown(data['is_reversed']!, _isReversedMeta),
+      );
+    }
+    if (data.containsKey('reversed_by_user_id')) {
+      context.handle(
+        _reversedByUserIdMeta,
+        reversedByUserId.isAcceptableOrUnknown(
+          data['reversed_by_user_id']!,
+          _reversedByUserIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('reversed_reason')) {
+      context.handle(
+        _reversedReasonMeta,
+        reversedReason.isAcceptableOrUnknown(
+          data['reversed_reason']!,
+          _reversedReasonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('idempotency_key')) {
+      context.handle(
+        _idempotencyKeyMeta,
+        idempotencyKey.isAcceptableOrUnknown(
+          data['idempotency_key']!,
+          _idempotencyKeyMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_idempotencyKeyMeta);
+    }
+    if (data.containsKey('incurred_at')) {
+      context.handle(
+        _incurredAtMeta,
+        incurredAt.isAcceptableOrUnknown(data['incurred_at']!, _incurredAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_incurredAtMeta);
+    }
+    if (data.containsKey('sync_state')) {
+      context.handle(
+        _syncStateMeta,
+        syncState.isAcceptableOrUnknown(data['sync_state']!, _syncStateMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {businessId, idempotencyKey},
+  ];
+  @override
+  Expense map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Expense(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      businessId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}business_id'],
+      )!,
+      storeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}store_id'],
+      )!,
+      deviceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}device_id'],
+      )!,
+      shiftId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}shift_id'],
+      ),
+      categoryId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category_id'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      amountPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}amount_paisa'],
+      )!,
+      paymentMethod: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payment_method'],
+      )!,
+      paidFromCashDrawer: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}paid_from_cash_drawer'],
+      )!,
+      receiptNote: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}receipt_note'],
+      ),
+      recordedByUserId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}recorded_by_user_id'],
+      )!,
+      isReversed: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_reversed'],
+      )!,
+      reversedByUserId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reversed_by_user_id'],
+      ),
+      reversedReason: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reversed_reason'],
+      ),
+      idempotencyKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}idempotency_key'],
+      )!,
+      incurredAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}incurred_at'],
+      )!,
+      syncState: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sync_state'],
+      )!,
+    );
+  }
+
+  @override
+  $ExpensesTable createAlias(String alias) {
+    return $ExpensesTable(attachedDatabase, alias);
+  }
+}
+
+class Expense extends DataClass implements Insertable<Expense> {
+  final String id;
+  final String businessId;
+  final String storeId;
+  final String deviceId;
+  final String? shiftId;
+  final String categoryId;
+  final String title;
+  final int amountPaisa;
+  final String paymentMethod;
+  final bool paidFromCashDrawer;
+  final String? receiptNote;
+  final String recordedByUserId;
+  final bool isReversed;
+  final String? reversedByUserId;
+  final String? reversedReason;
+  final String idempotencyKey;
+  final int incurredAt;
+  final String syncState;
+  const Expense({
+    required this.id,
+    required this.businessId,
+    required this.storeId,
+    required this.deviceId,
+    this.shiftId,
+    required this.categoryId,
+    required this.title,
+    required this.amountPaisa,
+    required this.paymentMethod,
+    required this.paidFromCashDrawer,
+    this.receiptNote,
+    required this.recordedByUserId,
+    required this.isReversed,
+    this.reversedByUserId,
+    this.reversedReason,
+    required this.idempotencyKey,
+    required this.incurredAt,
+    required this.syncState,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['business_id'] = Variable<String>(businessId);
+    map['store_id'] = Variable<String>(storeId);
+    map['device_id'] = Variable<String>(deviceId);
+    if (!nullToAbsent || shiftId != null) {
+      map['shift_id'] = Variable<String>(shiftId);
+    }
+    map['category_id'] = Variable<String>(categoryId);
+    map['title'] = Variable<String>(title);
+    map['amount_paisa'] = Variable<int>(amountPaisa);
+    map['payment_method'] = Variable<String>(paymentMethod);
+    map['paid_from_cash_drawer'] = Variable<bool>(paidFromCashDrawer);
+    if (!nullToAbsent || receiptNote != null) {
+      map['receipt_note'] = Variable<String>(receiptNote);
+    }
+    map['recorded_by_user_id'] = Variable<String>(recordedByUserId);
+    map['is_reversed'] = Variable<bool>(isReversed);
+    if (!nullToAbsent || reversedByUserId != null) {
+      map['reversed_by_user_id'] = Variable<String>(reversedByUserId);
+    }
+    if (!nullToAbsent || reversedReason != null) {
+      map['reversed_reason'] = Variable<String>(reversedReason);
+    }
+    map['idempotency_key'] = Variable<String>(idempotencyKey);
+    map['incurred_at'] = Variable<int>(incurredAt);
+    map['sync_state'] = Variable<String>(syncState);
+    return map;
+  }
+
+  ExpensesCompanion toCompanion(bool nullToAbsent) {
+    return ExpensesCompanion(
+      id: Value(id),
+      businessId: Value(businessId),
+      storeId: Value(storeId),
+      deviceId: Value(deviceId),
+      shiftId: shiftId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(shiftId),
+      categoryId: Value(categoryId),
+      title: Value(title),
+      amountPaisa: Value(amountPaisa),
+      paymentMethod: Value(paymentMethod),
+      paidFromCashDrawer: Value(paidFromCashDrawer),
+      receiptNote: receiptNote == null && nullToAbsent
+          ? const Value.absent()
+          : Value(receiptNote),
+      recordedByUserId: Value(recordedByUserId),
+      isReversed: Value(isReversed),
+      reversedByUserId: reversedByUserId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reversedByUserId),
+      reversedReason: reversedReason == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reversedReason),
+      idempotencyKey: Value(idempotencyKey),
+      incurredAt: Value(incurredAt),
+      syncState: Value(syncState),
+    );
+  }
+
+  factory Expense.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Expense(
+      id: serializer.fromJson<String>(json['id']),
+      businessId: serializer.fromJson<String>(json['businessId']),
+      storeId: serializer.fromJson<String>(json['storeId']),
+      deviceId: serializer.fromJson<String>(json['deviceId']),
+      shiftId: serializer.fromJson<String?>(json['shiftId']),
+      categoryId: serializer.fromJson<String>(json['categoryId']),
+      title: serializer.fromJson<String>(json['title']),
+      amountPaisa: serializer.fromJson<int>(json['amountPaisa']),
+      paymentMethod: serializer.fromJson<String>(json['paymentMethod']),
+      paidFromCashDrawer: serializer.fromJson<bool>(json['paidFromCashDrawer']),
+      receiptNote: serializer.fromJson<String?>(json['receiptNote']),
+      recordedByUserId: serializer.fromJson<String>(json['recordedByUserId']),
+      isReversed: serializer.fromJson<bool>(json['isReversed']),
+      reversedByUserId: serializer.fromJson<String?>(json['reversedByUserId']),
+      reversedReason: serializer.fromJson<String?>(json['reversedReason']),
+      idempotencyKey: serializer.fromJson<String>(json['idempotencyKey']),
+      incurredAt: serializer.fromJson<int>(json['incurredAt']),
+      syncState: serializer.fromJson<String>(json['syncState']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'businessId': serializer.toJson<String>(businessId),
+      'storeId': serializer.toJson<String>(storeId),
+      'deviceId': serializer.toJson<String>(deviceId),
+      'shiftId': serializer.toJson<String?>(shiftId),
+      'categoryId': serializer.toJson<String>(categoryId),
+      'title': serializer.toJson<String>(title),
+      'amountPaisa': serializer.toJson<int>(amountPaisa),
+      'paymentMethod': serializer.toJson<String>(paymentMethod),
+      'paidFromCashDrawer': serializer.toJson<bool>(paidFromCashDrawer),
+      'receiptNote': serializer.toJson<String?>(receiptNote),
+      'recordedByUserId': serializer.toJson<String>(recordedByUserId),
+      'isReversed': serializer.toJson<bool>(isReversed),
+      'reversedByUserId': serializer.toJson<String?>(reversedByUserId),
+      'reversedReason': serializer.toJson<String?>(reversedReason),
+      'idempotencyKey': serializer.toJson<String>(idempotencyKey),
+      'incurredAt': serializer.toJson<int>(incurredAt),
+      'syncState': serializer.toJson<String>(syncState),
+    };
+  }
+
+  Expense copyWith({
+    String? id,
+    String? businessId,
+    String? storeId,
+    String? deviceId,
+    Value<String?> shiftId = const Value.absent(),
+    String? categoryId,
+    String? title,
+    int? amountPaisa,
+    String? paymentMethod,
+    bool? paidFromCashDrawer,
+    Value<String?> receiptNote = const Value.absent(),
+    String? recordedByUserId,
+    bool? isReversed,
+    Value<String?> reversedByUserId = const Value.absent(),
+    Value<String?> reversedReason = const Value.absent(),
+    String? idempotencyKey,
+    int? incurredAt,
+    String? syncState,
+  }) => Expense(
+    id: id ?? this.id,
+    businessId: businessId ?? this.businessId,
+    storeId: storeId ?? this.storeId,
+    deviceId: deviceId ?? this.deviceId,
+    shiftId: shiftId.present ? shiftId.value : this.shiftId,
+    categoryId: categoryId ?? this.categoryId,
+    title: title ?? this.title,
+    amountPaisa: amountPaisa ?? this.amountPaisa,
+    paymentMethod: paymentMethod ?? this.paymentMethod,
+    paidFromCashDrawer: paidFromCashDrawer ?? this.paidFromCashDrawer,
+    receiptNote: receiptNote.present ? receiptNote.value : this.receiptNote,
+    recordedByUserId: recordedByUserId ?? this.recordedByUserId,
+    isReversed: isReversed ?? this.isReversed,
+    reversedByUserId: reversedByUserId.present
+        ? reversedByUserId.value
+        : this.reversedByUserId,
+    reversedReason: reversedReason.present
+        ? reversedReason.value
+        : this.reversedReason,
+    idempotencyKey: idempotencyKey ?? this.idempotencyKey,
+    incurredAt: incurredAt ?? this.incurredAt,
+    syncState: syncState ?? this.syncState,
+  );
+  Expense copyWithCompanion(ExpensesCompanion data) {
+    return Expense(
+      id: data.id.present ? data.id.value : this.id,
+      businessId: data.businessId.present
+          ? data.businessId.value
+          : this.businessId,
+      storeId: data.storeId.present ? data.storeId.value : this.storeId,
+      deviceId: data.deviceId.present ? data.deviceId.value : this.deviceId,
+      shiftId: data.shiftId.present ? data.shiftId.value : this.shiftId,
+      categoryId: data.categoryId.present
+          ? data.categoryId.value
+          : this.categoryId,
+      title: data.title.present ? data.title.value : this.title,
+      amountPaisa: data.amountPaisa.present
+          ? data.amountPaisa.value
+          : this.amountPaisa,
+      paymentMethod: data.paymentMethod.present
+          ? data.paymentMethod.value
+          : this.paymentMethod,
+      paidFromCashDrawer: data.paidFromCashDrawer.present
+          ? data.paidFromCashDrawer.value
+          : this.paidFromCashDrawer,
+      receiptNote: data.receiptNote.present
+          ? data.receiptNote.value
+          : this.receiptNote,
+      recordedByUserId: data.recordedByUserId.present
+          ? data.recordedByUserId.value
+          : this.recordedByUserId,
+      isReversed: data.isReversed.present
+          ? data.isReversed.value
+          : this.isReversed,
+      reversedByUserId: data.reversedByUserId.present
+          ? data.reversedByUserId.value
+          : this.reversedByUserId,
+      reversedReason: data.reversedReason.present
+          ? data.reversedReason.value
+          : this.reversedReason,
+      idempotencyKey: data.idempotencyKey.present
+          ? data.idempotencyKey.value
+          : this.idempotencyKey,
+      incurredAt: data.incurredAt.present
+          ? data.incurredAt.value
+          : this.incurredAt,
+      syncState: data.syncState.present ? data.syncState.value : this.syncState,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Expense(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('storeId: $storeId, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('shiftId: $shiftId, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('title: $title, ')
+          ..write('amountPaisa: $amountPaisa, ')
+          ..write('paymentMethod: $paymentMethod, ')
+          ..write('paidFromCashDrawer: $paidFromCashDrawer, ')
+          ..write('receiptNote: $receiptNote, ')
+          ..write('recordedByUserId: $recordedByUserId, ')
+          ..write('isReversed: $isReversed, ')
+          ..write('reversedByUserId: $reversedByUserId, ')
+          ..write('reversedReason: $reversedReason, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('incurredAt: $incurredAt, ')
+          ..write('syncState: $syncState')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    businessId,
+    storeId,
+    deviceId,
+    shiftId,
+    categoryId,
+    title,
+    amountPaisa,
+    paymentMethod,
+    paidFromCashDrawer,
+    receiptNote,
+    recordedByUserId,
+    isReversed,
+    reversedByUserId,
+    reversedReason,
+    idempotencyKey,
+    incurredAt,
+    syncState,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Expense &&
+          other.id == this.id &&
+          other.businessId == this.businessId &&
+          other.storeId == this.storeId &&
+          other.deviceId == this.deviceId &&
+          other.shiftId == this.shiftId &&
+          other.categoryId == this.categoryId &&
+          other.title == this.title &&
+          other.amountPaisa == this.amountPaisa &&
+          other.paymentMethod == this.paymentMethod &&
+          other.paidFromCashDrawer == this.paidFromCashDrawer &&
+          other.receiptNote == this.receiptNote &&
+          other.recordedByUserId == this.recordedByUserId &&
+          other.isReversed == this.isReversed &&
+          other.reversedByUserId == this.reversedByUserId &&
+          other.reversedReason == this.reversedReason &&
+          other.idempotencyKey == this.idempotencyKey &&
+          other.incurredAt == this.incurredAt &&
+          other.syncState == this.syncState);
+}
+
+class ExpensesCompanion extends UpdateCompanion<Expense> {
+  final Value<String> id;
+  final Value<String> businessId;
+  final Value<String> storeId;
+  final Value<String> deviceId;
+  final Value<String?> shiftId;
+  final Value<String> categoryId;
+  final Value<String> title;
+  final Value<int> amountPaisa;
+  final Value<String> paymentMethod;
+  final Value<bool> paidFromCashDrawer;
+  final Value<String?> receiptNote;
+  final Value<String> recordedByUserId;
+  final Value<bool> isReversed;
+  final Value<String?> reversedByUserId;
+  final Value<String?> reversedReason;
+  final Value<String> idempotencyKey;
+  final Value<int> incurredAt;
+  final Value<String> syncState;
+  final Value<int> rowid;
+  const ExpensesCompanion({
+    this.id = const Value.absent(),
+    this.businessId = const Value.absent(),
+    this.storeId = const Value.absent(),
+    this.deviceId = const Value.absent(),
+    this.shiftId = const Value.absent(),
+    this.categoryId = const Value.absent(),
+    this.title = const Value.absent(),
+    this.amountPaisa = const Value.absent(),
+    this.paymentMethod = const Value.absent(),
+    this.paidFromCashDrawer = const Value.absent(),
+    this.receiptNote = const Value.absent(),
+    this.recordedByUserId = const Value.absent(),
+    this.isReversed = const Value.absent(),
+    this.reversedByUserId = const Value.absent(),
+    this.reversedReason = const Value.absent(),
+    this.idempotencyKey = const Value.absent(),
+    this.incurredAt = const Value.absent(),
+    this.syncState = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ExpensesCompanion.insert({
+    required String id,
+    required String businessId,
+    required String storeId,
+    required String deviceId,
+    this.shiftId = const Value.absent(),
+    required String categoryId,
+    required String title,
+    required int amountPaisa,
+    required String paymentMethod,
+    this.paidFromCashDrawer = const Value.absent(),
+    this.receiptNote = const Value.absent(),
+    required String recordedByUserId,
+    this.isReversed = const Value.absent(),
+    this.reversedByUserId = const Value.absent(),
+    this.reversedReason = const Value.absent(),
+    required String idempotencyKey,
+    required int incurredAt,
+    this.syncState = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       businessId = Value(businessId),
+       storeId = Value(storeId),
+       deviceId = Value(deviceId),
+       categoryId = Value(categoryId),
+       title = Value(title),
+       amountPaisa = Value(amountPaisa),
+       paymentMethod = Value(paymentMethod),
+       recordedByUserId = Value(recordedByUserId),
+       idempotencyKey = Value(idempotencyKey),
+       incurredAt = Value(incurredAt);
+  static Insertable<Expense> custom({
+    Expression<String>? id,
+    Expression<String>? businessId,
+    Expression<String>? storeId,
+    Expression<String>? deviceId,
+    Expression<String>? shiftId,
+    Expression<String>? categoryId,
+    Expression<String>? title,
+    Expression<int>? amountPaisa,
+    Expression<String>? paymentMethod,
+    Expression<bool>? paidFromCashDrawer,
+    Expression<String>? receiptNote,
+    Expression<String>? recordedByUserId,
+    Expression<bool>? isReversed,
+    Expression<String>? reversedByUserId,
+    Expression<String>? reversedReason,
+    Expression<String>? idempotencyKey,
+    Expression<int>? incurredAt,
+    Expression<String>? syncState,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (businessId != null) 'business_id': businessId,
+      if (storeId != null) 'store_id': storeId,
+      if (deviceId != null) 'device_id': deviceId,
+      if (shiftId != null) 'shift_id': shiftId,
+      if (categoryId != null) 'category_id': categoryId,
+      if (title != null) 'title': title,
+      if (amountPaisa != null) 'amount_paisa': amountPaisa,
+      if (paymentMethod != null) 'payment_method': paymentMethod,
+      if (paidFromCashDrawer != null)
+        'paid_from_cash_drawer': paidFromCashDrawer,
+      if (receiptNote != null) 'receipt_note': receiptNote,
+      if (recordedByUserId != null) 'recorded_by_user_id': recordedByUserId,
+      if (isReversed != null) 'is_reversed': isReversed,
+      if (reversedByUserId != null) 'reversed_by_user_id': reversedByUserId,
+      if (reversedReason != null) 'reversed_reason': reversedReason,
+      if (idempotencyKey != null) 'idempotency_key': idempotencyKey,
+      if (incurredAt != null) 'incurred_at': incurredAt,
+      if (syncState != null) 'sync_state': syncState,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ExpensesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? businessId,
+    Value<String>? storeId,
+    Value<String>? deviceId,
+    Value<String?>? shiftId,
+    Value<String>? categoryId,
+    Value<String>? title,
+    Value<int>? amountPaisa,
+    Value<String>? paymentMethod,
+    Value<bool>? paidFromCashDrawer,
+    Value<String?>? receiptNote,
+    Value<String>? recordedByUserId,
+    Value<bool>? isReversed,
+    Value<String?>? reversedByUserId,
+    Value<String?>? reversedReason,
+    Value<String>? idempotencyKey,
+    Value<int>? incurredAt,
+    Value<String>? syncState,
+    Value<int>? rowid,
+  }) {
+    return ExpensesCompanion(
+      id: id ?? this.id,
+      businessId: businessId ?? this.businessId,
+      storeId: storeId ?? this.storeId,
+      deviceId: deviceId ?? this.deviceId,
+      shiftId: shiftId ?? this.shiftId,
+      categoryId: categoryId ?? this.categoryId,
+      title: title ?? this.title,
+      amountPaisa: amountPaisa ?? this.amountPaisa,
+      paymentMethod: paymentMethod ?? this.paymentMethod,
+      paidFromCashDrawer: paidFromCashDrawer ?? this.paidFromCashDrawer,
+      receiptNote: receiptNote ?? this.receiptNote,
+      recordedByUserId: recordedByUserId ?? this.recordedByUserId,
+      isReversed: isReversed ?? this.isReversed,
+      reversedByUserId: reversedByUserId ?? this.reversedByUserId,
+      reversedReason: reversedReason ?? this.reversedReason,
+      idempotencyKey: idempotencyKey ?? this.idempotencyKey,
+      incurredAt: incurredAt ?? this.incurredAt,
+      syncState: syncState ?? this.syncState,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (businessId.present) {
+      map['business_id'] = Variable<String>(businessId.value);
+    }
+    if (storeId.present) {
+      map['store_id'] = Variable<String>(storeId.value);
+    }
+    if (deviceId.present) {
+      map['device_id'] = Variable<String>(deviceId.value);
+    }
+    if (shiftId.present) {
+      map['shift_id'] = Variable<String>(shiftId.value);
+    }
+    if (categoryId.present) {
+      map['category_id'] = Variable<String>(categoryId.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (amountPaisa.present) {
+      map['amount_paisa'] = Variable<int>(amountPaisa.value);
+    }
+    if (paymentMethod.present) {
+      map['payment_method'] = Variable<String>(paymentMethod.value);
+    }
+    if (paidFromCashDrawer.present) {
+      map['paid_from_cash_drawer'] = Variable<bool>(paidFromCashDrawer.value);
+    }
+    if (receiptNote.present) {
+      map['receipt_note'] = Variable<String>(receiptNote.value);
+    }
+    if (recordedByUserId.present) {
+      map['recorded_by_user_id'] = Variable<String>(recordedByUserId.value);
+    }
+    if (isReversed.present) {
+      map['is_reversed'] = Variable<bool>(isReversed.value);
+    }
+    if (reversedByUserId.present) {
+      map['reversed_by_user_id'] = Variable<String>(reversedByUserId.value);
+    }
+    if (reversedReason.present) {
+      map['reversed_reason'] = Variable<String>(reversedReason.value);
+    }
+    if (idempotencyKey.present) {
+      map['idempotency_key'] = Variable<String>(idempotencyKey.value);
+    }
+    if (incurredAt.present) {
+      map['incurred_at'] = Variable<int>(incurredAt.value);
+    }
+    if (syncState.present) {
+      map['sync_state'] = Variable<String>(syncState.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExpensesCompanion(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('storeId: $storeId, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('shiftId: $shiftId, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('title: $title, ')
+          ..write('amountPaisa: $amountPaisa, ')
+          ..write('paymentMethod: $paymentMethod, ')
+          ..write('paidFromCashDrawer: $paidFromCashDrawer, ')
+          ..write('receiptNote: $receiptNote, ')
+          ..write('recordedByUserId: $recordedByUserId, ')
+          ..write('isReversed: $isReversed, ')
+          ..write('reversedByUserId: $reversedByUserId, ')
+          ..write('reversedReason: $reversedReason, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('incurredAt: $incurredAt, ')
+          ..write('syncState: $syncState, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $StockAuditsTable extends StockAudits
+    with TableInfo<$StockAuditsTable, StockAudit> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StockAuditsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _businessIdMeta = const VerificationMeta(
+    'businessId',
+  );
+  @override
+  late final GeneratedColumn<String> businessId = GeneratedColumn<String>(
+    'business_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES businesses (id)',
+    ),
+  );
+  static const VerificationMeta _storeIdMeta = const VerificationMeta(
+    'storeId',
+  );
+  @override
+  late final GeneratedColumn<String> storeId = GeneratedColumn<String>(
+    'store_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES stores (id)',
+    ),
+  );
+  static const VerificationMeta _deviceIdMeta = const VerificationMeta(
+    'deviceId',
+  );
+  @override
+  late final GeneratedColumn<String> deviceId = GeneratedColumn<String>(
+    'device_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _auditNumberMeta = const VerificationMeta(
+    'auditNumber',
+  );
+  @override
+  late final GeneratedColumn<String> auditNumber = GeneratedColumn<String>(
+    'audit_number',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('posted'),
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _totalVarianceQtyScaledMeta =
+      const VerificationMeta('totalVarianceQtyScaled');
+  @override
+  late final GeneratedColumn<int> totalVarianceQtyScaled = GeneratedColumn<int>(
+    'total_variance_qty_scaled',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _totalVarianceCostPaisaMeta =
+      const VerificationMeta('totalVarianceCostPaisa');
+  @override
+  late final GeneratedColumn<int> totalVarianceCostPaisa = GeneratedColumn<int>(
+    'total_variance_cost_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _conductedByUserIdMeta = const VerificationMeta(
+    'conductedByUserId',
+  );
+  @override
+  late final GeneratedColumn<String> conductedByUserId =
+      GeneratedColumn<String>(
+        'conducted_by_user_id',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _idempotencyKeyMeta = const VerificationMeta(
+    'idempotencyKey',
+  );
+  @override
+  late final GeneratedColumn<String> idempotencyKey = GeneratedColumn<String>(
+    'idempotency_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _postedAtMeta = const VerificationMeta(
+    'postedAt',
+  );
+  @override
+  late final GeneratedColumn<int> postedAt = GeneratedColumn<int>(
+    'posted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    businessId,
+    storeId,
+    deviceId,
+    auditNumber,
+    status,
+    notes,
+    totalVarianceQtyScaled,
+    totalVarianceCostPaisa,
+    conductedByUserId,
+    idempotencyKey,
+    createdAt,
+    postedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'stock_audits';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<StockAudit> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('business_id')) {
+      context.handle(
+        _businessIdMeta,
+        businessId.isAcceptableOrUnknown(data['business_id']!, _businessIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_businessIdMeta);
+    }
+    if (data.containsKey('store_id')) {
+      context.handle(
+        _storeIdMeta,
+        storeId.isAcceptableOrUnknown(data['store_id']!, _storeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_storeIdMeta);
+    }
+    if (data.containsKey('device_id')) {
+      context.handle(
+        _deviceIdMeta,
+        deviceId.isAcceptableOrUnknown(data['device_id']!, _deviceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_deviceIdMeta);
+    }
+    if (data.containsKey('audit_number')) {
+      context.handle(
+        _auditNumberMeta,
+        auditNumber.isAcceptableOrUnknown(
+          data['audit_number']!,
+          _auditNumberMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_auditNumberMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('total_variance_qty_scaled')) {
+      context.handle(
+        _totalVarianceQtyScaledMeta,
+        totalVarianceQtyScaled.isAcceptableOrUnknown(
+          data['total_variance_qty_scaled']!,
+          _totalVarianceQtyScaledMeta,
+        ),
+      );
+    }
+    if (data.containsKey('total_variance_cost_paisa')) {
+      context.handle(
+        _totalVarianceCostPaisaMeta,
+        totalVarianceCostPaisa.isAcceptableOrUnknown(
+          data['total_variance_cost_paisa']!,
+          _totalVarianceCostPaisaMeta,
+        ),
+      );
+    }
+    if (data.containsKey('conducted_by_user_id')) {
+      context.handle(
+        _conductedByUserIdMeta,
+        conductedByUserId.isAcceptableOrUnknown(
+          data['conducted_by_user_id']!,
+          _conductedByUserIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_conductedByUserIdMeta);
+    }
+    if (data.containsKey('idempotency_key')) {
+      context.handle(
+        _idempotencyKeyMeta,
+        idempotencyKey.isAcceptableOrUnknown(
+          data['idempotency_key']!,
+          _idempotencyKeyMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_idempotencyKeyMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('posted_at')) {
+      context.handle(
+        _postedAtMeta,
+        postedAt.isAcceptableOrUnknown(data['posted_at']!, _postedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {businessId, auditNumber},
+    {businessId, idempotencyKey},
+  ];
+  @override
+  StockAudit map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StockAudit(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      businessId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}business_id'],
+      )!,
+      storeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}store_id'],
+      )!,
+      deviceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}device_id'],
+      )!,
+      auditNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}audit_number'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+      totalVarianceQtyScaled: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}total_variance_qty_scaled'],
+      )!,
+      totalVarianceCostPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}total_variance_cost_paisa'],
+      )!,
+      conductedByUserId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}conducted_by_user_id'],
+      )!,
+      idempotencyKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}idempotency_key'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      postedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}posted_at'],
+      ),
+    );
+  }
+
+  @override
+  $StockAuditsTable createAlias(String alias) {
+    return $StockAuditsTable(attachedDatabase, alias);
+  }
+}
+
+class StockAudit extends DataClass implements Insertable<StockAudit> {
+  final String id;
+  final String businessId;
+  final String storeId;
+  final String deviceId;
+  final String auditNumber;
+  final String status;
+  final String? notes;
+  final int totalVarianceQtyScaled;
+  final int totalVarianceCostPaisa;
+  final String conductedByUserId;
+  final String idempotencyKey;
+  final int createdAt;
+  final int? postedAt;
+  const StockAudit({
+    required this.id,
+    required this.businessId,
+    required this.storeId,
+    required this.deviceId,
+    required this.auditNumber,
+    required this.status,
+    this.notes,
+    required this.totalVarianceQtyScaled,
+    required this.totalVarianceCostPaisa,
+    required this.conductedByUserId,
+    required this.idempotencyKey,
+    required this.createdAt,
+    this.postedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['business_id'] = Variable<String>(businessId);
+    map['store_id'] = Variable<String>(storeId);
+    map['device_id'] = Variable<String>(deviceId);
+    map['audit_number'] = Variable<String>(auditNumber);
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    map['total_variance_qty_scaled'] = Variable<int>(totalVarianceQtyScaled);
+    map['total_variance_cost_paisa'] = Variable<int>(totalVarianceCostPaisa);
+    map['conducted_by_user_id'] = Variable<String>(conductedByUserId);
+    map['idempotency_key'] = Variable<String>(idempotencyKey);
+    map['created_at'] = Variable<int>(createdAt);
+    if (!nullToAbsent || postedAt != null) {
+      map['posted_at'] = Variable<int>(postedAt);
+    }
+    return map;
+  }
+
+  StockAuditsCompanion toCompanion(bool nullToAbsent) {
+    return StockAuditsCompanion(
+      id: Value(id),
+      businessId: Value(businessId),
+      storeId: Value(storeId),
+      deviceId: Value(deviceId),
+      auditNumber: Value(auditNumber),
+      status: Value(status),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+      totalVarianceQtyScaled: Value(totalVarianceQtyScaled),
+      totalVarianceCostPaisa: Value(totalVarianceCostPaisa),
+      conductedByUserId: Value(conductedByUserId),
+      idempotencyKey: Value(idempotencyKey),
+      createdAt: Value(createdAt),
+      postedAt: postedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(postedAt),
+    );
+  }
+
+  factory StockAudit.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StockAudit(
+      id: serializer.fromJson<String>(json['id']),
+      businessId: serializer.fromJson<String>(json['businessId']),
+      storeId: serializer.fromJson<String>(json['storeId']),
+      deviceId: serializer.fromJson<String>(json['deviceId']),
+      auditNumber: serializer.fromJson<String>(json['auditNumber']),
+      status: serializer.fromJson<String>(json['status']),
+      notes: serializer.fromJson<String?>(json['notes']),
+      totalVarianceQtyScaled: serializer.fromJson<int>(
+        json['totalVarianceQtyScaled'],
+      ),
+      totalVarianceCostPaisa: serializer.fromJson<int>(
+        json['totalVarianceCostPaisa'],
+      ),
+      conductedByUserId: serializer.fromJson<String>(json['conductedByUserId']),
+      idempotencyKey: serializer.fromJson<String>(json['idempotencyKey']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      postedAt: serializer.fromJson<int?>(json['postedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'businessId': serializer.toJson<String>(businessId),
+      'storeId': serializer.toJson<String>(storeId),
+      'deviceId': serializer.toJson<String>(deviceId),
+      'auditNumber': serializer.toJson<String>(auditNumber),
+      'status': serializer.toJson<String>(status),
+      'notes': serializer.toJson<String?>(notes),
+      'totalVarianceQtyScaled': serializer.toJson<int>(totalVarianceQtyScaled),
+      'totalVarianceCostPaisa': serializer.toJson<int>(totalVarianceCostPaisa),
+      'conductedByUserId': serializer.toJson<String>(conductedByUserId),
+      'idempotencyKey': serializer.toJson<String>(idempotencyKey),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'postedAt': serializer.toJson<int?>(postedAt),
+    };
+  }
+
+  StockAudit copyWith({
+    String? id,
+    String? businessId,
+    String? storeId,
+    String? deviceId,
+    String? auditNumber,
+    String? status,
+    Value<String?> notes = const Value.absent(),
+    int? totalVarianceQtyScaled,
+    int? totalVarianceCostPaisa,
+    String? conductedByUserId,
+    String? idempotencyKey,
+    int? createdAt,
+    Value<int?> postedAt = const Value.absent(),
+  }) => StockAudit(
+    id: id ?? this.id,
+    businessId: businessId ?? this.businessId,
+    storeId: storeId ?? this.storeId,
+    deviceId: deviceId ?? this.deviceId,
+    auditNumber: auditNumber ?? this.auditNumber,
+    status: status ?? this.status,
+    notes: notes.present ? notes.value : this.notes,
+    totalVarianceQtyScaled:
+        totalVarianceQtyScaled ?? this.totalVarianceQtyScaled,
+    totalVarianceCostPaisa:
+        totalVarianceCostPaisa ?? this.totalVarianceCostPaisa,
+    conductedByUserId: conductedByUserId ?? this.conductedByUserId,
+    idempotencyKey: idempotencyKey ?? this.idempotencyKey,
+    createdAt: createdAt ?? this.createdAt,
+    postedAt: postedAt.present ? postedAt.value : this.postedAt,
+  );
+  StockAudit copyWithCompanion(StockAuditsCompanion data) {
+    return StockAudit(
+      id: data.id.present ? data.id.value : this.id,
+      businessId: data.businessId.present
+          ? data.businessId.value
+          : this.businessId,
+      storeId: data.storeId.present ? data.storeId.value : this.storeId,
+      deviceId: data.deviceId.present ? data.deviceId.value : this.deviceId,
+      auditNumber: data.auditNumber.present
+          ? data.auditNumber.value
+          : this.auditNumber,
+      status: data.status.present ? data.status.value : this.status,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      totalVarianceQtyScaled: data.totalVarianceQtyScaled.present
+          ? data.totalVarianceQtyScaled.value
+          : this.totalVarianceQtyScaled,
+      totalVarianceCostPaisa: data.totalVarianceCostPaisa.present
+          ? data.totalVarianceCostPaisa.value
+          : this.totalVarianceCostPaisa,
+      conductedByUserId: data.conductedByUserId.present
+          ? data.conductedByUserId.value
+          : this.conductedByUserId,
+      idempotencyKey: data.idempotencyKey.present
+          ? data.idempotencyKey.value
+          : this.idempotencyKey,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      postedAt: data.postedAt.present ? data.postedAt.value : this.postedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StockAudit(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('storeId: $storeId, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('auditNumber: $auditNumber, ')
+          ..write('status: $status, ')
+          ..write('notes: $notes, ')
+          ..write('totalVarianceQtyScaled: $totalVarianceQtyScaled, ')
+          ..write('totalVarianceCostPaisa: $totalVarianceCostPaisa, ')
+          ..write('conductedByUserId: $conductedByUserId, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('postedAt: $postedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    businessId,
+    storeId,
+    deviceId,
+    auditNumber,
+    status,
+    notes,
+    totalVarianceQtyScaled,
+    totalVarianceCostPaisa,
+    conductedByUserId,
+    idempotencyKey,
+    createdAt,
+    postedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is StockAudit &&
+          other.id == this.id &&
+          other.businessId == this.businessId &&
+          other.storeId == this.storeId &&
+          other.deviceId == this.deviceId &&
+          other.auditNumber == this.auditNumber &&
+          other.status == this.status &&
+          other.notes == this.notes &&
+          other.totalVarianceQtyScaled == this.totalVarianceQtyScaled &&
+          other.totalVarianceCostPaisa == this.totalVarianceCostPaisa &&
+          other.conductedByUserId == this.conductedByUserId &&
+          other.idempotencyKey == this.idempotencyKey &&
+          other.createdAt == this.createdAt &&
+          other.postedAt == this.postedAt);
+}
+
+class StockAuditsCompanion extends UpdateCompanion<StockAudit> {
+  final Value<String> id;
+  final Value<String> businessId;
+  final Value<String> storeId;
+  final Value<String> deviceId;
+  final Value<String> auditNumber;
+  final Value<String> status;
+  final Value<String?> notes;
+  final Value<int> totalVarianceQtyScaled;
+  final Value<int> totalVarianceCostPaisa;
+  final Value<String> conductedByUserId;
+  final Value<String> idempotencyKey;
+  final Value<int> createdAt;
+  final Value<int?> postedAt;
+  final Value<int> rowid;
+  const StockAuditsCompanion({
+    this.id = const Value.absent(),
+    this.businessId = const Value.absent(),
+    this.storeId = const Value.absent(),
+    this.deviceId = const Value.absent(),
+    this.auditNumber = const Value.absent(),
+    this.status = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.totalVarianceQtyScaled = const Value.absent(),
+    this.totalVarianceCostPaisa = const Value.absent(),
+    this.conductedByUserId = const Value.absent(),
+    this.idempotencyKey = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.postedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  StockAuditsCompanion.insert({
+    required String id,
+    required String businessId,
+    required String storeId,
+    required String deviceId,
+    required String auditNumber,
+    this.status = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.totalVarianceQtyScaled = const Value.absent(),
+    this.totalVarianceCostPaisa = const Value.absent(),
+    required String conductedByUserId,
+    required String idempotencyKey,
+    required int createdAt,
+    this.postedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       businessId = Value(businessId),
+       storeId = Value(storeId),
+       deviceId = Value(deviceId),
+       auditNumber = Value(auditNumber),
+       conductedByUserId = Value(conductedByUserId),
+       idempotencyKey = Value(idempotencyKey),
+       createdAt = Value(createdAt);
+  static Insertable<StockAudit> custom({
+    Expression<String>? id,
+    Expression<String>? businessId,
+    Expression<String>? storeId,
+    Expression<String>? deviceId,
+    Expression<String>? auditNumber,
+    Expression<String>? status,
+    Expression<String>? notes,
+    Expression<int>? totalVarianceQtyScaled,
+    Expression<int>? totalVarianceCostPaisa,
+    Expression<String>? conductedByUserId,
+    Expression<String>? idempotencyKey,
+    Expression<int>? createdAt,
+    Expression<int>? postedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (businessId != null) 'business_id': businessId,
+      if (storeId != null) 'store_id': storeId,
+      if (deviceId != null) 'device_id': deviceId,
+      if (auditNumber != null) 'audit_number': auditNumber,
+      if (status != null) 'status': status,
+      if (notes != null) 'notes': notes,
+      if (totalVarianceQtyScaled != null)
+        'total_variance_qty_scaled': totalVarianceQtyScaled,
+      if (totalVarianceCostPaisa != null)
+        'total_variance_cost_paisa': totalVarianceCostPaisa,
+      if (conductedByUserId != null) 'conducted_by_user_id': conductedByUserId,
+      if (idempotencyKey != null) 'idempotency_key': idempotencyKey,
+      if (createdAt != null) 'created_at': createdAt,
+      if (postedAt != null) 'posted_at': postedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  StockAuditsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? businessId,
+    Value<String>? storeId,
+    Value<String>? deviceId,
+    Value<String>? auditNumber,
+    Value<String>? status,
+    Value<String?>? notes,
+    Value<int>? totalVarianceQtyScaled,
+    Value<int>? totalVarianceCostPaisa,
+    Value<String>? conductedByUserId,
+    Value<String>? idempotencyKey,
+    Value<int>? createdAt,
+    Value<int?>? postedAt,
+    Value<int>? rowid,
+  }) {
+    return StockAuditsCompanion(
+      id: id ?? this.id,
+      businessId: businessId ?? this.businessId,
+      storeId: storeId ?? this.storeId,
+      deviceId: deviceId ?? this.deviceId,
+      auditNumber: auditNumber ?? this.auditNumber,
+      status: status ?? this.status,
+      notes: notes ?? this.notes,
+      totalVarianceQtyScaled:
+          totalVarianceQtyScaled ?? this.totalVarianceQtyScaled,
+      totalVarianceCostPaisa:
+          totalVarianceCostPaisa ?? this.totalVarianceCostPaisa,
+      conductedByUserId: conductedByUserId ?? this.conductedByUserId,
+      idempotencyKey: idempotencyKey ?? this.idempotencyKey,
+      createdAt: createdAt ?? this.createdAt,
+      postedAt: postedAt ?? this.postedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (businessId.present) {
+      map['business_id'] = Variable<String>(businessId.value);
+    }
+    if (storeId.present) {
+      map['store_id'] = Variable<String>(storeId.value);
+    }
+    if (deviceId.present) {
+      map['device_id'] = Variable<String>(deviceId.value);
+    }
+    if (auditNumber.present) {
+      map['audit_number'] = Variable<String>(auditNumber.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (totalVarianceQtyScaled.present) {
+      map['total_variance_qty_scaled'] = Variable<int>(
+        totalVarianceQtyScaled.value,
+      );
+    }
+    if (totalVarianceCostPaisa.present) {
+      map['total_variance_cost_paisa'] = Variable<int>(
+        totalVarianceCostPaisa.value,
+      );
+    }
+    if (conductedByUserId.present) {
+      map['conducted_by_user_id'] = Variable<String>(conductedByUserId.value);
+    }
+    if (idempotencyKey.present) {
+      map['idempotency_key'] = Variable<String>(idempotencyKey.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (postedAt.present) {
+      map['posted_at'] = Variable<int>(postedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StockAuditsCompanion(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('storeId: $storeId, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('auditNumber: $auditNumber, ')
+          ..write('status: $status, ')
+          ..write('notes: $notes, ')
+          ..write('totalVarianceQtyScaled: $totalVarianceQtyScaled, ')
+          ..write('totalVarianceCostPaisa: $totalVarianceCostPaisa, ')
+          ..write('conductedByUserId: $conductedByUserId, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('postedAt: $postedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $StockAuditItemsTable extends StockAuditItems
+    with TableInfo<$StockAuditItemsTable, StockAuditItem> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StockAuditItemsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _businessIdMeta = const VerificationMeta(
+    'businessId',
+  );
+  @override
+  late final GeneratedColumn<String> businessId = GeneratedColumn<String>(
+    'business_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES businesses (id)',
+    ),
+  );
+  static const VerificationMeta _stockAuditIdMeta = const VerificationMeta(
+    'stockAuditId',
+  );
+  @override
+  late final GeneratedColumn<String> stockAuditId = GeneratedColumn<String>(
+    'stock_audit_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES stock_audits (id)',
+    ),
+  );
+  static const VerificationMeta _productIdMeta = const VerificationMeta(
+    'productId',
+  );
+  @override
+  late final GeneratedColumn<String> productId = GeneratedColumn<String>(
+    'product_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES products (id)',
+    ),
+  );
+  static const VerificationMeta _variantIdMeta = const VerificationMeta(
+    'variantId',
+  );
+  @override
+  late final GeneratedColumn<String> variantId = GeneratedColumn<String>(
+    'variant_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES product_variants (id)',
+    ),
+  );
+  static const VerificationMeta _batchIdMeta = const VerificationMeta(
+    'batchId',
+  );
+  @override
+  late final GeneratedColumn<String> batchId = GeneratedColumn<String>(
+    'batch_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _batchNumberMeta = const VerificationMeta(
+    'batchNumber',
+  );
+  @override
+  late final GeneratedColumn<String> batchNumber = GeneratedColumn<String>(
+    'batch_number',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _systemQtyScaledMeta = const VerificationMeta(
+    'systemQtyScaled',
+  );
+  @override
+  late final GeneratedColumn<int> systemQtyScaled = GeneratedColumn<int>(
+    'system_qty_scaled',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _countedQtyScaledMeta = const VerificationMeta(
+    'countedQtyScaled',
+  );
+  @override
+  late final GeneratedColumn<int> countedQtyScaled = GeneratedColumn<int>(
+    'counted_qty_scaled',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _varianceQtyScaledMeta = const VerificationMeta(
+    'varianceQtyScaled',
+  );
+  @override
+  late final GeneratedColumn<int> varianceQtyScaled = GeneratedColumn<int>(
+    'variance_qty_scaled',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _unitCostPaisaMeta = const VerificationMeta(
+    'unitCostPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> unitCostPaisa = GeneratedColumn<int>(
+    'unit_cost_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _varianceCostPaisaMeta = const VerificationMeta(
+    'varianceCostPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> varianceCostPaisa = GeneratedColumn<int>(
+    'variance_cost_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    businessId,
+    stockAuditId,
+    productId,
+    variantId,
+    batchId,
+    batchNumber,
+    systemQtyScaled,
+    countedQtyScaled,
+    varianceQtyScaled,
+    unitCostPaisa,
+    varianceCostPaisa,
+    notes,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'stock_audit_items';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<StockAuditItem> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('business_id')) {
+      context.handle(
+        _businessIdMeta,
+        businessId.isAcceptableOrUnknown(data['business_id']!, _businessIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_businessIdMeta);
+    }
+    if (data.containsKey('stock_audit_id')) {
+      context.handle(
+        _stockAuditIdMeta,
+        stockAuditId.isAcceptableOrUnknown(
+          data['stock_audit_id']!,
+          _stockAuditIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_stockAuditIdMeta);
+    }
+    if (data.containsKey('product_id')) {
+      context.handle(
+        _productIdMeta,
+        productId.isAcceptableOrUnknown(data['product_id']!, _productIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_productIdMeta);
+    }
+    if (data.containsKey('variant_id')) {
+      context.handle(
+        _variantIdMeta,
+        variantId.isAcceptableOrUnknown(data['variant_id']!, _variantIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_variantIdMeta);
+    }
+    if (data.containsKey('batch_id')) {
+      context.handle(
+        _batchIdMeta,
+        batchId.isAcceptableOrUnknown(data['batch_id']!, _batchIdMeta),
+      );
+    }
+    if (data.containsKey('batch_number')) {
+      context.handle(
+        _batchNumberMeta,
+        batchNumber.isAcceptableOrUnknown(
+          data['batch_number']!,
+          _batchNumberMeta,
+        ),
+      );
+    }
+    if (data.containsKey('system_qty_scaled')) {
+      context.handle(
+        _systemQtyScaledMeta,
+        systemQtyScaled.isAcceptableOrUnknown(
+          data['system_qty_scaled']!,
+          _systemQtyScaledMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_systemQtyScaledMeta);
+    }
+    if (data.containsKey('counted_qty_scaled')) {
+      context.handle(
+        _countedQtyScaledMeta,
+        countedQtyScaled.isAcceptableOrUnknown(
+          data['counted_qty_scaled']!,
+          _countedQtyScaledMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_countedQtyScaledMeta);
+    }
+    if (data.containsKey('variance_qty_scaled')) {
+      context.handle(
+        _varianceQtyScaledMeta,
+        varianceQtyScaled.isAcceptableOrUnknown(
+          data['variance_qty_scaled']!,
+          _varianceQtyScaledMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_varianceQtyScaledMeta);
+    }
+    if (data.containsKey('unit_cost_paisa')) {
+      context.handle(
+        _unitCostPaisaMeta,
+        unitCostPaisa.isAcceptableOrUnknown(
+          data['unit_cost_paisa']!,
+          _unitCostPaisaMeta,
+        ),
+      );
+    }
+    if (data.containsKey('variance_cost_paisa')) {
+      context.handle(
+        _varianceCostPaisaMeta,
+        varianceCostPaisa.isAcceptableOrUnknown(
+          data['variance_cost_paisa']!,
+          _varianceCostPaisaMeta,
+        ),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  StockAuditItem map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StockAuditItem(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      businessId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}business_id'],
+      )!,
+      stockAuditId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}stock_audit_id'],
+      )!,
+      productId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}product_id'],
+      )!,
+      variantId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}variant_id'],
+      )!,
+      batchId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}batch_id'],
+      ),
+      batchNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}batch_number'],
+      ),
+      systemQtyScaled: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}system_qty_scaled'],
+      )!,
+      countedQtyScaled: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}counted_qty_scaled'],
+      )!,
+      varianceQtyScaled: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}variance_qty_scaled'],
+      )!,
+      unitCostPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}unit_cost_paisa'],
+      )!,
+      varianceCostPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}variance_cost_paisa'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+    );
+  }
+
+  @override
+  $StockAuditItemsTable createAlias(String alias) {
+    return $StockAuditItemsTable(attachedDatabase, alias);
+  }
+}
+
+class StockAuditItem extends DataClass implements Insertable<StockAuditItem> {
+  final String id;
+  final String businessId;
+  final String stockAuditId;
+  final String productId;
+  final String variantId;
+  final String? batchId;
+  final String? batchNumber;
+  final int systemQtyScaled;
+  final int countedQtyScaled;
+  final int varianceQtyScaled;
+  final int unitCostPaisa;
+  final int varianceCostPaisa;
+  final String? notes;
+  const StockAuditItem({
+    required this.id,
+    required this.businessId,
+    required this.stockAuditId,
+    required this.productId,
+    required this.variantId,
+    this.batchId,
+    this.batchNumber,
+    required this.systemQtyScaled,
+    required this.countedQtyScaled,
+    required this.varianceQtyScaled,
+    required this.unitCostPaisa,
+    required this.varianceCostPaisa,
+    this.notes,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['business_id'] = Variable<String>(businessId);
+    map['stock_audit_id'] = Variable<String>(stockAuditId);
+    map['product_id'] = Variable<String>(productId);
+    map['variant_id'] = Variable<String>(variantId);
+    if (!nullToAbsent || batchId != null) {
+      map['batch_id'] = Variable<String>(batchId);
+    }
+    if (!nullToAbsent || batchNumber != null) {
+      map['batch_number'] = Variable<String>(batchNumber);
+    }
+    map['system_qty_scaled'] = Variable<int>(systemQtyScaled);
+    map['counted_qty_scaled'] = Variable<int>(countedQtyScaled);
+    map['variance_qty_scaled'] = Variable<int>(varianceQtyScaled);
+    map['unit_cost_paisa'] = Variable<int>(unitCostPaisa);
+    map['variance_cost_paisa'] = Variable<int>(varianceCostPaisa);
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    return map;
+  }
+
+  StockAuditItemsCompanion toCompanion(bool nullToAbsent) {
+    return StockAuditItemsCompanion(
+      id: Value(id),
+      businessId: Value(businessId),
+      stockAuditId: Value(stockAuditId),
+      productId: Value(productId),
+      variantId: Value(variantId),
+      batchId: batchId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(batchId),
+      batchNumber: batchNumber == null && nullToAbsent
+          ? const Value.absent()
+          : Value(batchNumber),
+      systemQtyScaled: Value(systemQtyScaled),
+      countedQtyScaled: Value(countedQtyScaled),
+      varianceQtyScaled: Value(varianceQtyScaled),
+      unitCostPaisa: Value(unitCostPaisa),
+      varianceCostPaisa: Value(varianceCostPaisa),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+    );
+  }
+
+  factory StockAuditItem.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StockAuditItem(
+      id: serializer.fromJson<String>(json['id']),
+      businessId: serializer.fromJson<String>(json['businessId']),
+      stockAuditId: serializer.fromJson<String>(json['stockAuditId']),
+      productId: serializer.fromJson<String>(json['productId']),
+      variantId: serializer.fromJson<String>(json['variantId']),
+      batchId: serializer.fromJson<String?>(json['batchId']),
+      batchNumber: serializer.fromJson<String?>(json['batchNumber']),
+      systemQtyScaled: serializer.fromJson<int>(json['systemQtyScaled']),
+      countedQtyScaled: serializer.fromJson<int>(json['countedQtyScaled']),
+      varianceQtyScaled: serializer.fromJson<int>(json['varianceQtyScaled']),
+      unitCostPaisa: serializer.fromJson<int>(json['unitCostPaisa']),
+      varianceCostPaisa: serializer.fromJson<int>(json['varianceCostPaisa']),
+      notes: serializer.fromJson<String?>(json['notes']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'businessId': serializer.toJson<String>(businessId),
+      'stockAuditId': serializer.toJson<String>(stockAuditId),
+      'productId': serializer.toJson<String>(productId),
+      'variantId': serializer.toJson<String>(variantId),
+      'batchId': serializer.toJson<String?>(batchId),
+      'batchNumber': serializer.toJson<String?>(batchNumber),
+      'systemQtyScaled': serializer.toJson<int>(systemQtyScaled),
+      'countedQtyScaled': serializer.toJson<int>(countedQtyScaled),
+      'varianceQtyScaled': serializer.toJson<int>(varianceQtyScaled),
+      'unitCostPaisa': serializer.toJson<int>(unitCostPaisa),
+      'varianceCostPaisa': serializer.toJson<int>(varianceCostPaisa),
+      'notes': serializer.toJson<String?>(notes),
+    };
+  }
+
+  StockAuditItem copyWith({
+    String? id,
+    String? businessId,
+    String? stockAuditId,
+    String? productId,
+    String? variantId,
+    Value<String?> batchId = const Value.absent(),
+    Value<String?> batchNumber = const Value.absent(),
+    int? systemQtyScaled,
+    int? countedQtyScaled,
+    int? varianceQtyScaled,
+    int? unitCostPaisa,
+    int? varianceCostPaisa,
+    Value<String?> notes = const Value.absent(),
+  }) => StockAuditItem(
+    id: id ?? this.id,
+    businessId: businessId ?? this.businessId,
+    stockAuditId: stockAuditId ?? this.stockAuditId,
+    productId: productId ?? this.productId,
+    variantId: variantId ?? this.variantId,
+    batchId: batchId.present ? batchId.value : this.batchId,
+    batchNumber: batchNumber.present ? batchNumber.value : this.batchNumber,
+    systemQtyScaled: systemQtyScaled ?? this.systemQtyScaled,
+    countedQtyScaled: countedQtyScaled ?? this.countedQtyScaled,
+    varianceQtyScaled: varianceQtyScaled ?? this.varianceQtyScaled,
+    unitCostPaisa: unitCostPaisa ?? this.unitCostPaisa,
+    varianceCostPaisa: varianceCostPaisa ?? this.varianceCostPaisa,
+    notes: notes.present ? notes.value : this.notes,
+  );
+  StockAuditItem copyWithCompanion(StockAuditItemsCompanion data) {
+    return StockAuditItem(
+      id: data.id.present ? data.id.value : this.id,
+      businessId: data.businessId.present
+          ? data.businessId.value
+          : this.businessId,
+      stockAuditId: data.stockAuditId.present
+          ? data.stockAuditId.value
+          : this.stockAuditId,
+      productId: data.productId.present ? data.productId.value : this.productId,
+      variantId: data.variantId.present ? data.variantId.value : this.variantId,
+      batchId: data.batchId.present ? data.batchId.value : this.batchId,
+      batchNumber: data.batchNumber.present
+          ? data.batchNumber.value
+          : this.batchNumber,
+      systemQtyScaled: data.systemQtyScaled.present
+          ? data.systemQtyScaled.value
+          : this.systemQtyScaled,
+      countedQtyScaled: data.countedQtyScaled.present
+          ? data.countedQtyScaled.value
+          : this.countedQtyScaled,
+      varianceQtyScaled: data.varianceQtyScaled.present
+          ? data.varianceQtyScaled.value
+          : this.varianceQtyScaled,
+      unitCostPaisa: data.unitCostPaisa.present
+          ? data.unitCostPaisa.value
+          : this.unitCostPaisa,
+      varianceCostPaisa: data.varianceCostPaisa.present
+          ? data.varianceCostPaisa.value
+          : this.varianceCostPaisa,
+      notes: data.notes.present ? data.notes.value : this.notes,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StockAuditItem(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('stockAuditId: $stockAuditId, ')
+          ..write('productId: $productId, ')
+          ..write('variantId: $variantId, ')
+          ..write('batchId: $batchId, ')
+          ..write('batchNumber: $batchNumber, ')
+          ..write('systemQtyScaled: $systemQtyScaled, ')
+          ..write('countedQtyScaled: $countedQtyScaled, ')
+          ..write('varianceQtyScaled: $varianceQtyScaled, ')
+          ..write('unitCostPaisa: $unitCostPaisa, ')
+          ..write('varianceCostPaisa: $varianceCostPaisa, ')
+          ..write('notes: $notes')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    businessId,
+    stockAuditId,
+    productId,
+    variantId,
+    batchId,
+    batchNumber,
+    systemQtyScaled,
+    countedQtyScaled,
+    varianceQtyScaled,
+    unitCostPaisa,
+    varianceCostPaisa,
+    notes,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is StockAuditItem &&
+          other.id == this.id &&
+          other.businessId == this.businessId &&
+          other.stockAuditId == this.stockAuditId &&
+          other.productId == this.productId &&
+          other.variantId == this.variantId &&
+          other.batchId == this.batchId &&
+          other.batchNumber == this.batchNumber &&
+          other.systemQtyScaled == this.systemQtyScaled &&
+          other.countedQtyScaled == this.countedQtyScaled &&
+          other.varianceQtyScaled == this.varianceQtyScaled &&
+          other.unitCostPaisa == this.unitCostPaisa &&
+          other.varianceCostPaisa == this.varianceCostPaisa &&
+          other.notes == this.notes);
+}
+
+class StockAuditItemsCompanion extends UpdateCompanion<StockAuditItem> {
+  final Value<String> id;
+  final Value<String> businessId;
+  final Value<String> stockAuditId;
+  final Value<String> productId;
+  final Value<String> variantId;
+  final Value<String?> batchId;
+  final Value<String?> batchNumber;
+  final Value<int> systemQtyScaled;
+  final Value<int> countedQtyScaled;
+  final Value<int> varianceQtyScaled;
+  final Value<int> unitCostPaisa;
+  final Value<int> varianceCostPaisa;
+  final Value<String?> notes;
+  final Value<int> rowid;
+  const StockAuditItemsCompanion({
+    this.id = const Value.absent(),
+    this.businessId = const Value.absent(),
+    this.stockAuditId = const Value.absent(),
+    this.productId = const Value.absent(),
+    this.variantId = const Value.absent(),
+    this.batchId = const Value.absent(),
+    this.batchNumber = const Value.absent(),
+    this.systemQtyScaled = const Value.absent(),
+    this.countedQtyScaled = const Value.absent(),
+    this.varianceQtyScaled = const Value.absent(),
+    this.unitCostPaisa = const Value.absent(),
+    this.varianceCostPaisa = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  StockAuditItemsCompanion.insert({
+    required String id,
+    required String businessId,
+    required String stockAuditId,
+    required String productId,
+    required String variantId,
+    this.batchId = const Value.absent(),
+    this.batchNumber = const Value.absent(),
+    required int systemQtyScaled,
+    required int countedQtyScaled,
+    required int varianceQtyScaled,
+    this.unitCostPaisa = const Value.absent(),
+    this.varianceCostPaisa = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       businessId = Value(businessId),
+       stockAuditId = Value(stockAuditId),
+       productId = Value(productId),
+       variantId = Value(variantId),
+       systemQtyScaled = Value(systemQtyScaled),
+       countedQtyScaled = Value(countedQtyScaled),
+       varianceQtyScaled = Value(varianceQtyScaled);
+  static Insertable<StockAuditItem> custom({
+    Expression<String>? id,
+    Expression<String>? businessId,
+    Expression<String>? stockAuditId,
+    Expression<String>? productId,
+    Expression<String>? variantId,
+    Expression<String>? batchId,
+    Expression<String>? batchNumber,
+    Expression<int>? systemQtyScaled,
+    Expression<int>? countedQtyScaled,
+    Expression<int>? varianceQtyScaled,
+    Expression<int>? unitCostPaisa,
+    Expression<int>? varianceCostPaisa,
+    Expression<String>? notes,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (businessId != null) 'business_id': businessId,
+      if (stockAuditId != null) 'stock_audit_id': stockAuditId,
+      if (productId != null) 'product_id': productId,
+      if (variantId != null) 'variant_id': variantId,
+      if (batchId != null) 'batch_id': batchId,
+      if (batchNumber != null) 'batch_number': batchNumber,
+      if (systemQtyScaled != null) 'system_qty_scaled': systemQtyScaled,
+      if (countedQtyScaled != null) 'counted_qty_scaled': countedQtyScaled,
+      if (varianceQtyScaled != null) 'variance_qty_scaled': varianceQtyScaled,
+      if (unitCostPaisa != null) 'unit_cost_paisa': unitCostPaisa,
+      if (varianceCostPaisa != null) 'variance_cost_paisa': varianceCostPaisa,
+      if (notes != null) 'notes': notes,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  StockAuditItemsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? businessId,
+    Value<String>? stockAuditId,
+    Value<String>? productId,
+    Value<String>? variantId,
+    Value<String?>? batchId,
+    Value<String?>? batchNumber,
+    Value<int>? systemQtyScaled,
+    Value<int>? countedQtyScaled,
+    Value<int>? varianceQtyScaled,
+    Value<int>? unitCostPaisa,
+    Value<int>? varianceCostPaisa,
+    Value<String?>? notes,
+    Value<int>? rowid,
+  }) {
+    return StockAuditItemsCompanion(
+      id: id ?? this.id,
+      businessId: businessId ?? this.businessId,
+      stockAuditId: stockAuditId ?? this.stockAuditId,
+      productId: productId ?? this.productId,
+      variantId: variantId ?? this.variantId,
+      batchId: batchId ?? this.batchId,
+      batchNumber: batchNumber ?? this.batchNumber,
+      systemQtyScaled: systemQtyScaled ?? this.systemQtyScaled,
+      countedQtyScaled: countedQtyScaled ?? this.countedQtyScaled,
+      varianceQtyScaled: varianceQtyScaled ?? this.varianceQtyScaled,
+      unitCostPaisa: unitCostPaisa ?? this.unitCostPaisa,
+      varianceCostPaisa: varianceCostPaisa ?? this.varianceCostPaisa,
+      notes: notes ?? this.notes,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (businessId.present) {
+      map['business_id'] = Variable<String>(businessId.value);
+    }
+    if (stockAuditId.present) {
+      map['stock_audit_id'] = Variable<String>(stockAuditId.value);
+    }
+    if (productId.present) {
+      map['product_id'] = Variable<String>(productId.value);
+    }
+    if (variantId.present) {
+      map['variant_id'] = Variable<String>(variantId.value);
+    }
+    if (batchId.present) {
+      map['batch_id'] = Variable<String>(batchId.value);
+    }
+    if (batchNumber.present) {
+      map['batch_number'] = Variable<String>(batchNumber.value);
+    }
+    if (systemQtyScaled.present) {
+      map['system_qty_scaled'] = Variable<int>(systemQtyScaled.value);
+    }
+    if (countedQtyScaled.present) {
+      map['counted_qty_scaled'] = Variable<int>(countedQtyScaled.value);
+    }
+    if (varianceQtyScaled.present) {
+      map['variance_qty_scaled'] = Variable<int>(varianceQtyScaled.value);
+    }
+    if (unitCostPaisa.present) {
+      map['unit_cost_paisa'] = Variable<int>(unitCostPaisa.value);
+    }
+    if (varianceCostPaisa.present) {
+      map['variance_cost_paisa'] = Variable<int>(varianceCostPaisa.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StockAuditItemsCompanion(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('stockAuditId: $stockAuditId, ')
+          ..write('productId: $productId, ')
+          ..write('variantId: $variantId, ')
+          ..write('batchId: $batchId, ')
+          ..write('batchNumber: $batchNumber, ')
+          ..write('systemQtyScaled: $systemQtyScaled, ')
+          ..write('countedQtyScaled: $countedQtyScaled, ')
+          ..write('varianceQtyScaled: $varianceQtyScaled, ')
+          ..write('unitCostPaisa: $unitCostPaisa, ')
+          ..write('varianceCostPaisa: $varianceCostPaisa, ')
+          ..write('notes: $notes, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -26218,6 +34911,25 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     this,
   );
   late final $HeldCartsTable heldCarts = $HeldCartsTable(this);
+  late final $SupplierLedgerEntriesTable supplierLedgerEntries =
+      $SupplierLedgerEntriesTable(this);
+  late final $PurchasesTable purchases = $PurchasesTable(this);
+  late final $PurchaseItemsTable purchaseItems = $PurchaseItemsTable(this);
+  late final $PurchasePaymentsTable purchasePayments = $PurchasePaymentsTable(
+    this,
+  );
+  late final $PurchaseReturnsTable purchaseReturns = $PurchaseReturnsTable(
+    this,
+  );
+  late final $PurchaseReturnItemsTable purchaseReturnItems =
+      $PurchaseReturnItemsTable(this);
+  late final $ExpenseCategoriesTable expenseCategories =
+      $ExpenseCategoriesTable(this);
+  late final $ExpensesTable expenses = $ExpensesTable(this);
+  late final $StockAuditsTable stockAudits = $StockAuditsTable(this);
+  late final $StockAuditItemsTable stockAuditItems = $StockAuditItemsTable(
+    this,
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -26258,6 +34970,16 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     saleReturns,
     saleReturnItems,
     heldCarts,
+    supplierLedgerEntries,
+    purchases,
+    purchaseItems,
+    purchasePayments,
+    purchaseReturns,
+    purchaseReturnItems,
+    expenseCategories,
+    expenses,
+    stockAudits,
+    stockAuditItems,
   ];
 }
 
@@ -26985,6 +35707,209 @@ final class $$BusinessesTableReferences
     ).filter((f) => f.businessId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_heldCartsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $SupplierLedgerEntriesTable,
+    List<SupplierLedgerEntry>
+  >
+  _supplierLedgerEntriesRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.supplierLedgerEntries,
+        aliasName: 'businesses__id__supplier_ledger_entries__business_id',
+      );
+
+  $$SupplierLedgerEntriesTableProcessedTableManager
+  get supplierLedgerEntriesRefs {
+    final manager = $$SupplierLedgerEntriesTableTableManager(
+      $_db,
+      $_db.supplierLedgerEntries,
+    ).filter((f) => f.businessId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _supplierLedgerEntriesRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$PurchasesTable, List<Purchase>>
+  _purchasesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.purchases,
+    aliasName: 'businesses__id__purchases__business_id',
+  );
+
+  $$PurchasesTableProcessedTableManager get purchasesRefs {
+    final manager = $$PurchasesTableTableManager(
+      $_db,
+      $_db.purchases,
+    ).filter((f) => f.businessId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_purchasesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$PurchaseItemsTable, List<PurchaseItem>>
+  _purchaseItemsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.purchaseItems,
+    aliasName: 'businesses__id__purchase_items__business_id',
+  );
+
+  $$PurchaseItemsTableProcessedTableManager get purchaseItemsRefs {
+    final manager = $$PurchaseItemsTableTableManager(
+      $_db,
+      $_db.purchaseItems,
+    ).filter((f) => f.businessId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_purchaseItemsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$PurchasePaymentsTable, List<PurchasePayment>>
+  _purchasePaymentsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.purchasePayments,
+    aliasName: 'businesses__id__purchase_payments__business_id',
+  );
+
+  $$PurchasePaymentsTableProcessedTableManager get purchasePaymentsRefs {
+    final manager = $$PurchasePaymentsTableTableManager(
+      $_db,
+      $_db.purchasePayments,
+    ).filter((f) => f.businessId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _purchasePaymentsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$PurchaseReturnsTable, List<PurchaseReturn>>
+  _purchaseReturnsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.purchaseReturns,
+    aliasName: 'businesses__id__purchase_returns__business_id',
+  );
+
+  $$PurchaseReturnsTableProcessedTableManager get purchaseReturnsRefs {
+    final manager = $$PurchaseReturnsTableTableManager(
+      $_db,
+      $_db.purchaseReturns,
+    ).filter((f) => f.businessId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _purchaseReturnsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $PurchaseReturnItemsTable,
+    List<PurchaseReturnItem>
+  >
+  _purchaseReturnItemsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.purchaseReturnItems,
+        aliasName: 'businesses__id__purchase_return_items__business_id',
+      );
+
+  $$PurchaseReturnItemsTableProcessedTableManager get purchaseReturnItemsRefs {
+    final manager = $$PurchaseReturnItemsTableTableManager(
+      $_db,
+      $_db.purchaseReturnItems,
+    ).filter((f) => f.businessId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _purchaseReturnItemsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$ExpenseCategoriesTable, List<ExpenseCategory>>
+  _expenseCategoriesRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.expenseCategories,
+        aliasName: 'businesses__id__expense_categories__business_id',
+      );
+
+  $$ExpenseCategoriesTableProcessedTableManager get expenseCategoriesRefs {
+    final manager = $$ExpenseCategoriesTableTableManager(
+      $_db,
+      $_db.expenseCategories,
+    ).filter((f) => f.businessId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _expenseCategoriesRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$ExpensesTable, List<Expense>> _expensesRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.expenses,
+    aliasName: 'businesses__id__expenses__business_id',
+  );
+
+  $$ExpensesTableProcessedTableManager get expensesRefs {
+    final manager = $$ExpensesTableTableManager(
+      $_db,
+      $_db.expenses,
+    ).filter((f) => f.businessId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_expensesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$StockAuditsTable, List<StockAudit>>
+  _stockAuditsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.stockAudits,
+    aliasName: 'businesses__id__stock_audits__business_id',
+  );
+
+  $$StockAuditsTableProcessedTableManager get stockAuditsRefs {
+    final manager = $$StockAuditsTableTableManager(
+      $_db,
+      $_db.stockAudits,
+    ).filter((f) => f.businessId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_stockAuditsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$StockAuditItemsTable, List<StockAuditItem>>
+  _stockAuditItemsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.stockAuditItems,
+    aliasName: 'businesses__id__stock_audit_items__business_id',
+  );
+
+  $$StockAuditItemsTableProcessedTableManager get stockAuditItemsRefs {
+    final manager = $$StockAuditItemsTableTableManager(
+      $_db,
+      $_db.stockAuditItems,
+    ).filter((f) => f.businessId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _stockAuditItemsRefsTable($_db),
+    );
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -27931,6 +36856,257 @@ class $$BusinessesTableFilterComposer
           }) => $$HeldCartsTableFilterComposer(
             $db: $db,
             $table: $db.heldCarts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> supplierLedgerEntriesRefs(
+    Expression<bool> Function($$SupplierLedgerEntriesTableFilterComposer f) f,
+  ) {
+    final $$SupplierLedgerEntriesTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.supplierLedgerEntries,
+          getReferencedColumn: (t) => t.businessId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$SupplierLedgerEntriesTableFilterComposer(
+                $db: $db,
+                $table: $db.supplierLedgerEntries,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<bool> purchasesRefs(
+    Expression<bool> Function($$PurchasesTableFilterComposer f) f,
+  ) {
+    final $$PurchasesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchases,
+      getReferencedColumn: (t) => t.businessId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchasesTableFilterComposer(
+            $db: $db,
+            $table: $db.purchases,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> purchaseItemsRefs(
+    Expression<bool> Function($$PurchaseItemsTableFilterComposer f) f,
+  ) {
+    final $$PurchaseItemsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchaseItems,
+      getReferencedColumn: (t) => t.businessId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.purchaseItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> purchasePaymentsRefs(
+    Expression<bool> Function($$PurchasePaymentsTableFilterComposer f) f,
+  ) {
+    final $$PurchasePaymentsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchasePayments,
+      getReferencedColumn: (t) => t.businessId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchasePaymentsTableFilterComposer(
+            $db: $db,
+            $table: $db.purchasePayments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> purchaseReturnsRefs(
+    Expression<bool> Function($$PurchaseReturnsTableFilterComposer f) f,
+  ) {
+    final $$PurchaseReturnsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchaseReturns,
+      getReferencedColumn: (t) => t.businessId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseReturnsTableFilterComposer(
+            $db: $db,
+            $table: $db.purchaseReturns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> purchaseReturnItemsRefs(
+    Expression<bool> Function($$PurchaseReturnItemsTableFilterComposer f) f,
+  ) {
+    final $$PurchaseReturnItemsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchaseReturnItems,
+      getReferencedColumn: (t) => t.businessId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseReturnItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.purchaseReturnItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> expenseCategoriesRefs(
+    Expression<bool> Function($$ExpenseCategoriesTableFilterComposer f) f,
+  ) {
+    final $$ExpenseCategoriesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.expenseCategories,
+      getReferencedColumn: (t) => t.businessId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExpenseCategoriesTableFilterComposer(
+            $db: $db,
+            $table: $db.expenseCategories,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> expensesRefs(
+    Expression<bool> Function($$ExpensesTableFilterComposer f) f,
+  ) {
+    final $$ExpensesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.expenses,
+      getReferencedColumn: (t) => t.businessId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExpensesTableFilterComposer(
+            $db: $db,
+            $table: $db.expenses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> stockAuditsRefs(
+    Expression<bool> Function($$StockAuditsTableFilterComposer f) f,
+  ) {
+    final $$StockAuditsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.stockAudits,
+      getReferencedColumn: (t) => t.businessId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StockAuditsTableFilterComposer(
+            $db: $db,
+            $table: $db.stockAudits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> stockAuditItemsRefs(
+    Expression<bool> Function($$StockAuditItemsTableFilterComposer f) f,
+  ) {
+    final $$StockAuditItemsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.stockAuditItems,
+      getReferencedColumn: (t) => t.businessId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StockAuditItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.stockAuditItems,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -28974,6 +38150,259 @@ class $$BusinessesTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> supplierLedgerEntriesRefs<T extends Object>(
+    Expression<T> Function($$SupplierLedgerEntriesTableAnnotationComposer a) f,
+  ) {
+    final $$SupplierLedgerEntriesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.supplierLedgerEntries,
+          getReferencedColumn: (t) => t.businessId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$SupplierLedgerEntriesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.supplierLedgerEntries,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<T> purchasesRefs<T extends Object>(
+    Expression<T> Function($$PurchasesTableAnnotationComposer a) f,
+  ) {
+    final $$PurchasesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchases,
+      getReferencedColumn: (t) => t.businessId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchasesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.purchases,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> purchaseItemsRefs<T extends Object>(
+    Expression<T> Function($$PurchaseItemsTableAnnotationComposer a) f,
+  ) {
+    final $$PurchaseItemsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchaseItems,
+      getReferencedColumn: (t) => t.businessId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.purchaseItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> purchasePaymentsRefs<T extends Object>(
+    Expression<T> Function($$PurchasePaymentsTableAnnotationComposer a) f,
+  ) {
+    final $$PurchasePaymentsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchasePayments,
+      getReferencedColumn: (t) => t.businessId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchasePaymentsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.purchasePayments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> purchaseReturnsRefs<T extends Object>(
+    Expression<T> Function($$PurchaseReturnsTableAnnotationComposer a) f,
+  ) {
+    final $$PurchaseReturnsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchaseReturns,
+      getReferencedColumn: (t) => t.businessId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseReturnsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.purchaseReturns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> purchaseReturnItemsRefs<T extends Object>(
+    Expression<T> Function($$PurchaseReturnItemsTableAnnotationComposer a) f,
+  ) {
+    final $$PurchaseReturnItemsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.purchaseReturnItems,
+          getReferencedColumn: (t) => t.businessId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$PurchaseReturnItemsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.purchaseReturnItems,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<T> expenseCategoriesRefs<T extends Object>(
+    Expression<T> Function($$ExpenseCategoriesTableAnnotationComposer a) f,
+  ) {
+    final $$ExpenseCategoriesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.expenseCategories,
+          getReferencedColumn: (t) => t.businessId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$ExpenseCategoriesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.expenseCategories,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<T> expensesRefs<T extends Object>(
+    Expression<T> Function($$ExpensesTableAnnotationComposer a) f,
+  ) {
+    final $$ExpensesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.expenses,
+      getReferencedColumn: (t) => t.businessId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExpensesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.expenses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> stockAuditsRefs<T extends Object>(
+    Expression<T> Function($$StockAuditsTableAnnotationComposer a) f,
+  ) {
+    final $$StockAuditsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.stockAudits,
+      getReferencedColumn: (t) => t.businessId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StockAuditsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.stockAudits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> stockAuditItemsRefs<T extends Object>(
+    Expression<T> Function($$StockAuditItemsTableAnnotationComposer a) f,
+  ) {
+    final $$StockAuditItemsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.stockAuditItems,
+      getReferencedColumn: (t) => t.businessId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StockAuditItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.stockAuditItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$BusinessesTableTableManager
@@ -29024,6 +38453,16 @@ class $$BusinessesTableTableManager
             bool saleReturnsRefs,
             bool saleReturnItemsRefs,
             bool heldCartsRefs,
+            bool supplierLedgerEntriesRefs,
+            bool purchasesRefs,
+            bool purchaseItemsRefs,
+            bool purchasePaymentsRefs,
+            bool purchaseReturnsRefs,
+            bool purchaseReturnItemsRefs,
+            bool expenseCategoriesRefs,
+            bool expensesRefs,
+            bool stockAuditsRefs,
+            bool stockAuditItemsRefs,
           })
         > {
   $$BusinessesTableTableManager(_$AppDatabase db, $BusinessesTable table)
@@ -29161,6 +38600,16 @@ class $$BusinessesTableTableManager
                 saleReturnsRefs = false,
                 saleReturnItemsRefs = false,
                 heldCartsRefs = false,
+                supplierLedgerEntriesRefs = false,
+                purchasesRefs = false,
+                purchaseItemsRefs = false,
+                purchasePaymentsRefs = false,
+                purchaseReturnsRefs = false,
+                purchaseReturnItemsRefs = false,
+                expenseCategoriesRefs = false,
+                expensesRefs = false,
+                stockAuditsRefs = false,
+                stockAuditItemsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -29199,6 +38648,16 @@ class $$BusinessesTableTableManager
                     if (saleReturnsRefs) db.saleReturns,
                     if (saleReturnItemsRefs) db.saleReturnItems,
                     if (heldCartsRefs) db.heldCarts,
+                    if (supplierLedgerEntriesRefs) db.supplierLedgerEntries,
+                    if (purchasesRefs) db.purchases,
+                    if (purchaseItemsRefs) db.purchaseItems,
+                    if (purchasePaymentsRefs) db.purchasePayments,
+                    if (purchaseReturnsRefs) db.purchaseReturns,
+                    if (purchaseReturnItemsRefs) db.purchaseReturnItems,
+                    if (expenseCategoriesRefs) db.expenseCategories,
+                    if (expensesRefs) db.expenses,
+                    if (stockAuditsRefs) db.stockAudits,
+                    if (stockAuditItemsRefs) db.stockAuditItems,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -29883,6 +39342,206 @@ class $$BusinessesTableTableManager
                           referencedColumn: 'business_id',
                           typedResults: items,
                         ),
+                      if (supplierLedgerEntriesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          BusinessesData,
+                          $BusinessesTable,
+                          SupplierLedgerEntry,
+                          $SupplierLedgerEntriesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$BusinessesTableReferences
+                              ._supplierLedgerEntriesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$BusinessesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).supplierLedgerEntriesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'business_id',
+                          typedResults: items,
+                        ),
+                      if (purchasesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          BusinessesData,
+                          $BusinessesTable,
+                          Purchase,
+                          $PurchasesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$BusinessesTableReferences
+                              ._purchasesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$BusinessesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).purchasesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'business_id',
+                          typedResults: items,
+                        ),
+                      if (purchaseItemsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          BusinessesData,
+                          $BusinessesTable,
+                          PurchaseItem,
+                          $PurchaseItemsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$BusinessesTableReferences
+                              ._purchaseItemsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$BusinessesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).purchaseItemsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'business_id',
+                          typedResults: items,
+                        ),
+                      if (purchasePaymentsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          BusinessesData,
+                          $BusinessesTable,
+                          PurchasePayment,
+                          $PurchasePaymentsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$BusinessesTableReferences
+                              ._purchasePaymentsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$BusinessesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).purchasePaymentsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'business_id',
+                          typedResults: items,
+                        ),
+                      if (purchaseReturnsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          BusinessesData,
+                          $BusinessesTable,
+                          PurchaseReturn,
+                          $PurchaseReturnsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$BusinessesTableReferences
+                              ._purchaseReturnsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$BusinessesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).purchaseReturnsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'business_id',
+                          typedResults: items,
+                        ),
+                      if (purchaseReturnItemsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          BusinessesData,
+                          $BusinessesTable,
+                          PurchaseReturnItem,
+                          $PurchaseReturnItemsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$BusinessesTableReferences
+                              ._purchaseReturnItemsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$BusinessesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).purchaseReturnItemsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'business_id',
+                          typedResults: items,
+                        ),
+                      if (expenseCategoriesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          BusinessesData,
+                          $BusinessesTable,
+                          ExpenseCategory,
+                          $ExpenseCategoriesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$BusinessesTableReferences
+                              ._expenseCategoriesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$BusinessesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).expenseCategoriesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'business_id',
+                          typedResults: items,
+                        ),
+                      if (expensesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          BusinessesData,
+                          $BusinessesTable,
+                          Expense,
+                          $ExpensesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$BusinessesTableReferences
+                              ._expensesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$BusinessesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).expensesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'business_id',
+                          typedResults: items,
+                        ),
+                      if (stockAuditsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          BusinessesData,
+                          $BusinessesTable,
+                          StockAudit,
+                          $StockAuditsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$BusinessesTableReferences
+                              ._stockAuditsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$BusinessesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).stockAuditsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'business_id',
+                          typedResults: items,
+                        ),
+                      if (stockAuditItemsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          BusinessesData,
+                          $BusinessesTable,
+                          StockAuditItem,
+                          $StockAuditItemsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$BusinessesTableReferences
+                              ._stockAuditItemsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$BusinessesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).stockAuditItemsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'business_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -29938,6 +39597,16 @@ typedef $$BusinessesTableProcessedTableManager =
         bool saleReturnsRefs,
         bool saleReturnItemsRefs,
         bool heldCartsRefs,
+        bool supplierLedgerEntriesRefs,
+        bool purchasesRefs,
+        bool purchaseItemsRefs,
+        bool purchasePaymentsRefs,
+        bool purchaseReturnsRefs,
+        bool purchaseReturnItemsRefs,
+        bool expenseCategoriesRefs,
+        bool expensesRefs,
+        bool stockAuditsRefs,
+        bool stockAuditItemsRefs,
       })
     >;
 typedef $$StoresTableCreateCompanionBuilder = StoresCompanion Function({
@@ -30280,6 +39949,106 @@ final class $$StoresTableReferences
     ).filter((f) => f.storeId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_heldCartsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $SupplierLedgerEntriesTable,
+    List<SupplierLedgerEntry>
+  >
+  _supplierLedgerEntriesRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.supplierLedgerEntries,
+        aliasName: 'stores__id__supplier_ledger_entries__store_id',
+      );
+
+  $$SupplierLedgerEntriesTableProcessedTableManager
+  get supplierLedgerEntriesRefs {
+    final manager = $$SupplierLedgerEntriesTableTableManager(
+      $_db,
+      $_db.supplierLedgerEntries,
+    ).filter((f) => f.storeId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _supplierLedgerEntriesRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$PurchasesTable, List<Purchase>>
+  _purchasesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.purchases,
+    aliasName: 'stores__id__purchases__store_id',
+  );
+
+  $$PurchasesTableProcessedTableManager get purchasesRefs {
+    final manager = $$PurchasesTableTableManager(
+      $_db,
+      $_db.purchases,
+    ).filter((f) => f.storeId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_purchasesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$PurchaseReturnsTable, List<PurchaseReturn>>
+  _purchaseReturnsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.purchaseReturns,
+    aliasName: 'stores__id__purchase_returns__store_id',
+  );
+
+  $$PurchaseReturnsTableProcessedTableManager get purchaseReturnsRefs {
+    final manager = $$PurchaseReturnsTableTableManager(
+      $_db,
+      $_db.purchaseReturns,
+    ).filter((f) => f.storeId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _purchaseReturnsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$ExpensesTable, List<Expense>> _expensesRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.expenses,
+    aliasName: 'stores__id__expenses__store_id',
+  );
+
+  $$ExpensesTableProcessedTableManager get expensesRefs {
+    final manager = $$ExpensesTableTableManager(
+      $_db,
+      $_db.expenses,
+    ).filter((f) => f.storeId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_expensesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$StockAuditsTable, List<StockAudit>>
+  _stockAuditsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.stockAudits,
+    aliasName: 'stores__id__stock_audits__store_id',
+  );
+
+  $$StockAuditsTableProcessedTableManager get stockAuditsRefs {
+    final manager = $$StockAuditsTableTableManager(
+      $_db,
+      $_db.stockAudits,
+    ).filter((f) => f.storeId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_stockAuditsRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -30718,6 +40487,132 @@ class $$StoresTableFilterComposer
           }) => $$HeldCartsTableFilterComposer(
             $db: $db,
             $table: $db.heldCarts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> supplierLedgerEntriesRefs(
+    Expression<bool> Function($$SupplierLedgerEntriesTableFilterComposer f) f,
+  ) {
+    final $$SupplierLedgerEntriesTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.supplierLedgerEntries,
+          getReferencedColumn: (t) => t.storeId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$SupplierLedgerEntriesTableFilterComposer(
+                $db: $db,
+                $table: $db.supplierLedgerEntries,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<bool> purchasesRefs(
+    Expression<bool> Function($$PurchasesTableFilterComposer f) f,
+  ) {
+    final $$PurchasesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchases,
+      getReferencedColumn: (t) => t.storeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchasesTableFilterComposer(
+            $db: $db,
+            $table: $db.purchases,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> purchaseReturnsRefs(
+    Expression<bool> Function($$PurchaseReturnsTableFilterComposer f) f,
+  ) {
+    final $$PurchaseReturnsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchaseReturns,
+      getReferencedColumn: (t) => t.storeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseReturnsTableFilterComposer(
+            $db: $db,
+            $table: $db.purchaseReturns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> expensesRefs(
+    Expression<bool> Function($$ExpensesTableFilterComposer f) f,
+  ) {
+    final $$ExpensesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.expenses,
+      getReferencedColumn: (t) => t.storeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExpensesTableFilterComposer(
+            $db: $db,
+            $table: $db.expenses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> stockAuditsRefs(
+    Expression<bool> Function($$StockAuditsTableFilterComposer f) f,
+  ) {
+    final $$StockAuditsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.stockAudits,
+      getReferencedColumn: (t) => t.storeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StockAuditsTableFilterComposer(
+            $db: $db,
+            $table: $db.stockAudits,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -31240,6 +41135,132 @@ class $$StoresTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> supplierLedgerEntriesRefs<T extends Object>(
+    Expression<T> Function($$SupplierLedgerEntriesTableAnnotationComposer a) f,
+  ) {
+    final $$SupplierLedgerEntriesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.supplierLedgerEntries,
+          getReferencedColumn: (t) => t.storeId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$SupplierLedgerEntriesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.supplierLedgerEntries,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<T> purchasesRefs<T extends Object>(
+    Expression<T> Function($$PurchasesTableAnnotationComposer a) f,
+  ) {
+    final $$PurchasesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchases,
+      getReferencedColumn: (t) => t.storeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchasesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.purchases,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> purchaseReturnsRefs<T extends Object>(
+    Expression<T> Function($$PurchaseReturnsTableAnnotationComposer a) f,
+  ) {
+    final $$PurchaseReturnsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchaseReturns,
+      getReferencedColumn: (t) => t.storeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseReturnsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.purchaseReturns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> expensesRefs<T extends Object>(
+    Expression<T> Function($$ExpensesTableAnnotationComposer a) f,
+  ) {
+    final $$ExpensesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.expenses,
+      getReferencedColumn: (t) => t.storeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExpensesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.expenses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> stockAuditsRefs<T extends Object>(
+    Expression<T> Function($$StockAuditsTableAnnotationComposer a) f,
+  ) {
+    final $$StockAuditsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.stockAudits,
+      getReferencedColumn: (t) => t.storeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StockAuditsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.stockAudits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$StoresTableTableManager
@@ -31271,6 +41292,11 @@ class $$StoresTableTableManager
             bool salesRefs,
             bool saleReturnsRefs,
             bool heldCartsRefs,
+            bool supplierLedgerEntriesRefs,
+            bool purchasesRefs,
+            bool purchaseReturnsRefs,
+            bool expensesRefs,
+            bool stockAuditsRefs,
           })
         > {
   $$StoresTableTableManager(_$AppDatabase db, $StoresTable table)
@@ -31369,6 +41395,11 @@ class $$StoresTableTableManager
                 salesRefs = false,
                 saleReturnsRefs = false,
                 heldCartsRefs = false,
+                supplierLedgerEntriesRefs = false,
+                purchasesRefs = false,
+                purchaseReturnsRefs = false,
+                expensesRefs = false,
+                stockAuditsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -31387,6 +41418,11 @@ class $$StoresTableTableManager
                     if (salesRefs) db.sales,
                     if (saleReturnsRefs) db.saleReturns,
                     if (heldCartsRefs) db.heldCarts,
+                    if (supplierLedgerEntriesRefs) db.supplierLedgerEntries,
+                    if (purchasesRefs) db.purchases,
+                    if (purchaseReturnsRefs) db.purchaseReturns,
+                    if (expensesRefs) db.expenses,
+                    if (stockAuditsRefs) db.stockAudits,
                   ],
                   addJoins:
                       <
@@ -31696,6 +41732,106 @@ class $$StoresTableTableManager
                           referencedColumn: 'store_id',
                           typedResults: items,
                         ),
+                      if (supplierLedgerEntriesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Store,
+                          $StoresTable,
+                          SupplierLedgerEntry,
+                          $SupplierLedgerEntriesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$StoresTableReferences
+                              ._supplierLedgerEntriesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$StoresTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).supplierLedgerEntriesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'store_id',
+                          typedResults: items,
+                        ),
+                      if (purchasesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Store,
+                          $StoresTable,
+                          Purchase,
+                          $PurchasesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$StoresTableReferences
+                              ._purchasesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$StoresTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).purchasesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'store_id',
+                          typedResults: items,
+                        ),
+                      if (purchaseReturnsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Store,
+                          $StoresTable,
+                          PurchaseReturn,
+                          $PurchaseReturnsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$StoresTableReferences
+                              ._purchaseReturnsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$StoresTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).purchaseReturnsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'store_id',
+                          typedResults: items,
+                        ),
+                      if (expensesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Store,
+                          $StoresTable,
+                          Expense,
+                          $ExpensesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$StoresTableReferences
+                              ._expensesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$StoresTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).expensesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'store_id',
+                          typedResults: items,
+                        ),
+                      if (stockAuditsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Store,
+                          $StoresTable,
+                          StockAudit,
+                          $StockAuditsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$StoresTableReferences
+                              ._stockAuditsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$StoresTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).stockAuditsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'store_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -31732,6 +41868,11 @@ typedef $$StoresTableProcessedTableManager =
         bool salesRefs,
         bool saleReturnsRefs,
         bool heldCartsRefs,
+        bool supplierLedgerEntriesRefs,
+        bool purchasesRefs,
+        bool purchaseReturnsRefs,
+        bool expensesRefs,
+        bool stockAuditsRefs,
       })
     >;
 typedef $$DevicesTableCreateCompanionBuilder = DevicesCompanion Function({
@@ -36309,6 +46450,24 @@ final class $$MeasureUnitsTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$PurchaseItemsTable, List<PurchaseItem>>
+  _purchaseItemsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.purchaseItems,
+    aliasName: 'measure_units__id__purchase_items__unit_id',
+  );
+
+  $$PurchaseItemsTableProcessedTableManager get purchaseItemsRefs {
+    final manager = $$PurchaseItemsTableTableManager(
+      $_db,
+      $_db.purchaseItems,
+    ).filter((f) => f.unitId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_purchaseItemsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$MeasureUnitsTableFilterComposer
@@ -36435,6 +46594,31 @@ class $$MeasureUnitsTableFilterComposer
           }) => $$SaleItemsTableFilterComposer(
             $db: $db,
             $table: $db.saleItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> purchaseItemsRefs(
+    Expression<bool> Function($$PurchaseItemsTableFilterComposer f) f,
+  ) {
+    final $$PurchaseItemsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchaseItems,
+      getReferencedColumn: (t) => t.unitId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.purchaseItems,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -36648,6 +46832,31 @@ class $$MeasureUnitsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> purchaseItemsRefs<T extends Object>(
+    Expression<T> Function($$PurchaseItemsTableAnnotationComposer a) f,
+  ) {
+    final $$PurchaseItemsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchaseItems,
+      getReferencedColumn: (t) => t.unitId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.purchaseItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$MeasureUnitsTableTableManager
@@ -36667,6 +46876,7 @@ class $$MeasureUnitsTableTableManager
             bool businessId,
             bool productUnitConversionsRefs,
             bool saleItemsRefs,
+            bool purchaseItemsRefs,
           })
         > {
   $$MeasureUnitsTableTableManager(_$AppDatabase db, $MeasureUnitsTable table)
@@ -36749,12 +46959,14 @@ class $$MeasureUnitsTableTableManager
                 businessId = false,
                 productUnitConversionsRefs = false,
                 saleItemsRefs = false,
+                purchaseItemsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
                     if (productUnitConversionsRefs) db.productUnitConversions,
                     if (saleItemsRefs) db.saleItems,
+                    if (purchaseItemsRefs) db.purchaseItems,
                   ],
                   addJoins:
                       <
@@ -36828,6 +47040,26 @@ class $$MeasureUnitsTableTableManager
                           referencedColumn: 'unit_id',
                           typedResults: items,
                         ),
+                      if (purchaseItemsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          MeasureUnit,
+                          $MeasureUnitsTable,
+                          PurchaseItem,
+                          $PurchaseItemsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$MeasureUnitsTableReferences
+                              ._purchaseItemsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$MeasureUnitsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).purchaseItemsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'unit_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -36852,6 +47084,7 @@ typedef $$MeasureUnitsTableProcessedTableManager =
         bool businessId,
         bool productUnitConversionsRefs,
         bool saleItemsRefs,
+        bool purchaseItemsRefs,
       })
     >;
 typedef $$ProductSuppliersTableCreateCompanionBuilder =
@@ -36908,6 +47141,90 @@ final class $$ProductSuppliersTableReferences
     if (item == null) return manager;
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $SupplierLedgerEntriesTable,
+    List<SupplierLedgerEntry>
+  >
+  _supplierLedgerEntriesRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.supplierLedgerEntries,
+        aliasName:
+            'product_suppliers__id__supplier_ledger_entries__supplier_id',
+      );
+
+  $$SupplierLedgerEntriesTableProcessedTableManager
+  get supplierLedgerEntriesRefs {
+    final manager = $$SupplierLedgerEntriesTableTableManager(
+      $_db,
+      $_db.supplierLedgerEntries,
+    ).filter((f) => f.supplierId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _supplierLedgerEntriesRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$PurchasesTable, List<Purchase>>
+  _purchasesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.purchases,
+    aliasName: 'product_suppliers__id__purchases__supplier_id',
+  );
+
+  $$PurchasesTableProcessedTableManager get purchasesRefs {
+    final manager = $$PurchasesTableTableManager(
+      $_db,
+      $_db.purchases,
+    ).filter((f) => f.supplierId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_purchasesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$PurchasePaymentsTable, List<PurchasePayment>>
+  _purchasePaymentsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.purchasePayments,
+    aliasName: 'product_suppliers__id__purchase_payments__supplier_id',
+  );
+
+  $$PurchasePaymentsTableProcessedTableManager get purchasePaymentsRefs {
+    final manager = $$PurchasePaymentsTableTableManager(
+      $_db,
+      $_db.purchasePayments,
+    ).filter((f) => f.supplierId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _purchasePaymentsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$PurchaseReturnsTable, List<PurchaseReturn>>
+  _purchaseReturnsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.purchaseReturns,
+    aliasName: 'product_suppliers__id__purchase_returns__supplier_id',
+  );
+
+  $$PurchaseReturnsTableProcessedTableManager get purchaseReturnsRefs {
+    final manager = $$PurchaseReturnsTableTableManager(
+      $_db,
+      $_db.purchaseReturns,
+    ).filter((f) => f.supplierId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _purchaseReturnsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
     );
   }
 }
@@ -36992,6 +47309,107 @@ class $$ProductSuppliersTableFilterComposer
           ),
     );
     return composer;
+  }
+
+  Expression<bool> supplierLedgerEntriesRefs(
+    Expression<bool> Function($$SupplierLedgerEntriesTableFilterComposer f) f,
+  ) {
+    final $$SupplierLedgerEntriesTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.supplierLedgerEntries,
+          getReferencedColumn: (t) => t.supplierId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$SupplierLedgerEntriesTableFilterComposer(
+                $db: $db,
+                $table: $db.supplierLedgerEntries,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<bool> purchasesRefs(
+    Expression<bool> Function($$PurchasesTableFilterComposer f) f,
+  ) {
+    final $$PurchasesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchases,
+      getReferencedColumn: (t) => t.supplierId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchasesTableFilterComposer(
+            $db: $db,
+            $table: $db.purchases,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> purchasePaymentsRefs(
+    Expression<bool> Function($$PurchasePaymentsTableFilterComposer f) f,
+  ) {
+    final $$PurchasePaymentsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchasePayments,
+      getReferencedColumn: (t) => t.supplierId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchasePaymentsTableFilterComposer(
+            $db: $db,
+            $table: $db.purchasePayments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> purchaseReturnsRefs(
+    Expression<bool> Function($$PurchaseReturnsTableFilterComposer f) f,
+  ) {
+    final $$PurchaseReturnsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchaseReturns,
+      getReferencedColumn: (t) => t.supplierId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseReturnsTableFilterComposer(
+            $db: $db,
+            $table: $db.purchaseReturns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
   }
 }
 
@@ -37143,6 +47561,107 @@ class $$ProductSuppliersTableAnnotationComposer
     );
     return composer;
   }
+
+  Expression<T> supplierLedgerEntriesRefs<T extends Object>(
+    Expression<T> Function($$SupplierLedgerEntriesTableAnnotationComposer a) f,
+  ) {
+    final $$SupplierLedgerEntriesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.supplierLedgerEntries,
+          getReferencedColumn: (t) => t.supplierId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$SupplierLedgerEntriesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.supplierLedgerEntries,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<T> purchasesRefs<T extends Object>(
+    Expression<T> Function($$PurchasesTableAnnotationComposer a) f,
+  ) {
+    final $$PurchasesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchases,
+      getReferencedColumn: (t) => t.supplierId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchasesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.purchases,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> purchasePaymentsRefs<T extends Object>(
+    Expression<T> Function($$PurchasePaymentsTableAnnotationComposer a) f,
+  ) {
+    final $$PurchasePaymentsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchasePayments,
+      getReferencedColumn: (t) => t.supplierId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchasePaymentsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.purchasePayments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> purchaseReturnsRefs<T extends Object>(
+    Expression<T> Function($$PurchaseReturnsTableAnnotationComposer a) f,
+  ) {
+    final $$PurchaseReturnsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchaseReturns,
+      getReferencedColumn: (t) => t.supplierId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseReturnsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.purchaseReturns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$ProductSuppliersTableTableManager
@@ -37158,7 +47677,13 @@ class $$ProductSuppliersTableTableManager
           $$ProductSuppliersTableUpdateCompanionBuilder,
           (ProductSupplier, $$ProductSuppliersTableReferences),
           ProductSupplier,
-          PrefetchHooks Function({bool businessId})
+          PrefetchHooks Function({
+            bool businessId,
+            bool supplierLedgerEntriesRefs,
+            bool purchasesRefs,
+            bool purchasePaymentsRefs,
+            bool purchaseReturnsRefs,
+          })
         > {
   $$ProductSuppliersTableTableManager(
     _$AppDatabase db,
@@ -37237,45 +47762,138 @@ class $$ProductSuppliersTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({businessId = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [],
-              addJoins:
-                  <
-                    T extends TableManagerState<
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic
-                    >
-                  >(state) {
-                    if (businessId) {
-                      state = state.withJoin(
-                        currentTable: table,
-                        currentColumn: table.businessId,
-                        referencedTable: $$ProductSuppliersTableReferences
-                            ._businessIdTable(db),
-                        referencedColumn: $$ProductSuppliersTableReferences
-                            ._businessIdTable(db)
-                            .id,
-                      ) as T;
-                    }
+          prefetchHooksCallback:
+              ({
+                businessId = false,
+                supplierLedgerEntriesRefs = false,
+                purchasesRefs = false,
+                purchasePaymentsRefs = false,
+                purchaseReturnsRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (supplierLedgerEntriesRefs) db.supplierLedgerEntries,
+                    if (purchasesRefs) db.purchases,
+                    if (purchasePaymentsRefs) db.purchasePayments,
+                    if (purchaseReturnsRefs) db.purchaseReturns,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (businessId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.businessId,
+                            referencedTable: $$ProductSuppliersTableReferences
+                                ._businessIdTable(db),
+                            referencedColumn: $$ProductSuppliersTableReferences
+                                ._businessIdTable(db)
+                                .id,
+                          ) as T;
+                        }
 
-                    return state;
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (supplierLedgerEntriesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          ProductSupplier,
+                          $ProductSuppliersTable,
+                          SupplierLedgerEntry,
+                          $SupplierLedgerEntriesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ProductSuppliersTableReferences
+                              ._supplierLedgerEntriesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ProductSuppliersTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).supplierLedgerEntriesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'supplier_id',
+                          typedResults: items,
+                        ),
+                      if (purchasesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          ProductSupplier,
+                          $ProductSuppliersTable,
+                          Purchase,
+                          $PurchasesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ProductSuppliersTableReferences
+                              ._purchasesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ProductSuppliersTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).purchasesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'supplier_id',
+                          typedResults: items,
+                        ),
+                      if (purchasePaymentsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          ProductSupplier,
+                          $ProductSuppliersTable,
+                          PurchasePayment,
+                          $PurchasePaymentsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ProductSuppliersTableReferences
+                              ._purchasePaymentsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ProductSuppliersTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).purchasePaymentsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'supplier_id',
+                          typedResults: items,
+                        ),
+                      if (purchaseReturnsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          ProductSupplier,
+                          $ProductSuppliersTable,
+                          PurchaseReturn,
+                          $PurchaseReturnsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ProductSuppliersTableReferences
+                              ._purchaseReturnsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ProductSuppliersTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).purchaseReturnsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'supplier_id',
+                          typedResults: items,
+                        ),
+                    ];
                   },
-              getPrefetchedDataCallback: (items) async {
-                return [];
+                );
               },
-            );
-          },
         ),
       );
 }
@@ -37292,7 +47910,13 @@ typedef $$ProductSuppliersTableProcessedTableManager =
       $$ProductSuppliersTableUpdateCompanionBuilder,
       (ProductSupplier, $$ProductSuppliersTableReferences),
       ProductSupplier,
-      PrefetchHooks Function({bool businessId})
+      PrefetchHooks Function({
+        bool businessId,
+        bool supplierLedgerEntriesRefs,
+        bool purchasesRefs,
+        bool purchasePaymentsRefs,
+        bool purchaseReturnsRefs,
+      })
     >;
 typedef $$ProductsTableCreateCompanionBuilder = ProductsCompanion Function({
   required String id,
@@ -37465,6 +48089,44 @@ final class $$ProductsTableReferences
     ).filter((f) => f.productId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_saleItemsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$PurchaseItemsTable, List<PurchaseItem>>
+  _purchaseItemsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.purchaseItems,
+    aliasName: 'products__id__purchase_items__product_id',
+  );
+
+  $$PurchaseItemsTableProcessedTableManager get purchaseItemsRefs {
+    final manager = $$PurchaseItemsTableTableManager(
+      $_db,
+      $_db.purchaseItems,
+    ).filter((f) => f.productId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_purchaseItemsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$StockAuditItemsTable, List<StockAuditItem>>
+  _stockAuditItemsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.stockAuditItems,
+    aliasName: 'products__id__stock_audit_items__product_id',
+  );
+
+  $$StockAuditItemsTableProcessedTableManager get stockAuditItemsRefs {
+    final manager = $$StockAuditItemsTableTableManager(
+      $_db,
+      $_db.stockAuditItems,
+    ).filter((f) => f.productId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _stockAuditItemsRefsTable($_db),
+    );
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -37716,6 +48378,56 @@ class $$ProductsTableFilterComposer
           }) => $$SaleItemsTableFilterComposer(
             $db: $db,
             $table: $db.saleItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> purchaseItemsRefs(
+    Expression<bool> Function($$PurchaseItemsTableFilterComposer f) f,
+  ) {
+    final $$PurchaseItemsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchaseItems,
+      getReferencedColumn: (t) => t.productId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.purchaseItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> stockAuditItemsRefs(
+    Expression<bool> Function($$StockAuditItemsTableFilterComposer f) f,
+  ) {
+    final $$StockAuditItemsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.stockAuditItems,
+      getReferencedColumn: (t) => t.productId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StockAuditItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.stockAuditItems,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -38090,6 +48802,56 @@ class $$ProductsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> purchaseItemsRefs<T extends Object>(
+    Expression<T> Function($$PurchaseItemsTableAnnotationComposer a) f,
+  ) {
+    final $$PurchaseItemsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchaseItems,
+      getReferencedColumn: (t) => t.productId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.purchaseItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> stockAuditItemsRefs<T extends Object>(
+    Expression<T> Function($$StockAuditItemsTableAnnotationComposer a) f,
+  ) {
+    final $$StockAuditItemsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.stockAuditItems,
+      getReferencedColumn: (t) => t.productId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StockAuditItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.stockAuditItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$ProductsTableTableManager
@@ -38112,6 +48874,8 @@ class $$ProductsTableTableManager
             bool productUnitConversionsRefs,
             bool productStoreAssignmentsRefs,
             bool saleItemsRefs,
+            bool purchaseItemsRefs,
+            bool stockAuditItemsRefs,
           })
         > {
   $$ProductsTableTableManager(_$AppDatabase db, $ProductsTable table)
@@ -38233,6 +48997,8 @@ class $$ProductsTableTableManager
                 productUnitConversionsRefs = false,
                 productStoreAssignmentsRefs = false,
                 saleItemsRefs = false,
+                purchaseItemsRefs = false,
+                stockAuditItemsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -38242,6 +49008,8 @@ class $$ProductsTableTableManager
                     if (productUnitConversionsRefs) db.productUnitConversions,
                     if (productStoreAssignmentsRefs) db.productStoreAssignments,
                     if (saleItemsRefs) db.saleItems,
+                    if (purchaseItemsRefs) db.purchaseItems,
+                    if (stockAuditItemsRefs) db.stockAuditItems,
                   ],
                   addJoins:
                       <
@@ -38375,6 +49143,46 @@ class $$ProductsTableTableManager
                           referencedColumn: 'product_id',
                           typedResults: items,
                         ),
+                      if (purchaseItemsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Product,
+                          $ProductsTable,
+                          PurchaseItem,
+                          $PurchaseItemsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ProductsTableReferences
+                              ._purchaseItemsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ProductsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).purchaseItemsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'product_id',
+                          typedResults: items,
+                        ),
+                      if (stockAuditItemsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Product,
+                          $ProductsTable,
+                          StockAuditItem,
+                          $StockAuditItemsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ProductsTableReferences
+                              ._stockAuditItemsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ProductsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).stockAuditItemsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'product_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -38402,6 +49210,8 @@ typedef $$ProductsTableProcessedTableManager =
         bool productUnitConversionsRefs,
         bool productStoreAssignmentsRefs,
         bool saleItemsRefs,
+        bool purchaseItemsRefs,
+        bool stockAuditItemsRefs,
       })
     >;
 typedef $$ProductVariantsTableCreateCompanionBuilder =
@@ -38596,6 +49406,44 @@ final class $$ProductVariantsTableReferences
     ).filter((f) => f.variantId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_saleItemsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$PurchaseItemsTable, List<PurchaseItem>>
+  _purchaseItemsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.purchaseItems,
+    aliasName: 'product_variants__id__purchase_items__variant_id',
+  );
+
+  $$PurchaseItemsTableProcessedTableManager get purchaseItemsRefs {
+    final manager = $$PurchaseItemsTableTableManager(
+      $_db,
+      $_db.purchaseItems,
+    ).filter((f) => f.variantId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_purchaseItemsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$StockAuditItemsTable, List<StockAuditItem>>
+  _stockAuditItemsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.stockAuditItems,
+    aliasName: 'product_variants__id__stock_audit_items__variant_id',
+  );
+
+  $$StockAuditItemsTableProcessedTableManager get stockAuditItemsRefs {
+    final manager = $$StockAuditItemsTableTableManager(
+      $_db,
+      $_db.stockAuditItems,
+    ).filter((f) => f.variantId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _stockAuditItemsRefsTable($_db),
+    );
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -38849,6 +49697,56 @@ class $$ProductVariantsTableFilterComposer
           }) => $$SaleItemsTableFilterComposer(
             $db: $db,
             $table: $db.saleItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> purchaseItemsRefs(
+    Expression<bool> Function($$PurchaseItemsTableFilterComposer f) f,
+  ) {
+    final $$PurchaseItemsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchaseItems,
+      getReferencedColumn: (t) => t.variantId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.purchaseItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> stockAuditItemsRefs(
+    Expression<bool> Function($$StockAuditItemsTableFilterComposer f) f,
+  ) {
+    final $$StockAuditItemsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.stockAuditItems,
+      getReferencedColumn: (t) => t.variantId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StockAuditItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.stockAuditItems,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -39210,6 +50108,56 @@ class $$ProductVariantsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> purchaseItemsRefs<T extends Object>(
+    Expression<T> Function($$PurchaseItemsTableAnnotationComposer a) f,
+  ) {
+    final $$PurchaseItemsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchaseItems,
+      getReferencedColumn: (t) => t.variantId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.purchaseItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> stockAuditItemsRefs<T extends Object>(
+    Expression<T> Function($$StockAuditItemsTableAnnotationComposer a) f,
+  ) {
+    final $$StockAuditItemsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.stockAuditItems,
+      getReferencedColumn: (t) => t.variantId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StockAuditItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.stockAuditItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$ProductVariantsTableTableManager
@@ -39234,6 +50182,8 @@ class $$ProductVariantsTableTableManager
             bool stockMovementsRefs,
             bool offlineStockAllocationsRefs,
             bool saleItemsRefs,
+            bool purchaseItemsRefs,
+            bool stockAuditItemsRefs,
           })
         > {
   $$ProductVariantsTableTableManager(
@@ -39327,6 +50277,8 @@ class $$ProductVariantsTableTableManager
                 stockMovementsRefs = false,
                 offlineStockAllocationsRefs = false,
                 saleItemsRefs = false,
+                purchaseItemsRefs = false,
+                stockAuditItemsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -39337,6 +50289,8 @@ class $$ProductVariantsTableTableManager
                     if (stockMovementsRefs) db.stockMovements,
                     if (offlineStockAllocationsRefs) db.offlineStockAllocations,
                     if (saleItemsRefs) db.saleItems,
+                    if (purchaseItemsRefs) db.purchaseItems,
+                    if (stockAuditItemsRefs) db.stockAuditItems,
                   ],
                   addJoins:
                       <
@@ -39501,6 +50455,46 @@ class $$ProductVariantsTableTableManager
                           referencedColumn: 'variant_id',
                           typedResults: items,
                         ),
+                      if (purchaseItemsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          ProductVariant,
+                          $ProductVariantsTable,
+                          PurchaseItem,
+                          $PurchaseItemsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ProductVariantsTableReferences
+                              ._purchaseItemsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ProductVariantsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).purchaseItemsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'variant_id',
+                          typedResults: items,
+                        ),
+                      if (stockAuditItemsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          ProductVariant,
+                          $ProductVariantsTable,
+                          StockAuditItem,
+                          $StockAuditItemsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ProductVariantsTableReferences
+                              ._stockAuditItemsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ProductVariantsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).stockAuditItemsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'variant_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -39530,6 +50524,8 @@ typedef $$ProductVariantsTableProcessedTableManager =
         bool stockMovementsRefs,
         bool offlineStockAllocationsRefs,
         bool saleItemsRefs,
+        bool purchaseItemsRefs,
+        bool stockAuditItemsRefs,
       })
     >;
 typedef $$ProductBarcodesTableCreateCompanionBuilder =
@@ -41430,6 +52426,24 @@ final class $$ProductBatchesTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$PurchaseItemsTable, List<PurchaseItem>>
+  _purchaseItemsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.purchaseItems,
+    aliasName: 'product_batches__id__purchase_items__batch_id',
+  );
+
+  $$PurchaseItemsTableProcessedTableManager get purchaseItemsRefs {
+    final manager = $$PurchaseItemsTableTableManager(
+      $_db,
+      $_db.purchaseItems,
+    ).filter((f) => f.batchId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_purchaseItemsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$ProductBatchesTableFilterComposer
@@ -41642,6 +52656,31 @@ class $$ProductBatchesTableFilterComposer
           }) => $$SaleItemsTableFilterComposer(
             $db: $db,
             $table: $db.saleItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> purchaseItemsRefs(
+    Expression<bool> Function($$PurchaseItemsTableFilterComposer f) f,
+  ) {
+    final $$PurchaseItemsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchaseItems,
+      getReferencedColumn: (t) => t.batchId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.purchaseItems,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -41985,6 +53024,31 @@ class $$ProductBatchesTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> purchaseItemsRefs<T extends Object>(
+    Expression<T> Function($$PurchaseItemsTableAnnotationComposer a) f,
+  ) {
+    final $$PurchaseItemsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchaseItems,
+      getReferencedColumn: (t) => t.batchId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.purchaseItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$ProductBatchesTableTableManager
@@ -42008,6 +53072,7 @@ class $$ProductBatchesTableTableManager
             bool stockMovementsRefs,
             bool offlineStockAllocationsRefs,
             bool saleItemsRefs,
+            bool purchaseItemsRefs,
           })
         > {
   $$ProductBatchesTableTableManager(
@@ -42096,6 +53161,7 @@ class $$ProductBatchesTableTableManager
                 stockMovementsRefs = false,
                 offlineStockAllocationsRefs = false,
                 saleItemsRefs = false,
+                purchaseItemsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -42104,6 +53170,7 @@ class $$ProductBatchesTableTableManager
                     if (stockMovementsRefs) db.stockMovements,
                     if (offlineStockAllocationsRefs) db.offlineStockAllocations,
                     if (saleItemsRefs) db.saleItems,
+                    if (purchaseItemsRefs) db.purchaseItems,
                   ],
                   addJoins:
                       <
@@ -42239,6 +53306,26 @@ class $$ProductBatchesTableTableManager
                           referencedColumn: 'batch_id',
                           typedResults: items,
                         ),
+                      if (purchaseItemsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          ProductBatche,
+                          $ProductBatchesTable,
+                          PurchaseItem,
+                          $PurchaseItemsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ProductBatchesTableReferences
+                              ._purchaseItemsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ProductBatchesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).purchaseItemsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'batch_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -42267,6 +53354,7 @@ typedef $$ProductBatchesTableProcessedTableManager =
         bool stockMovementsRefs,
         bool offlineStockAllocationsRefs,
         bool saleItemsRefs,
+        bool purchaseItemsRefs,
       })
     >;
 typedef $$InventoryBalancesTableCreateCompanionBuilder =
@@ -47622,6 +58710,63 @@ final class $$CashShiftsTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$PurchasesTable, List<Purchase>>
+  _purchasesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.purchases,
+    aliasName: 'cash_shifts__id__purchases__shift_id',
+  );
+
+  $$PurchasesTableProcessedTableManager get purchasesRefs {
+    final manager = $$PurchasesTableTableManager(
+      $_db,
+      $_db.purchases,
+    ).filter((f) => f.shiftId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_purchasesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$PurchaseReturnsTable, List<PurchaseReturn>>
+  _purchaseReturnsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.purchaseReturns,
+    aliasName: 'cash_shifts__id__purchase_returns__shift_id',
+  );
+
+  $$PurchaseReturnsTableProcessedTableManager get purchaseReturnsRefs {
+    final manager = $$PurchaseReturnsTableTableManager(
+      $_db,
+      $_db.purchaseReturns,
+    ).filter((f) => f.shiftId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _purchaseReturnsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$ExpensesTable, List<Expense>> _expensesRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.expenses,
+    aliasName: 'cash_shifts__id__expenses__shift_id',
+  );
+
+  $$ExpensesTableProcessedTableManager get expensesRefs {
+    final manager = $$ExpensesTableTableManager(
+      $_db,
+      $_db.expenses,
+    ).filter((f) => f.shiftId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_expensesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$CashShiftsTableFilterComposer
@@ -47825,6 +58970,81 @@ class $$CashShiftsTableFilterComposer
           }) => $$SaleReturnsTableFilterComposer(
             $db: $db,
             $table: $db.saleReturns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> purchasesRefs(
+    Expression<bool> Function($$PurchasesTableFilterComposer f) f,
+  ) {
+    final $$PurchasesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchases,
+      getReferencedColumn: (t) => t.shiftId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchasesTableFilterComposer(
+            $db: $db,
+            $table: $db.purchases,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> purchaseReturnsRefs(
+    Expression<bool> Function($$PurchaseReturnsTableFilterComposer f) f,
+  ) {
+    final $$PurchaseReturnsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchaseReturns,
+      getReferencedColumn: (t) => t.shiftId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseReturnsTableFilterComposer(
+            $db: $db,
+            $table: $db.purchaseReturns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> expensesRefs(
+    Expression<bool> Function($$ExpensesTableFilterComposer f) f,
+  ) {
+    final $$ExpensesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.expenses,
+      getReferencedColumn: (t) => t.shiftId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExpensesTableFilterComposer(
+            $db: $db,
+            $table: $db.expenses,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -48169,6 +59389,81 @@ class $$CashShiftsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> purchasesRefs<T extends Object>(
+    Expression<T> Function($$PurchasesTableAnnotationComposer a) f,
+  ) {
+    final $$PurchasesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchases,
+      getReferencedColumn: (t) => t.shiftId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchasesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.purchases,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> purchaseReturnsRefs<T extends Object>(
+    Expression<T> Function($$PurchaseReturnsTableAnnotationComposer a) f,
+  ) {
+    final $$PurchaseReturnsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchaseReturns,
+      getReferencedColumn: (t) => t.shiftId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseReturnsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.purchaseReturns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> expensesRefs<T extends Object>(
+    Expression<T> Function($$ExpensesTableAnnotationComposer a) f,
+  ) {
+    final $$ExpensesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.expenses,
+      getReferencedColumn: (t) => t.shiftId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExpensesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.expenses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$CashShiftsTableTableManager
@@ -48190,6 +59485,9 @@ class $$CashShiftsTableTableManager
             bool cashDrawerMovementsRefs,
             bool salesRefs,
             bool saleReturnsRefs,
+            bool purchasesRefs,
+            bool purchaseReturnsRefs,
+            bool expensesRefs,
           })
         > {
   $$CashShiftsTableTableManager(_$AppDatabase db, $CashShiftsTable table)
@@ -48302,6 +59600,9 @@ class $$CashShiftsTableTableManager
                 cashDrawerMovementsRefs = false,
                 salesRefs = false,
                 saleReturnsRefs = false,
+                purchasesRefs = false,
+                purchaseReturnsRefs = false,
+                expensesRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -48309,6 +59610,9 @@ class $$CashShiftsTableTableManager
                     if (cashDrawerMovementsRefs) db.cashDrawerMovements,
                     if (salesRefs) db.sales,
                     if (saleReturnsRefs) db.saleReturns,
+                    if (purchasesRefs) db.purchases,
+                    if (purchaseReturnsRefs) db.purchaseReturns,
+                    if (expensesRefs) db.expenses,
                   ],
                   addJoins:
                       <
@@ -48413,6 +59717,66 @@ class $$CashShiftsTableTableManager
                           referencedColumn: 'shift_id',
                           typedResults: items,
                         ),
+                      if (purchasesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          CashShift,
+                          $CashShiftsTable,
+                          Purchase,
+                          $PurchasesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$CashShiftsTableReferences
+                              ._purchasesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$CashShiftsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).purchasesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'shift_id',
+                          typedResults: items,
+                        ),
+                      if (purchaseReturnsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          CashShift,
+                          $CashShiftsTable,
+                          PurchaseReturn,
+                          $PurchaseReturnsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$CashShiftsTableReferences
+                              ._purchaseReturnsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$CashShiftsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).purchaseReturnsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'shift_id',
+                          typedResults: items,
+                        ),
+                      if (expensesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          CashShift,
+                          $CashShiftsTable,
+                          Expense,
+                          $ExpensesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$CashShiftsTableReferences
+                              ._expensesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$CashShiftsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).expensesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'shift_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -48439,6 +59803,9 @@ typedef $$CashShiftsTableProcessedTableManager =
         bool cashDrawerMovementsRefs,
         bool salesRefs,
         bool saleReturnsRefs,
+        bool purchasesRefs,
+        bool purchaseReturnsRefs,
+        bool expensesRefs,
       })
     >;
 typedef $$CashDrawerMovementsTableCreateCompanionBuilder =
@@ -54108,6 +65475,8074 @@ typedef $$HeldCartsTableProcessedTableManager =
       HeldCart,
       PrefetchHooks Function({bool businessId, bool storeId})
     >;
+typedef $$SupplierLedgerEntriesTableCreateCompanionBuilder =
+    SupplierLedgerEntriesCompanion Function({
+      required String id,
+      required String businessId,
+      Value<String?> storeId,
+      required String supplierId,
+      required String entryType,
+      required int amountPaisa,
+      required int balanceAfterPaisa,
+      Value<String?> referenceType,
+      Value<String?> referenceId,
+      Value<String?> paymentMethod,
+      Value<String?> notes,
+      Value<bool> paidFromCashDrawer,
+      Value<String?> shiftId,
+      required String actorUserId,
+      Value<String?> idempotencyKey,
+      required int createdAt,
+      Value<int> rowid,
+    });
+typedef $$SupplierLedgerEntriesTableUpdateCompanionBuilder =
+    SupplierLedgerEntriesCompanion Function({
+      Value<String> id,
+      Value<String> businessId,
+      Value<String?> storeId,
+      Value<String> supplierId,
+      Value<String> entryType,
+      Value<int> amountPaisa,
+      Value<int> balanceAfterPaisa,
+      Value<String?> referenceType,
+      Value<String?> referenceId,
+      Value<String?> paymentMethod,
+      Value<String?> notes,
+      Value<bool> paidFromCashDrawer,
+      Value<String?> shiftId,
+      Value<String> actorUserId,
+      Value<String?> idempotencyKey,
+      Value<int> createdAt,
+      Value<int> rowid,
+    });
+
+final class $$SupplierLedgerEntriesTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $SupplierLedgerEntriesTable,
+          SupplierLedgerEntry
+        > {
+  $$SupplierLedgerEntriesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $BusinessesTable _businessIdTable(_$AppDatabase db) => db.businesses
+      .createAlias('supplier_ledger_entries__business_id__businesses__id');
+
+  $$BusinessesTableProcessedTableManager get businessId {
+    final $_column = $_itemColumn<String>('business_id')!;
+
+    final manager = $$BusinessesTableTableManager(
+      $_db,
+      $_db.businesses,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_businessIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $StoresTable _storeIdTable(_$AppDatabase db) =>
+      db.stores.createAlias('supplier_ledger_entries__store_id__stores__id');
+
+  $$StoresTableProcessedTableManager? get storeId {
+    final $_column = $_itemColumn<String>('store_id');
+    if ($_column == null) return null;
+    final manager = $$StoresTableTableManager(
+      $_db,
+      $_db.stores,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_storeIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $ProductSuppliersTable _supplierIdTable(_$AppDatabase db) =>
+      db.productSuppliers.createAlias(
+        'supplier_ledger_entries__supplier_id__product_suppliers__id',
+      );
+
+  $$ProductSuppliersTableProcessedTableManager get supplierId {
+    final $_column = $_itemColumn<String>('supplier_id')!;
+
+    final manager = $$ProductSuppliersTableTableManager(
+      $_db,
+      $_db.productSuppliers,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_supplierIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$SupplierLedgerEntriesTableFilterComposer
+    extends Composer<_$AppDatabase, $SupplierLedgerEntriesTable> {
+  $$SupplierLedgerEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entryType => $composableBuilder(
+    column: $table.entryType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get amountPaisa => $composableBuilder(
+    column: $table.amountPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get balanceAfterPaisa => $composableBuilder(
+    column: $table.balanceAfterPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get referenceType => $composableBuilder(
+    column: $table.referenceType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get referenceId => $composableBuilder(
+    column: $table.referenceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get paymentMethod => $composableBuilder(
+    column: $table.paymentMethod,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get paidFromCashDrawer => $composableBuilder(
+    column: $table.paidFromCashDrawer,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get shiftId => $composableBuilder(
+    column: $table.shiftId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get actorUserId => $composableBuilder(
+    column: $table.actorUserId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$BusinessesTableFilterComposer get businessId {
+    final $$BusinessesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableFilterComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$StoresTableFilterComposer get storeId {
+    final $$StoresTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.storeId,
+      referencedTable: $db.stores,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoresTableFilterComposer(
+            $db: $db,
+            $table: $db.stores,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductSuppliersTableFilterComposer get supplierId {
+    final $$ProductSuppliersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.supplierId,
+      referencedTable: $db.productSuppliers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductSuppliersTableFilterComposer(
+            $db: $db,
+            $table: $db.productSuppliers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SupplierLedgerEntriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $SupplierLedgerEntriesTable> {
+  $$SupplierLedgerEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entryType => $composableBuilder(
+    column: $table.entryType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get amountPaisa => $composableBuilder(
+    column: $table.amountPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get balanceAfterPaisa => $composableBuilder(
+    column: $table.balanceAfterPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get referenceType => $composableBuilder(
+    column: $table.referenceType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get referenceId => $composableBuilder(
+    column: $table.referenceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get paymentMethod => $composableBuilder(
+    column: $table.paymentMethod,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get paidFromCashDrawer => $composableBuilder(
+    column: $table.paidFromCashDrawer,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get shiftId => $composableBuilder(
+    column: $table.shiftId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get actorUserId => $composableBuilder(
+    column: $table.actorUserId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$BusinessesTableOrderingComposer get businessId {
+    final $$BusinessesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableOrderingComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$StoresTableOrderingComposer get storeId {
+    final $$StoresTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.storeId,
+      referencedTable: $db.stores,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoresTableOrderingComposer(
+            $db: $db,
+            $table: $db.stores,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductSuppliersTableOrderingComposer get supplierId {
+    final $$ProductSuppliersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.supplierId,
+      referencedTable: $db.productSuppliers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductSuppliersTableOrderingComposer(
+            $db: $db,
+            $table: $db.productSuppliers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SupplierLedgerEntriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SupplierLedgerEntriesTable> {
+  $$SupplierLedgerEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get entryType =>
+      $composableBuilder(column: $table.entryType, builder: (column) => column);
+
+  GeneratedColumn<int> get amountPaisa => $composableBuilder(
+    column: $table.amountPaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get balanceAfterPaisa => $composableBuilder(
+    column: $table.balanceAfterPaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get referenceType => $composableBuilder(
+    column: $table.referenceType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get referenceId => $composableBuilder(
+    column: $table.referenceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get paymentMethod => $composableBuilder(
+    column: $table.paymentMethod,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<bool> get paidFromCashDrawer => $composableBuilder(
+    column: $table.paidFromCashDrawer,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get shiftId =>
+      $composableBuilder(column: $table.shiftId, builder: (column) => column);
+
+  GeneratedColumn<String> get actorUserId => $composableBuilder(
+    column: $table.actorUserId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$BusinessesTableAnnotationComposer get businessId {
+    final $$BusinessesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$StoresTableAnnotationComposer get storeId {
+    final $$StoresTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.storeId,
+      referencedTable: $db.stores,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoresTableAnnotationComposer(
+            $db: $db,
+            $table: $db.stores,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductSuppliersTableAnnotationComposer get supplierId {
+    final $$ProductSuppliersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.supplierId,
+      referencedTable: $db.productSuppliers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductSuppliersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.productSuppliers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SupplierLedgerEntriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SupplierLedgerEntriesTable,
+          SupplierLedgerEntry,
+          $$SupplierLedgerEntriesTableFilterComposer,
+          $$SupplierLedgerEntriesTableOrderingComposer,
+          $$SupplierLedgerEntriesTableAnnotationComposer,
+          $$SupplierLedgerEntriesTableCreateCompanionBuilder,
+          $$SupplierLedgerEntriesTableUpdateCompanionBuilder,
+          (SupplierLedgerEntry, $$SupplierLedgerEntriesTableReferences),
+          SupplierLedgerEntry,
+          PrefetchHooks Function({
+            bool businessId,
+            bool storeId,
+            bool supplierId,
+          })
+        > {
+  $$SupplierLedgerEntriesTableTableManager(
+    _$AppDatabase db,
+    $SupplierLedgerEntriesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SupplierLedgerEntriesTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$SupplierLedgerEntriesTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$SupplierLedgerEntriesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> businessId = const Value.absent(),
+                Value<String?> storeId = const Value.absent(),
+                Value<String> supplierId = const Value.absent(),
+                Value<String> entryType = const Value.absent(),
+                Value<int> amountPaisa = const Value.absent(),
+                Value<int> balanceAfterPaisa = const Value.absent(),
+                Value<String?> referenceType = const Value.absent(),
+                Value<String?> referenceId = const Value.absent(),
+                Value<String?> paymentMethod = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<bool> paidFromCashDrawer = const Value.absent(),
+                Value<String?> shiftId = const Value.absent(),
+                Value<String> actorUserId = const Value.absent(),
+                Value<String?> idempotencyKey = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SupplierLedgerEntriesCompanion(
+                id: id,
+                businessId: businessId,
+                storeId: storeId,
+                supplierId: supplierId,
+                entryType: entryType,
+                amountPaisa: amountPaisa,
+                balanceAfterPaisa: balanceAfterPaisa,
+                referenceType: referenceType,
+                referenceId: referenceId,
+                paymentMethod: paymentMethod,
+                notes: notes,
+                paidFromCashDrawer: paidFromCashDrawer,
+                shiftId: shiftId,
+                actorUserId: actorUserId,
+                idempotencyKey: idempotencyKey,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String businessId,
+                Value<String?> storeId = const Value.absent(),
+                required String supplierId,
+                required String entryType,
+                required int amountPaisa,
+                required int balanceAfterPaisa,
+                Value<String?> referenceType = const Value.absent(),
+                Value<String?> referenceId = const Value.absent(),
+                Value<String?> paymentMethod = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<bool> paidFromCashDrawer = const Value.absent(),
+                Value<String?> shiftId = const Value.absent(),
+                required String actorUserId,
+                Value<String?> idempotencyKey = const Value.absent(),
+                required int createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => SupplierLedgerEntriesCompanion.insert(
+                id: id,
+                businessId: businessId,
+                storeId: storeId,
+                supplierId: supplierId,
+                entryType: entryType,
+                amountPaisa: amountPaisa,
+                balanceAfterPaisa: balanceAfterPaisa,
+                referenceType: referenceType,
+                referenceId: referenceId,
+                paymentMethod: paymentMethod,
+                notes: notes,
+                paidFromCashDrawer: paidFromCashDrawer,
+                shiftId: shiftId,
+                actorUserId: actorUserId,
+                idempotencyKey: idempotencyKey,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SupplierLedgerEntriesTable, SupplierLedgerEntry>(
+                    table,
+                  ),
+                  $$SupplierLedgerEntriesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({businessId = false, storeId = false, supplierId = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (businessId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.businessId,
+                            referencedTable:
+                                $$SupplierLedgerEntriesTableReferences
+                                    ._businessIdTable(db),
+                            referencedColumn:
+                                $$SupplierLedgerEntriesTableReferences
+                                    ._businessIdTable(db)
+                                    .id,
+                          ) as T;
+                        }
+                        if (storeId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.storeId,
+                            referencedTable:
+                                $$SupplierLedgerEntriesTableReferences
+                                    ._storeIdTable(db),
+                            referencedColumn:
+                                $$SupplierLedgerEntriesTableReferences
+                                    ._storeIdTable(db)
+                                    .id,
+                          ) as T;
+                        }
+                        if (supplierId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.supplierId,
+                            referencedTable:
+                                $$SupplierLedgerEntriesTableReferences
+                                    ._supplierIdTable(db),
+                            referencedColumn:
+                                $$SupplierLedgerEntriesTableReferences
+                                    ._supplierIdTable(db)
+                                    .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$SupplierLedgerEntriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SupplierLedgerEntriesTable,
+      SupplierLedgerEntry,
+      $$SupplierLedgerEntriesTableFilterComposer,
+      $$SupplierLedgerEntriesTableOrderingComposer,
+      $$SupplierLedgerEntriesTableAnnotationComposer,
+      $$SupplierLedgerEntriesTableCreateCompanionBuilder,
+      $$SupplierLedgerEntriesTableUpdateCompanionBuilder,
+      (SupplierLedgerEntry, $$SupplierLedgerEntriesTableReferences),
+      SupplierLedgerEntry,
+      PrefetchHooks Function({bool businessId, bool storeId, bool supplierId})
+    >;
+typedef $$PurchasesTableCreateCompanionBuilder = PurchasesCompanion Function({
+  required String id,
+  required String businessId,
+  required String storeId,
+  required String supplierId,
+  required String deviceId,
+  Value<String?> shiftId,
+  required String purchaseNumber,
+  Value<String?> supplierInvoiceNo,
+  Value<String> status,
+  required int subtotalPaisa,
+  Value<int> discountPaisa,
+  Value<int> taxPaisa,
+  required int totalPaisa,
+  Value<int> paidPaisa,
+  Value<int> duePaisa,
+  required String receivedByUserId,
+  Value<String?> notes,
+  required String idempotencyKey,
+  required int purchasedAt,
+  Value<String> syncState,
+  Value<int> rowid,
+});
+typedef $$PurchasesTableUpdateCompanionBuilder = PurchasesCompanion Function({
+  Value<String> id,
+  Value<String> businessId,
+  Value<String> storeId,
+  Value<String> supplierId,
+  Value<String> deviceId,
+  Value<String?> shiftId,
+  Value<String> purchaseNumber,
+  Value<String?> supplierInvoiceNo,
+  Value<String> status,
+  Value<int> subtotalPaisa,
+  Value<int> discountPaisa,
+  Value<int> taxPaisa,
+  Value<int> totalPaisa,
+  Value<int> paidPaisa,
+  Value<int> duePaisa,
+  Value<String> receivedByUserId,
+  Value<String?> notes,
+  Value<String> idempotencyKey,
+  Value<int> purchasedAt,
+  Value<String> syncState,
+  Value<int> rowid,
+});
+
+final class $$PurchasesTableReferences
+    extends BaseReferences<_$AppDatabase, $PurchasesTable, Purchase> {
+  $$PurchasesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $BusinessesTable _businessIdTable(_$AppDatabase db) =>
+      db.businesses.createAlias('purchases__business_id__businesses__id');
+
+  $$BusinessesTableProcessedTableManager get businessId {
+    final $_column = $_itemColumn<String>('business_id')!;
+
+    final manager = $$BusinessesTableTableManager(
+      $_db,
+      $_db.businesses,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_businessIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $StoresTable _storeIdTable(_$AppDatabase db) =>
+      db.stores.createAlias('purchases__store_id__stores__id');
+
+  $$StoresTableProcessedTableManager get storeId {
+    final $_column = $_itemColumn<String>('store_id')!;
+
+    final manager = $$StoresTableTableManager(
+      $_db,
+      $_db.stores,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_storeIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $ProductSuppliersTable _supplierIdTable(_$AppDatabase db) => db
+      .productSuppliers
+      .createAlias('purchases__supplier_id__product_suppliers__id');
+
+  $$ProductSuppliersTableProcessedTableManager get supplierId {
+    final $_column = $_itemColumn<String>('supplier_id')!;
+
+    final manager = $$ProductSuppliersTableTableManager(
+      $_db,
+      $_db.productSuppliers,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_supplierIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $CashShiftsTable _shiftIdTable(_$AppDatabase db) =>
+      db.cashShifts.createAlias('purchases__shift_id__cash_shifts__id');
+
+  $$CashShiftsTableProcessedTableManager? get shiftId {
+    final $_column = $_itemColumn<String>('shift_id');
+    if ($_column == null) return null;
+    final manager = $$CashShiftsTableTableManager(
+      $_db,
+      $_db.cashShifts,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_shiftIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$PurchaseItemsTable, List<PurchaseItem>>
+  _purchaseItemsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.purchaseItems,
+    aliasName: 'purchases__id__purchase_items__purchase_id',
+  );
+
+  $$PurchaseItemsTableProcessedTableManager get purchaseItemsRefs {
+    final manager = $$PurchaseItemsTableTableManager(
+      $_db,
+      $_db.purchaseItems,
+    ).filter((f) => f.purchaseId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_purchaseItemsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$PurchasePaymentsTable, List<PurchasePayment>>
+  _purchasePaymentsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.purchasePayments,
+    aliasName: 'purchases__id__purchase_payments__purchase_id',
+  );
+
+  $$PurchasePaymentsTableProcessedTableManager get purchasePaymentsRefs {
+    final manager = $$PurchasePaymentsTableTableManager(
+      $_db,
+      $_db.purchasePayments,
+    ).filter((f) => f.purchaseId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _purchasePaymentsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$PurchaseReturnsTable, List<PurchaseReturn>>
+  _purchaseReturnsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.purchaseReturns,
+    aliasName: 'purchases__id__purchase_returns__purchase_id',
+  );
+
+  $$PurchaseReturnsTableProcessedTableManager get purchaseReturnsRefs {
+    final manager = $$PurchaseReturnsTableTableManager(
+      $_db,
+      $_db.purchaseReturns,
+    ).filter((f) => f.purchaseId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _purchaseReturnsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$PurchasesTableFilterComposer
+    extends Composer<_$AppDatabase, $PurchasesTable> {
+  $$PurchasesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get purchaseNumber => $composableBuilder(
+    column: $table.purchaseNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get supplierInvoiceNo => $composableBuilder(
+    column: $table.supplierInvoiceNo,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get subtotalPaisa => $composableBuilder(
+    column: $table.subtotalPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get discountPaisa => $composableBuilder(
+    column: $table.discountPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get taxPaisa => $composableBuilder(
+    column: $table.taxPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get totalPaisa => $composableBuilder(
+    column: $table.totalPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get paidPaisa => $composableBuilder(
+    column: $table.paidPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get duePaisa => $composableBuilder(
+    column: $table.duePaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get receivedByUserId => $composableBuilder(
+    column: $table.receivedByUserId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get purchasedAt => $composableBuilder(
+    column: $table.purchasedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get syncState => $composableBuilder(
+    column: $table.syncState,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$BusinessesTableFilterComposer get businessId {
+    final $$BusinessesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableFilterComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$StoresTableFilterComposer get storeId {
+    final $$StoresTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.storeId,
+      referencedTable: $db.stores,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoresTableFilterComposer(
+            $db: $db,
+            $table: $db.stores,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductSuppliersTableFilterComposer get supplierId {
+    final $$ProductSuppliersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.supplierId,
+      referencedTable: $db.productSuppliers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductSuppliersTableFilterComposer(
+            $db: $db,
+            $table: $db.productSuppliers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$CashShiftsTableFilterComposer get shiftId {
+    final $$CashShiftsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.shiftId,
+      referencedTable: $db.cashShifts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CashShiftsTableFilterComposer(
+            $db: $db,
+            $table: $db.cashShifts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> purchaseItemsRefs(
+    Expression<bool> Function($$PurchaseItemsTableFilterComposer f) f,
+  ) {
+    final $$PurchaseItemsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchaseItems,
+      getReferencedColumn: (t) => t.purchaseId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.purchaseItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> purchasePaymentsRefs(
+    Expression<bool> Function($$PurchasePaymentsTableFilterComposer f) f,
+  ) {
+    final $$PurchasePaymentsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchasePayments,
+      getReferencedColumn: (t) => t.purchaseId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchasePaymentsTableFilterComposer(
+            $db: $db,
+            $table: $db.purchasePayments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> purchaseReturnsRefs(
+    Expression<bool> Function($$PurchaseReturnsTableFilterComposer f) f,
+  ) {
+    final $$PurchaseReturnsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchaseReturns,
+      getReferencedColumn: (t) => t.purchaseId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseReturnsTableFilterComposer(
+            $db: $db,
+            $table: $db.purchaseReturns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$PurchasesTableOrderingComposer
+    extends Composer<_$AppDatabase, $PurchasesTable> {
+  $$PurchasesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get purchaseNumber => $composableBuilder(
+    column: $table.purchaseNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get supplierInvoiceNo => $composableBuilder(
+    column: $table.supplierInvoiceNo,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get subtotalPaisa => $composableBuilder(
+    column: $table.subtotalPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get discountPaisa => $composableBuilder(
+    column: $table.discountPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get taxPaisa => $composableBuilder(
+    column: $table.taxPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get totalPaisa => $composableBuilder(
+    column: $table.totalPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get paidPaisa => $composableBuilder(
+    column: $table.paidPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get duePaisa => $composableBuilder(
+    column: $table.duePaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get receivedByUserId => $composableBuilder(
+    column: $table.receivedByUserId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get purchasedAt => $composableBuilder(
+    column: $table.purchasedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get syncState => $composableBuilder(
+    column: $table.syncState,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$BusinessesTableOrderingComposer get businessId {
+    final $$BusinessesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableOrderingComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$StoresTableOrderingComposer get storeId {
+    final $$StoresTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.storeId,
+      referencedTable: $db.stores,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoresTableOrderingComposer(
+            $db: $db,
+            $table: $db.stores,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductSuppliersTableOrderingComposer get supplierId {
+    final $$ProductSuppliersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.supplierId,
+      referencedTable: $db.productSuppliers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductSuppliersTableOrderingComposer(
+            $db: $db,
+            $table: $db.productSuppliers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$CashShiftsTableOrderingComposer get shiftId {
+    final $$CashShiftsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.shiftId,
+      referencedTable: $db.cashShifts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CashShiftsTableOrderingComposer(
+            $db: $db,
+            $table: $db.cashShifts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PurchasesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PurchasesTable> {
+  $$PurchasesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceId =>
+      $composableBuilder(column: $table.deviceId, builder: (column) => column);
+
+  GeneratedColumn<String> get purchaseNumber => $composableBuilder(
+    column: $table.purchaseNumber,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get supplierInvoiceNo => $composableBuilder(
+    column: $table.supplierInvoiceNo,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<int> get subtotalPaisa => $composableBuilder(
+    column: $table.subtotalPaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get discountPaisa => $composableBuilder(
+    column: $table.discountPaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get taxPaisa =>
+      $composableBuilder(column: $table.taxPaisa, builder: (column) => column);
+
+  GeneratedColumn<int> get totalPaisa => $composableBuilder(
+    column: $table.totalPaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get paidPaisa =>
+      $composableBuilder(column: $table.paidPaisa, builder: (column) => column);
+
+  GeneratedColumn<int> get duePaisa =>
+      $composableBuilder(column: $table.duePaisa, builder: (column) => column);
+
+  GeneratedColumn<String> get receivedByUserId => $composableBuilder(
+    column: $table.receivedByUserId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get purchasedAt => $composableBuilder(
+    column: $table.purchasedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get syncState =>
+      $composableBuilder(column: $table.syncState, builder: (column) => column);
+
+  $$BusinessesTableAnnotationComposer get businessId {
+    final $$BusinessesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$StoresTableAnnotationComposer get storeId {
+    final $$StoresTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.storeId,
+      referencedTable: $db.stores,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoresTableAnnotationComposer(
+            $db: $db,
+            $table: $db.stores,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductSuppliersTableAnnotationComposer get supplierId {
+    final $$ProductSuppliersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.supplierId,
+      referencedTable: $db.productSuppliers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductSuppliersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.productSuppliers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$CashShiftsTableAnnotationComposer get shiftId {
+    final $$CashShiftsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.shiftId,
+      referencedTable: $db.cashShifts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CashShiftsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.cashShifts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> purchaseItemsRefs<T extends Object>(
+    Expression<T> Function($$PurchaseItemsTableAnnotationComposer a) f,
+  ) {
+    final $$PurchaseItemsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchaseItems,
+      getReferencedColumn: (t) => t.purchaseId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.purchaseItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> purchasePaymentsRefs<T extends Object>(
+    Expression<T> Function($$PurchasePaymentsTableAnnotationComposer a) f,
+  ) {
+    final $$PurchasePaymentsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchasePayments,
+      getReferencedColumn: (t) => t.purchaseId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchasePaymentsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.purchasePayments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> purchaseReturnsRefs<T extends Object>(
+    Expression<T> Function($$PurchaseReturnsTableAnnotationComposer a) f,
+  ) {
+    final $$PurchaseReturnsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchaseReturns,
+      getReferencedColumn: (t) => t.purchaseId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseReturnsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.purchaseReturns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$PurchasesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PurchasesTable,
+          Purchase,
+          $$PurchasesTableFilterComposer,
+          $$PurchasesTableOrderingComposer,
+          $$PurchasesTableAnnotationComposer,
+          $$PurchasesTableCreateCompanionBuilder,
+          $$PurchasesTableUpdateCompanionBuilder,
+          (Purchase, $$PurchasesTableReferences),
+          Purchase,
+          PrefetchHooks Function({
+            bool businessId,
+            bool storeId,
+            bool supplierId,
+            bool shiftId,
+            bool purchaseItemsRefs,
+            bool purchasePaymentsRefs,
+            bool purchaseReturnsRefs,
+          })
+        > {
+  $$PurchasesTableTableManager(_$AppDatabase db, $PurchasesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PurchasesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PurchasesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PurchasesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> businessId = const Value.absent(),
+                Value<String> storeId = const Value.absent(),
+                Value<String> supplierId = const Value.absent(),
+                Value<String> deviceId = const Value.absent(),
+                Value<String?> shiftId = const Value.absent(),
+                Value<String> purchaseNumber = const Value.absent(),
+                Value<String?> supplierInvoiceNo = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<int> subtotalPaisa = const Value.absent(),
+                Value<int> discountPaisa = const Value.absent(),
+                Value<int> taxPaisa = const Value.absent(),
+                Value<int> totalPaisa = const Value.absent(),
+                Value<int> paidPaisa = const Value.absent(),
+                Value<int> duePaisa = const Value.absent(),
+                Value<String> receivedByUserId = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<String> idempotencyKey = const Value.absent(),
+                Value<int> purchasedAt = const Value.absent(),
+                Value<String> syncState = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PurchasesCompanion(
+                id: id,
+                businessId: businessId,
+                storeId: storeId,
+                supplierId: supplierId,
+                deviceId: deviceId,
+                shiftId: shiftId,
+                purchaseNumber: purchaseNumber,
+                supplierInvoiceNo: supplierInvoiceNo,
+                status: status,
+                subtotalPaisa: subtotalPaisa,
+                discountPaisa: discountPaisa,
+                taxPaisa: taxPaisa,
+                totalPaisa: totalPaisa,
+                paidPaisa: paidPaisa,
+                duePaisa: duePaisa,
+                receivedByUserId: receivedByUserId,
+                notes: notes,
+                idempotencyKey: idempotencyKey,
+                purchasedAt: purchasedAt,
+                syncState: syncState,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String businessId,
+                required String storeId,
+                required String supplierId,
+                required String deviceId,
+                Value<String?> shiftId = const Value.absent(),
+                required String purchaseNumber,
+                Value<String?> supplierInvoiceNo = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                required int subtotalPaisa,
+                Value<int> discountPaisa = const Value.absent(),
+                Value<int> taxPaisa = const Value.absent(),
+                required int totalPaisa,
+                Value<int> paidPaisa = const Value.absent(),
+                Value<int> duePaisa = const Value.absent(),
+                required String receivedByUserId,
+                Value<String?> notes = const Value.absent(),
+                required String idempotencyKey,
+                required int purchasedAt,
+                Value<String> syncState = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PurchasesCompanion.insert(
+                id: id,
+                businessId: businessId,
+                storeId: storeId,
+                supplierId: supplierId,
+                deviceId: deviceId,
+                shiftId: shiftId,
+                purchaseNumber: purchaseNumber,
+                supplierInvoiceNo: supplierInvoiceNo,
+                status: status,
+                subtotalPaisa: subtotalPaisa,
+                discountPaisa: discountPaisa,
+                taxPaisa: taxPaisa,
+                totalPaisa: totalPaisa,
+                paidPaisa: paidPaisa,
+                duePaisa: duePaisa,
+                receivedByUserId: receivedByUserId,
+                notes: notes,
+                idempotencyKey: idempotencyKey,
+                purchasedAt: purchasedAt,
+                syncState: syncState,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PurchasesTable, Purchase>(table),
+                  $$PurchasesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({
+                businessId = false,
+                storeId = false,
+                supplierId = false,
+                shiftId = false,
+                purchaseItemsRefs = false,
+                purchasePaymentsRefs = false,
+                purchaseReturnsRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (purchaseItemsRefs) db.purchaseItems,
+                    if (purchasePaymentsRefs) db.purchasePayments,
+                    if (purchaseReturnsRefs) db.purchaseReturns,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (businessId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.businessId,
+                            referencedTable: $$PurchasesTableReferences
+                                ._businessIdTable(db),
+                            referencedColumn: $$PurchasesTableReferences
+                                ._businessIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (storeId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.storeId,
+                            referencedTable: $$PurchasesTableReferences
+                                ._storeIdTable(db),
+                            referencedColumn: $$PurchasesTableReferences
+                                ._storeIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (supplierId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.supplierId,
+                            referencedTable: $$PurchasesTableReferences
+                                ._supplierIdTable(db),
+                            referencedColumn: $$PurchasesTableReferences
+                                ._supplierIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (shiftId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.shiftId,
+                            referencedTable: $$PurchasesTableReferences
+                                ._shiftIdTable(db),
+                            referencedColumn: $$PurchasesTableReferences
+                                ._shiftIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (purchaseItemsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Purchase,
+                          $PurchasesTable,
+                          PurchaseItem,
+                          $PurchaseItemsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$PurchasesTableReferences
+                              ._purchaseItemsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$PurchasesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).purchaseItemsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'purchase_id',
+                          typedResults: items,
+                        ),
+                      if (purchasePaymentsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Purchase,
+                          $PurchasesTable,
+                          PurchasePayment,
+                          $PurchasePaymentsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$PurchasesTableReferences
+                              ._purchasePaymentsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$PurchasesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).purchasePaymentsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'purchase_id',
+                          typedResults: items,
+                        ),
+                      if (purchaseReturnsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Purchase,
+                          $PurchasesTable,
+                          PurchaseReturn,
+                          $PurchaseReturnsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$PurchasesTableReferences
+                              ._purchaseReturnsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$PurchasesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).purchaseReturnsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'purchase_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$PurchasesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PurchasesTable,
+      Purchase,
+      $$PurchasesTableFilterComposer,
+      $$PurchasesTableOrderingComposer,
+      $$PurchasesTableAnnotationComposer,
+      $$PurchasesTableCreateCompanionBuilder,
+      $$PurchasesTableUpdateCompanionBuilder,
+      (Purchase, $$PurchasesTableReferences),
+      Purchase,
+      PrefetchHooks Function({
+        bool businessId,
+        bool storeId,
+        bool supplierId,
+        bool shiftId,
+        bool purchaseItemsRefs,
+        bool purchasePaymentsRefs,
+        bool purchaseReturnsRefs,
+      })
+    >;
+typedef $$PurchaseItemsTableCreateCompanionBuilder =
+    PurchaseItemsCompanion Function({
+      required String id,
+      required String businessId,
+      required String purchaseId,
+      required String productId,
+      required String variantId,
+      Value<String?> batchId,
+      Value<String?> batchNumber,
+      Value<int?> expiryDate,
+      Value<String?> unitId,
+      Value<String> unitSymbolSnapshot,
+      required String productNameSnapshot,
+      Value<String> variantNameSnapshot,
+      required int qtyScaled,
+      required int baseQtyScaled,
+      Value<int> unitMultiplierScaled,
+      required int unitCostPaisa,
+      Value<int> discountPaisa,
+      Value<int> taxRateBps,
+      Value<int> taxPaisa,
+      required int lineTotalPaisa,
+      Value<int> returnedQtyScaled,
+      Value<int> rowid,
+    });
+typedef $$PurchaseItemsTableUpdateCompanionBuilder =
+    PurchaseItemsCompanion Function({
+      Value<String> id,
+      Value<String> businessId,
+      Value<String> purchaseId,
+      Value<String> productId,
+      Value<String> variantId,
+      Value<String?> batchId,
+      Value<String?> batchNumber,
+      Value<int?> expiryDate,
+      Value<String?> unitId,
+      Value<String> unitSymbolSnapshot,
+      Value<String> productNameSnapshot,
+      Value<String> variantNameSnapshot,
+      Value<int> qtyScaled,
+      Value<int> baseQtyScaled,
+      Value<int> unitMultiplierScaled,
+      Value<int> unitCostPaisa,
+      Value<int> discountPaisa,
+      Value<int> taxRateBps,
+      Value<int> taxPaisa,
+      Value<int> lineTotalPaisa,
+      Value<int> returnedQtyScaled,
+      Value<int> rowid,
+    });
+
+final class $$PurchaseItemsTableReferences
+    extends BaseReferences<_$AppDatabase, $PurchaseItemsTable, PurchaseItem> {
+  $$PurchaseItemsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $BusinessesTable _businessIdTable(_$AppDatabase db) =>
+      db.businesses.createAlias('purchase_items__business_id__businesses__id');
+
+  $$BusinessesTableProcessedTableManager get businessId {
+    final $_column = $_itemColumn<String>('business_id')!;
+
+    final manager = $$BusinessesTableTableManager(
+      $_db,
+      $_db.businesses,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_businessIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $PurchasesTable _purchaseIdTable(_$AppDatabase db) =>
+      db.purchases.createAlias('purchase_items__purchase_id__purchases__id');
+
+  $$PurchasesTableProcessedTableManager get purchaseId {
+    final $_column = $_itemColumn<String>('purchase_id')!;
+
+    final manager = $$PurchasesTableTableManager(
+      $_db,
+      $_db.purchases,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_purchaseIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $ProductsTable _productIdTable(_$AppDatabase db) =>
+      db.products.createAlias('purchase_items__product_id__products__id');
+
+  $$ProductsTableProcessedTableManager get productId {
+    final $_column = $_itemColumn<String>('product_id')!;
+
+    final manager = $$ProductsTableTableManager(
+      $_db,
+      $_db.products,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_productIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $ProductVariantsTable _variantIdTable(_$AppDatabase db) => db
+      .productVariants
+      .createAlias('purchase_items__variant_id__product_variants__id');
+
+  $$ProductVariantsTableProcessedTableManager get variantId {
+    final $_column = $_itemColumn<String>('variant_id')!;
+
+    final manager = $$ProductVariantsTableTableManager(
+      $_db,
+      $_db.productVariants,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_variantIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $ProductBatchesTable _batchIdTable(_$AppDatabase db) => db
+      .productBatches
+      .createAlias('purchase_items__batch_id__product_batches__id');
+
+  $$ProductBatchesTableProcessedTableManager? get batchId {
+    final $_column = $_itemColumn<String>('batch_id');
+    if ($_column == null) return null;
+    final manager = $$ProductBatchesTableTableManager(
+      $_db,
+      $_db.productBatches,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_batchIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $MeasureUnitsTable _unitIdTable(_$AppDatabase db) =>
+      db.measureUnits.createAlias('purchase_items__unit_id__measure_units__id');
+
+  $$MeasureUnitsTableProcessedTableManager? get unitId {
+    final $_column = $_itemColumn<String>('unit_id');
+    if ($_column == null) return null;
+    final manager = $$MeasureUnitsTableTableManager(
+      $_db,
+      $_db.measureUnits,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_unitIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $PurchaseReturnItemsTable,
+    List<PurchaseReturnItem>
+  >
+  _purchaseReturnItemsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.purchaseReturnItems,
+        aliasName:
+            'purchase_items__id__purchase_return_items__purchase_item_id',
+      );
+
+  $$PurchaseReturnItemsTableProcessedTableManager get purchaseReturnItemsRefs {
+    final manager = $$PurchaseReturnItemsTableTableManager(
+      $_db,
+      $_db.purchaseReturnItems,
+    ).filter((f) => f.purchaseItemId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _purchaseReturnItemsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$PurchaseItemsTableFilterComposer
+    extends Composer<_$AppDatabase, $PurchaseItemsTable> {
+  $$PurchaseItemsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get batchNumber => $composableBuilder(
+    column: $table.batchNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get expiryDate => $composableBuilder(
+    column: $table.expiryDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get unitSymbolSnapshot => $composableBuilder(
+    column: $table.unitSymbolSnapshot,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get productNameSnapshot => $composableBuilder(
+    column: $table.productNameSnapshot,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get variantNameSnapshot => $composableBuilder(
+    column: $table.variantNameSnapshot,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get qtyScaled => $composableBuilder(
+    column: $table.qtyScaled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get baseQtyScaled => $composableBuilder(
+    column: $table.baseQtyScaled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get unitMultiplierScaled => $composableBuilder(
+    column: $table.unitMultiplierScaled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get unitCostPaisa => $composableBuilder(
+    column: $table.unitCostPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get discountPaisa => $composableBuilder(
+    column: $table.discountPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get taxRateBps => $composableBuilder(
+    column: $table.taxRateBps,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get taxPaisa => $composableBuilder(
+    column: $table.taxPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lineTotalPaisa => $composableBuilder(
+    column: $table.lineTotalPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get returnedQtyScaled => $composableBuilder(
+    column: $table.returnedQtyScaled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$BusinessesTableFilterComposer get businessId {
+    final $$BusinessesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableFilterComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$PurchasesTableFilterComposer get purchaseId {
+    final $$PurchasesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.purchaseId,
+      referencedTable: $db.purchases,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchasesTableFilterComposer(
+            $db: $db,
+            $table: $db.purchases,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductsTableFilterComposer get productId {
+    final $$ProductsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.productId,
+      referencedTable: $db.products,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductsTableFilterComposer(
+            $db: $db,
+            $table: $db.products,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductVariantsTableFilterComposer get variantId {
+    final $$ProductVariantsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.variantId,
+      referencedTable: $db.productVariants,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductVariantsTableFilterComposer(
+            $db: $db,
+            $table: $db.productVariants,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductBatchesTableFilterComposer get batchId {
+    final $$ProductBatchesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.batchId,
+      referencedTable: $db.productBatches,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductBatchesTableFilterComposer(
+            $db: $db,
+            $table: $db.productBatches,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MeasureUnitsTableFilterComposer get unitId {
+    final $$MeasureUnitsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.unitId,
+      referencedTable: $db.measureUnits,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MeasureUnitsTableFilterComposer(
+            $db: $db,
+            $table: $db.measureUnits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> purchaseReturnItemsRefs(
+    Expression<bool> Function($$PurchaseReturnItemsTableFilterComposer f) f,
+  ) {
+    final $$PurchaseReturnItemsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchaseReturnItems,
+      getReferencedColumn: (t) => t.purchaseItemId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseReturnItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.purchaseReturnItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$PurchaseItemsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PurchaseItemsTable> {
+  $$PurchaseItemsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get batchNumber => $composableBuilder(
+    column: $table.batchNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get expiryDate => $composableBuilder(
+    column: $table.expiryDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get unitSymbolSnapshot => $composableBuilder(
+    column: $table.unitSymbolSnapshot,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get productNameSnapshot => $composableBuilder(
+    column: $table.productNameSnapshot,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get variantNameSnapshot => $composableBuilder(
+    column: $table.variantNameSnapshot,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get qtyScaled => $composableBuilder(
+    column: $table.qtyScaled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get baseQtyScaled => $composableBuilder(
+    column: $table.baseQtyScaled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get unitMultiplierScaled => $composableBuilder(
+    column: $table.unitMultiplierScaled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get unitCostPaisa => $composableBuilder(
+    column: $table.unitCostPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get discountPaisa => $composableBuilder(
+    column: $table.discountPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get taxRateBps => $composableBuilder(
+    column: $table.taxRateBps,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get taxPaisa => $composableBuilder(
+    column: $table.taxPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lineTotalPaisa => $composableBuilder(
+    column: $table.lineTotalPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get returnedQtyScaled => $composableBuilder(
+    column: $table.returnedQtyScaled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$BusinessesTableOrderingComposer get businessId {
+    final $$BusinessesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableOrderingComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$PurchasesTableOrderingComposer get purchaseId {
+    final $$PurchasesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.purchaseId,
+      referencedTable: $db.purchases,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchasesTableOrderingComposer(
+            $db: $db,
+            $table: $db.purchases,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductsTableOrderingComposer get productId {
+    final $$ProductsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.productId,
+      referencedTable: $db.products,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductsTableOrderingComposer(
+            $db: $db,
+            $table: $db.products,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductVariantsTableOrderingComposer get variantId {
+    final $$ProductVariantsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.variantId,
+      referencedTable: $db.productVariants,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductVariantsTableOrderingComposer(
+            $db: $db,
+            $table: $db.productVariants,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductBatchesTableOrderingComposer get batchId {
+    final $$ProductBatchesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.batchId,
+      referencedTable: $db.productBatches,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductBatchesTableOrderingComposer(
+            $db: $db,
+            $table: $db.productBatches,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MeasureUnitsTableOrderingComposer get unitId {
+    final $$MeasureUnitsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.unitId,
+      referencedTable: $db.measureUnits,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MeasureUnitsTableOrderingComposer(
+            $db: $db,
+            $table: $db.measureUnits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PurchaseItemsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PurchaseItemsTable> {
+  $$PurchaseItemsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get batchNumber => $composableBuilder(
+    column: $table.batchNumber,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get expiryDate => $composableBuilder(
+    column: $table.expiryDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get unitSymbolSnapshot => $composableBuilder(
+    column: $table.unitSymbolSnapshot,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get productNameSnapshot => $composableBuilder(
+    column: $table.productNameSnapshot,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get variantNameSnapshot => $composableBuilder(
+    column: $table.variantNameSnapshot,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get qtyScaled =>
+      $composableBuilder(column: $table.qtyScaled, builder: (column) => column);
+
+  GeneratedColumn<int> get baseQtyScaled => $composableBuilder(
+    column: $table.baseQtyScaled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get unitMultiplierScaled => $composableBuilder(
+    column: $table.unitMultiplierScaled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get unitCostPaisa => $composableBuilder(
+    column: $table.unitCostPaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get discountPaisa => $composableBuilder(
+    column: $table.discountPaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get taxRateBps => $composableBuilder(
+    column: $table.taxRateBps,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get taxPaisa =>
+      $composableBuilder(column: $table.taxPaisa, builder: (column) => column);
+
+  GeneratedColumn<int> get lineTotalPaisa => $composableBuilder(
+    column: $table.lineTotalPaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get returnedQtyScaled => $composableBuilder(
+    column: $table.returnedQtyScaled,
+    builder: (column) => column,
+  );
+
+  $$BusinessesTableAnnotationComposer get businessId {
+    final $$BusinessesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$PurchasesTableAnnotationComposer get purchaseId {
+    final $$PurchasesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.purchaseId,
+      referencedTable: $db.purchases,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchasesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.purchases,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductsTableAnnotationComposer get productId {
+    final $$ProductsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.productId,
+      referencedTable: $db.products,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.products,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductVariantsTableAnnotationComposer get variantId {
+    final $$ProductVariantsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.variantId,
+      referencedTable: $db.productVariants,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductVariantsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.productVariants,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductBatchesTableAnnotationComposer get batchId {
+    final $$ProductBatchesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.batchId,
+      referencedTable: $db.productBatches,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductBatchesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.productBatches,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MeasureUnitsTableAnnotationComposer get unitId {
+    final $$MeasureUnitsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.unitId,
+      referencedTable: $db.measureUnits,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MeasureUnitsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.measureUnits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> purchaseReturnItemsRefs<T extends Object>(
+    Expression<T> Function($$PurchaseReturnItemsTableAnnotationComposer a) f,
+  ) {
+    final $$PurchaseReturnItemsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.purchaseReturnItems,
+          getReferencedColumn: (t) => t.purchaseItemId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$PurchaseReturnItemsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.purchaseReturnItems,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$PurchaseItemsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PurchaseItemsTable,
+          PurchaseItem,
+          $$PurchaseItemsTableFilterComposer,
+          $$PurchaseItemsTableOrderingComposer,
+          $$PurchaseItemsTableAnnotationComposer,
+          $$PurchaseItemsTableCreateCompanionBuilder,
+          $$PurchaseItemsTableUpdateCompanionBuilder,
+          (PurchaseItem, $$PurchaseItemsTableReferences),
+          PurchaseItem,
+          PrefetchHooks Function({
+            bool businessId,
+            bool purchaseId,
+            bool productId,
+            bool variantId,
+            bool batchId,
+            bool unitId,
+            bool purchaseReturnItemsRefs,
+          })
+        > {
+  $$PurchaseItemsTableTableManager(_$AppDatabase db, $PurchaseItemsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PurchaseItemsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PurchaseItemsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PurchaseItemsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> businessId = const Value.absent(),
+                Value<String> purchaseId = const Value.absent(),
+                Value<String> productId = const Value.absent(),
+                Value<String> variantId = const Value.absent(),
+                Value<String?> batchId = const Value.absent(),
+                Value<String?> batchNumber = const Value.absent(),
+                Value<int?> expiryDate = const Value.absent(),
+                Value<String?> unitId = const Value.absent(),
+                Value<String> unitSymbolSnapshot = const Value.absent(),
+                Value<String> productNameSnapshot = const Value.absent(),
+                Value<String> variantNameSnapshot = const Value.absent(),
+                Value<int> qtyScaled = const Value.absent(),
+                Value<int> baseQtyScaled = const Value.absent(),
+                Value<int> unitMultiplierScaled = const Value.absent(),
+                Value<int> unitCostPaisa = const Value.absent(),
+                Value<int> discountPaisa = const Value.absent(),
+                Value<int> taxRateBps = const Value.absent(),
+                Value<int> taxPaisa = const Value.absent(),
+                Value<int> lineTotalPaisa = const Value.absent(),
+                Value<int> returnedQtyScaled = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PurchaseItemsCompanion(
+                id: id,
+                businessId: businessId,
+                purchaseId: purchaseId,
+                productId: productId,
+                variantId: variantId,
+                batchId: batchId,
+                batchNumber: batchNumber,
+                expiryDate: expiryDate,
+                unitId: unitId,
+                unitSymbolSnapshot: unitSymbolSnapshot,
+                productNameSnapshot: productNameSnapshot,
+                variantNameSnapshot: variantNameSnapshot,
+                qtyScaled: qtyScaled,
+                baseQtyScaled: baseQtyScaled,
+                unitMultiplierScaled: unitMultiplierScaled,
+                unitCostPaisa: unitCostPaisa,
+                discountPaisa: discountPaisa,
+                taxRateBps: taxRateBps,
+                taxPaisa: taxPaisa,
+                lineTotalPaisa: lineTotalPaisa,
+                returnedQtyScaled: returnedQtyScaled,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String businessId,
+                required String purchaseId,
+                required String productId,
+                required String variantId,
+                Value<String?> batchId = const Value.absent(),
+                Value<String?> batchNumber = const Value.absent(),
+                Value<int?> expiryDate = const Value.absent(),
+                Value<String?> unitId = const Value.absent(),
+                Value<String> unitSymbolSnapshot = const Value.absent(),
+                required String productNameSnapshot,
+                Value<String> variantNameSnapshot = const Value.absent(),
+                required int qtyScaled,
+                required int baseQtyScaled,
+                Value<int> unitMultiplierScaled = const Value.absent(),
+                required int unitCostPaisa,
+                Value<int> discountPaisa = const Value.absent(),
+                Value<int> taxRateBps = const Value.absent(),
+                Value<int> taxPaisa = const Value.absent(),
+                required int lineTotalPaisa,
+                Value<int> returnedQtyScaled = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PurchaseItemsCompanion.insert(
+                id: id,
+                businessId: businessId,
+                purchaseId: purchaseId,
+                productId: productId,
+                variantId: variantId,
+                batchId: batchId,
+                batchNumber: batchNumber,
+                expiryDate: expiryDate,
+                unitId: unitId,
+                unitSymbolSnapshot: unitSymbolSnapshot,
+                productNameSnapshot: productNameSnapshot,
+                variantNameSnapshot: variantNameSnapshot,
+                qtyScaled: qtyScaled,
+                baseQtyScaled: baseQtyScaled,
+                unitMultiplierScaled: unitMultiplierScaled,
+                unitCostPaisa: unitCostPaisa,
+                discountPaisa: discountPaisa,
+                taxRateBps: taxRateBps,
+                taxPaisa: taxPaisa,
+                lineTotalPaisa: lineTotalPaisa,
+                returnedQtyScaled: returnedQtyScaled,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PurchaseItemsTable, PurchaseItem>(table),
+                  $$PurchaseItemsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({
+                businessId = false,
+                purchaseId = false,
+                productId = false,
+                variantId = false,
+                batchId = false,
+                unitId = false,
+                purchaseReturnItemsRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (purchaseReturnItemsRefs) db.purchaseReturnItems,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (businessId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.businessId,
+                            referencedTable: $$PurchaseItemsTableReferences
+                                ._businessIdTable(db),
+                            referencedColumn: $$PurchaseItemsTableReferences
+                                ._businessIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (purchaseId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.purchaseId,
+                            referencedTable: $$PurchaseItemsTableReferences
+                                ._purchaseIdTable(db),
+                            referencedColumn: $$PurchaseItemsTableReferences
+                                ._purchaseIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (productId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.productId,
+                            referencedTable: $$PurchaseItemsTableReferences
+                                ._productIdTable(db),
+                            referencedColumn: $$PurchaseItemsTableReferences
+                                ._productIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (variantId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.variantId,
+                            referencedTable: $$PurchaseItemsTableReferences
+                                ._variantIdTable(db),
+                            referencedColumn: $$PurchaseItemsTableReferences
+                                ._variantIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (batchId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.batchId,
+                            referencedTable: $$PurchaseItemsTableReferences
+                                ._batchIdTable(db),
+                            referencedColumn: $$PurchaseItemsTableReferences
+                                ._batchIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (unitId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.unitId,
+                            referencedTable: $$PurchaseItemsTableReferences
+                                ._unitIdTable(db),
+                            referencedColumn: $$PurchaseItemsTableReferences
+                                ._unitIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (purchaseReturnItemsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          PurchaseItem,
+                          $PurchaseItemsTable,
+                          PurchaseReturnItem,
+                          $PurchaseReturnItemsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$PurchaseItemsTableReferences
+                              ._purchaseReturnItemsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$PurchaseItemsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).purchaseReturnItemsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'purchase_item_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$PurchaseItemsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PurchaseItemsTable,
+      PurchaseItem,
+      $$PurchaseItemsTableFilterComposer,
+      $$PurchaseItemsTableOrderingComposer,
+      $$PurchaseItemsTableAnnotationComposer,
+      $$PurchaseItemsTableCreateCompanionBuilder,
+      $$PurchaseItemsTableUpdateCompanionBuilder,
+      (PurchaseItem, $$PurchaseItemsTableReferences),
+      PurchaseItem,
+      PrefetchHooks Function({
+        bool businessId,
+        bool purchaseId,
+        bool productId,
+        bool variantId,
+        bool batchId,
+        bool unitId,
+        bool purchaseReturnItemsRefs,
+      })
+    >;
+typedef $$PurchasePaymentsTableCreateCompanionBuilder =
+    PurchasePaymentsCompanion Function({
+      required String id,
+      required String businessId,
+      required String purchaseId,
+      required String supplierId,
+      required String paymentMethod,
+      required int amountPaisa,
+      Value<String?> transactionRef,
+      Value<bool> paidFromCashDrawer,
+      Value<String?> shiftId,
+      Value<String?> notes,
+      required String actorUserId,
+      required String idempotencyKey,
+      required int paidAt,
+      Value<int> rowid,
+    });
+typedef $$PurchasePaymentsTableUpdateCompanionBuilder =
+    PurchasePaymentsCompanion Function({
+      Value<String> id,
+      Value<String> businessId,
+      Value<String> purchaseId,
+      Value<String> supplierId,
+      Value<String> paymentMethod,
+      Value<int> amountPaisa,
+      Value<String?> transactionRef,
+      Value<bool> paidFromCashDrawer,
+      Value<String?> shiftId,
+      Value<String?> notes,
+      Value<String> actorUserId,
+      Value<String> idempotencyKey,
+      Value<int> paidAt,
+      Value<int> rowid,
+    });
+
+final class $$PurchasePaymentsTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $PurchasePaymentsTable, PurchasePayment> {
+  $$PurchasePaymentsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $BusinessesTable _businessIdTable(_$AppDatabase db) => db.businesses
+      .createAlias('purchase_payments__business_id__businesses__id');
+
+  $$BusinessesTableProcessedTableManager get businessId {
+    final $_column = $_itemColumn<String>('business_id')!;
+
+    final manager = $$BusinessesTableTableManager(
+      $_db,
+      $_db.businesses,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_businessIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $PurchasesTable _purchaseIdTable(_$AppDatabase db) =>
+      db.purchases.createAlias('purchase_payments__purchase_id__purchases__id');
+
+  $$PurchasesTableProcessedTableManager get purchaseId {
+    final $_column = $_itemColumn<String>('purchase_id')!;
+
+    final manager = $$PurchasesTableTableManager(
+      $_db,
+      $_db.purchases,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_purchaseIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $ProductSuppliersTable _supplierIdTable(_$AppDatabase db) => db
+      .productSuppliers
+      .createAlias('purchase_payments__supplier_id__product_suppliers__id');
+
+  $$ProductSuppliersTableProcessedTableManager get supplierId {
+    final $_column = $_itemColumn<String>('supplier_id')!;
+
+    final manager = $$ProductSuppliersTableTableManager(
+      $_db,
+      $_db.productSuppliers,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_supplierIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$PurchasePaymentsTableFilterComposer
+    extends Composer<_$AppDatabase, $PurchasePaymentsTable> {
+  $$PurchasePaymentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get paymentMethod => $composableBuilder(
+    column: $table.paymentMethod,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get amountPaisa => $composableBuilder(
+    column: $table.amountPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get transactionRef => $composableBuilder(
+    column: $table.transactionRef,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get paidFromCashDrawer => $composableBuilder(
+    column: $table.paidFromCashDrawer,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get shiftId => $composableBuilder(
+    column: $table.shiftId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get actorUserId => $composableBuilder(
+    column: $table.actorUserId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get paidAt => $composableBuilder(
+    column: $table.paidAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$BusinessesTableFilterComposer get businessId {
+    final $$BusinessesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableFilterComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$PurchasesTableFilterComposer get purchaseId {
+    final $$PurchasesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.purchaseId,
+      referencedTable: $db.purchases,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchasesTableFilterComposer(
+            $db: $db,
+            $table: $db.purchases,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductSuppliersTableFilterComposer get supplierId {
+    final $$ProductSuppliersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.supplierId,
+      referencedTable: $db.productSuppliers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductSuppliersTableFilterComposer(
+            $db: $db,
+            $table: $db.productSuppliers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PurchasePaymentsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PurchasePaymentsTable> {
+  $$PurchasePaymentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get paymentMethod => $composableBuilder(
+    column: $table.paymentMethod,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get amountPaisa => $composableBuilder(
+    column: $table.amountPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get transactionRef => $composableBuilder(
+    column: $table.transactionRef,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get paidFromCashDrawer => $composableBuilder(
+    column: $table.paidFromCashDrawer,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get shiftId => $composableBuilder(
+    column: $table.shiftId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get actorUserId => $composableBuilder(
+    column: $table.actorUserId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get paidAt => $composableBuilder(
+    column: $table.paidAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$BusinessesTableOrderingComposer get businessId {
+    final $$BusinessesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableOrderingComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$PurchasesTableOrderingComposer get purchaseId {
+    final $$PurchasesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.purchaseId,
+      referencedTable: $db.purchases,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchasesTableOrderingComposer(
+            $db: $db,
+            $table: $db.purchases,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductSuppliersTableOrderingComposer get supplierId {
+    final $$ProductSuppliersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.supplierId,
+      referencedTable: $db.productSuppliers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductSuppliersTableOrderingComposer(
+            $db: $db,
+            $table: $db.productSuppliers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PurchasePaymentsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PurchasePaymentsTable> {
+  $$PurchasePaymentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get paymentMethod => $composableBuilder(
+    column: $table.paymentMethod,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get amountPaisa => $composableBuilder(
+    column: $table.amountPaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get transactionRef => $composableBuilder(
+    column: $table.transactionRef,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get paidFromCashDrawer => $composableBuilder(
+    column: $table.paidFromCashDrawer,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get shiftId =>
+      $composableBuilder(column: $table.shiftId, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<String> get actorUserId => $composableBuilder(
+    column: $table.actorUserId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get paidAt =>
+      $composableBuilder(column: $table.paidAt, builder: (column) => column);
+
+  $$BusinessesTableAnnotationComposer get businessId {
+    final $$BusinessesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$PurchasesTableAnnotationComposer get purchaseId {
+    final $$PurchasesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.purchaseId,
+      referencedTable: $db.purchases,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchasesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.purchases,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductSuppliersTableAnnotationComposer get supplierId {
+    final $$ProductSuppliersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.supplierId,
+      referencedTable: $db.productSuppliers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductSuppliersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.productSuppliers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PurchasePaymentsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PurchasePaymentsTable,
+          PurchasePayment,
+          $$PurchasePaymentsTableFilterComposer,
+          $$PurchasePaymentsTableOrderingComposer,
+          $$PurchasePaymentsTableAnnotationComposer,
+          $$PurchasePaymentsTableCreateCompanionBuilder,
+          $$PurchasePaymentsTableUpdateCompanionBuilder,
+          (PurchasePayment, $$PurchasePaymentsTableReferences),
+          PurchasePayment,
+          PrefetchHooks Function({
+            bool businessId,
+            bool purchaseId,
+            bool supplierId,
+          })
+        > {
+  $$PurchasePaymentsTableTableManager(
+    _$AppDatabase db,
+    $PurchasePaymentsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PurchasePaymentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PurchasePaymentsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PurchasePaymentsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> businessId = const Value.absent(),
+                Value<String> purchaseId = const Value.absent(),
+                Value<String> supplierId = const Value.absent(),
+                Value<String> paymentMethod = const Value.absent(),
+                Value<int> amountPaisa = const Value.absent(),
+                Value<String?> transactionRef = const Value.absent(),
+                Value<bool> paidFromCashDrawer = const Value.absent(),
+                Value<String?> shiftId = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<String> actorUserId = const Value.absent(),
+                Value<String> idempotencyKey = const Value.absent(),
+                Value<int> paidAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PurchasePaymentsCompanion(
+                id: id,
+                businessId: businessId,
+                purchaseId: purchaseId,
+                supplierId: supplierId,
+                paymentMethod: paymentMethod,
+                amountPaisa: amountPaisa,
+                transactionRef: transactionRef,
+                paidFromCashDrawer: paidFromCashDrawer,
+                shiftId: shiftId,
+                notes: notes,
+                actorUserId: actorUserId,
+                idempotencyKey: idempotencyKey,
+                paidAt: paidAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String businessId,
+                required String purchaseId,
+                required String supplierId,
+                required String paymentMethod,
+                required int amountPaisa,
+                Value<String?> transactionRef = const Value.absent(),
+                Value<bool> paidFromCashDrawer = const Value.absent(),
+                Value<String?> shiftId = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                required String actorUserId,
+                required String idempotencyKey,
+                required int paidAt,
+                Value<int> rowid = const Value.absent(),
+              }) => PurchasePaymentsCompanion.insert(
+                id: id,
+                businessId: businessId,
+                purchaseId: purchaseId,
+                supplierId: supplierId,
+                paymentMethod: paymentMethod,
+                amountPaisa: amountPaisa,
+                transactionRef: transactionRef,
+                paidFromCashDrawer: paidFromCashDrawer,
+                shiftId: shiftId,
+                notes: notes,
+                actorUserId: actorUserId,
+                idempotencyKey: idempotencyKey,
+                paidAt: paidAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PurchasePaymentsTable, PurchasePayment>(table),
+                  $$PurchasePaymentsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({businessId = false, purchaseId = false, supplierId = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (businessId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.businessId,
+                            referencedTable: $$PurchasePaymentsTableReferences
+                                ._businessIdTable(db),
+                            referencedColumn: $$PurchasePaymentsTableReferences
+                                ._businessIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (purchaseId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.purchaseId,
+                            referencedTable: $$PurchasePaymentsTableReferences
+                                ._purchaseIdTable(db),
+                            referencedColumn: $$PurchasePaymentsTableReferences
+                                ._purchaseIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (supplierId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.supplierId,
+                            referencedTable: $$PurchasePaymentsTableReferences
+                                ._supplierIdTable(db),
+                            referencedColumn: $$PurchasePaymentsTableReferences
+                                ._supplierIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$PurchasePaymentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PurchasePaymentsTable,
+      PurchasePayment,
+      $$PurchasePaymentsTableFilterComposer,
+      $$PurchasePaymentsTableOrderingComposer,
+      $$PurchasePaymentsTableAnnotationComposer,
+      $$PurchasePaymentsTableCreateCompanionBuilder,
+      $$PurchasePaymentsTableUpdateCompanionBuilder,
+      (PurchasePayment, $$PurchasePaymentsTableReferences),
+      PurchasePayment,
+      PrefetchHooks Function({
+        bool businessId,
+        bool purchaseId,
+        bool supplierId,
+      })
+    >;
+typedef $$PurchaseReturnsTableCreateCompanionBuilder =
+    PurchaseReturnsCompanion Function({
+      required String id,
+      required String businessId,
+      required String storeId,
+      required String deviceId,
+      required String purchaseId,
+      required String supplierId,
+      Value<String?> shiftId,
+      required String returnNumber,
+      required int totalRefundPaisa,
+      required String settlementMethod,
+      Value<bool> paidToCashDrawer,
+      required String reason,
+      required String actorUserId,
+      required String idempotencyKey,
+      required int createdAt,
+      Value<int> rowid,
+    });
+typedef $$PurchaseReturnsTableUpdateCompanionBuilder =
+    PurchaseReturnsCompanion Function({
+      Value<String> id,
+      Value<String> businessId,
+      Value<String> storeId,
+      Value<String> deviceId,
+      Value<String> purchaseId,
+      Value<String> supplierId,
+      Value<String?> shiftId,
+      Value<String> returnNumber,
+      Value<int> totalRefundPaisa,
+      Value<String> settlementMethod,
+      Value<bool> paidToCashDrawer,
+      Value<String> reason,
+      Value<String> actorUserId,
+      Value<String> idempotencyKey,
+      Value<int> createdAt,
+      Value<int> rowid,
+    });
+
+final class $$PurchaseReturnsTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $PurchaseReturnsTable, PurchaseReturn> {
+  $$PurchaseReturnsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $BusinessesTable _businessIdTable(_$AppDatabase db) => db.businesses
+      .createAlias('purchase_returns__business_id__businesses__id');
+
+  $$BusinessesTableProcessedTableManager get businessId {
+    final $_column = $_itemColumn<String>('business_id')!;
+
+    final manager = $$BusinessesTableTableManager(
+      $_db,
+      $_db.businesses,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_businessIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $StoresTable _storeIdTable(_$AppDatabase db) =>
+      db.stores.createAlias('purchase_returns__store_id__stores__id');
+
+  $$StoresTableProcessedTableManager get storeId {
+    final $_column = $_itemColumn<String>('store_id')!;
+
+    final manager = $$StoresTableTableManager(
+      $_db,
+      $_db.stores,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_storeIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $PurchasesTable _purchaseIdTable(_$AppDatabase db) =>
+      db.purchases.createAlias('purchase_returns__purchase_id__purchases__id');
+
+  $$PurchasesTableProcessedTableManager get purchaseId {
+    final $_column = $_itemColumn<String>('purchase_id')!;
+
+    final manager = $$PurchasesTableTableManager(
+      $_db,
+      $_db.purchases,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_purchaseIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $ProductSuppliersTable _supplierIdTable(_$AppDatabase db) => db
+      .productSuppliers
+      .createAlias('purchase_returns__supplier_id__product_suppliers__id');
+
+  $$ProductSuppliersTableProcessedTableManager get supplierId {
+    final $_column = $_itemColumn<String>('supplier_id')!;
+
+    final manager = $$ProductSuppliersTableTableManager(
+      $_db,
+      $_db.productSuppliers,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_supplierIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $CashShiftsTable _shiftIdTable(_$AppDatabase db) =>
+      db.cashShifts.createAlias('purchase_returns__shift_id__cash_shifts__id');
+
+  $$CashShiftsTableProcessedTableManager? get shiftId {
+    final $_column = $_itemColumn<String>('shift_id');
+    if ($_column == null) return null;
+    final manager = $$CashShiftsTableTableManager(
+      $_db,
+      $_db.cashShifts,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_shiftIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $PurchaseReturnItemsTable,
+    List<PurchaseReturnItem>
+  >
+  _purchaseReturnItemsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.purchaseReturnItems,
+        aliasName:
+            'purchase_returns__id__purchase_return_items__purchase_return_id',
+      );
+
+  $$PurchaseReturnItemsTableProcessedTableManager get purchaseReturnItemsRefs {
+    final manager =
+        $$PurchaseReturnItemsTableTableManager(
+          $_db,
+          $_db.purchaseReturnItems,
+        ).filter(
+          (f) => f.purchaseReturnId.id.sqlEquals($_itemColumn<String>('id')!),
+        );
+
+    final cache = $_typedResult.readTableOrNull(
+      _purchaseReturnItemsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$PurchaseReturnsTableFilterComposer
+    extends Composer<_$AppDatabase, $PurchaseReturnsTable> {
+  $$PurchaseReturnsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get returnNumber => $composableBuilder(
+    column: $table.returnNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get totalRefundPaisa => $composableBuilder(
+    column: $table.totalRefundPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get settlementMethod => $composableBuilder(
+    column: $table.settlementMethod,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get paidToCashDrawer => $composableBuilder(
+    column: $table.paidToCashDrawer,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get actorUserId => $composableBuilder(
+    column: $table.actorUserId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$BusinessesTableFilterComposer get businessId {
+    final $$BusinessesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableFilterComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$StoresTableFilterComposer get storeId {
+    final $$StoresTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.storeId,
+      referencedTable: $db.stores,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoresTableFilterComposer(
+            $db: $db,
+            $table: $db.stores,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$PurchasesTableFilterComposer get purchaseId {
+    final $$PurchasesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.purchaseId,
+      referencedTable: $db.purchases,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchasesTableFilterComposer(
+            $db: $db,
+            $table: $db.purchases,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductSuppliersTableFilterComposer get supplierId {
+    final $$ProductSuppliersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.supplierId,
+      referencedTable: $db.productSuppliers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductSuppliersTableFilterComposer(
+            $db: $db,
+            $table: $db.productSuppliers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$CashShiftsTableFilterComposer get shiftId {
+    final $$CashShiftsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.shiftId,
+      referencedTable: $db.cashShifts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CashShiftsTableFilterComposer(
+            $db: $db,
+            $table: $db.cashShifts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> purchaseReturnItemsRefs(
+    Expression<bool> Function($$PurchaseReturnItemsTableFilterComposer f) f,
+  ) {
+    final $$PurchaseReturnItemsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.purchaseReturnItems,
+      getReferencedColumn: (t) => t.purchaseReturnId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseReturnItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.purchaseReturnItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$PurchaseReturnsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PurchaseReturnsTable> {
+  $$PurchaseReturnsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get returnNumber => $composableBuilder(
+    column: $table.returnNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get totalRefundPaisa => $composableBuilder(
+    column: $table.totalRefundPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get settlementMethod => $composableBuilder(
+    column: $table.settlementMethod,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get paidToCashDrawer => $composableBuilder(
+    column: $table.paidToCashDrawer,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get actorUserId => $composableBuilder(
+    column: $table.actorUserId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$BusinessesTableOrderingComposer get businessId {
+    final $$BusinessesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableOrderingComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$StoresTableOrderingComposer get storeId {
+    final $$StoresTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.storeId,
+      referencedTable: $db.stores,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoresTableOrderingComposer(
+            $db: $db,
+            $table: $db.stores,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$PurchasesTableOrderingComposer get purchaseId {
+    final $$PurchasesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.purchaseId,
+      referencedTable: $db.purchases,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchasesTableOrderingComposer(
+            $db: $db,
+            $table: $db.purchases,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductSuppliersTableOrderingComposer get supplierId {
+    final $$ProductSuppliersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.supplierId,
+      referencedTable: $db.productSuppliers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductSuppliersTableOrderingComposer(
+            $db: $db,
+            $table: $db.productSuppliers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$CashShiftsTableOrderingComposer get shiftId {
+    final $$CashShiftsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.shiftId,
+      referencedTable: $db.cashShifts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CashShiftsTableOrderingComposer(
+            $db: $db,
+            $table: $db.cashShifts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PurchaseReturnsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PurchaseReturnsTable> {
+  $$PurchaseReturnsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceId =>
+      $composableBuilder(column: $table.deviceId, builder: (column) => column);
+
+  GeneratedColumn<String> get returnNumber => $composableBuilder(
+    column: $table.returnNumber,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get totalRefundPaisa => $composableBuilder(
+    column: $table.totalRefundPaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get settlementMethod => $composableBuilder(
+    column: $table.settlementMethod,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get paidToCashDrawer => $composableBuilder(
+    column: $table.paidToCashDrawer,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get reason =>
+      $composableBuilder(column: $table.reason, builder: (column) => column);
+
+  GeneratedColumn<String> get actorUserId => $composableBuilder(
+    column: $table.actorUserId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$BusinessesTableAnnotationComposer get businessId {
+    final $$BusinessesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$StoresTableAnnotationComposer get storeId {
+    final $$StoresTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.storeId,
+      referencedTable: $db.stores,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoresTableAnnotationComposer(
+            $db: $db,
+            $table: $db.stores,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$PurchasesTableAnnotationComposer get purchaseId {
+    final $$PurchasesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.purchaseId,
+      referencedTable: $db.purchases,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchasesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.purchases,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductSuppliersTableAnnotationComposer get supplierId {
+    final $$ProductSuppliersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.supplierId,
+      referencedTable: $db.productSuppliers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductSuppliersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.productSuppliers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$CashShiftsTableAnnotationComposer get shiftId {
+    final $$CashShiftsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.shiftId,
+      referencedTable: $db.cashShifts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CashShiftsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.cashShifts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> purchaseReturnItemsRefs<T extends Object>(
+    Expression<T> Function($$PurchaseReturnItemsTableAnnotationComposer a) f,
+  ) {
+    final $$PurchaseReturnItemsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.purchaseReturnItems,
+          getReferencedColumn: (t) => t.purchaseReturnId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$PurchaseReturnItemsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.purchaseReturnItems,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$PurchaseReturnsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PurchaseReturnsTable,
+          PurchaseReturn,
+          $$PurchaseReturnsTableFilterComposer,
+          $$PurchaseReturnsTableOrderingComposer,
+          $$PurchaseReturnsTableAnnotationComposer,
+          $$PurchaseReturnsTableCreateCompanionBuilder,
+          $$PurchaseReturnsTableUpdateCompanionBuilder,
+          (PurchaseReturn, $$PurchaseReturnsTableReferences),
+          PurchaseReturn,
+          PrefetchHooks Function({
+            bool businessId,
+            bool storeId,
+            bool purchaseId,
+            bool supplierId,
+            bool shiftId,
+            bool purchaseReturnItemsRefs,
+          })
+        > {
+  $$PurchaseReturnsTableTableManager(
+    _$AppDatabase db,
+    $PurchaseReturnsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PurchaseReturnsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PurchaseReturnsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PurchaseReturnsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> businessId = const Value.absent(),
+                Value<String> storeId = const Value.absent(),
+                Value<String> deviceId = const Value.absent(),
+                Value<String> purchaseId = const Value.absent(),
+                Value<String> supplierId = const Value.absent(),
+                Value<String?> shiftId = const Value.absent(),
+                Value<String> returnNumber = const Value.absent(),
+                Value<int> totalRefundPaisa = const Value.absent(),
+                Value<String> settlementMethod = const Value.absent(),
+                Value<bool> paidToCashDrawer = const Value.absent(),
+                Value<String> reason = const Value.absent(),
+                Value<String> actorUserId = const Value.absent(),
+                Value<String> idempotencyKey = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PurchaseReturnsCompanion(
+                id: id,
+                businessId: businessId,
+                storeId: storeId,
+                deviceId: deviceId,
+                purchaseId: purchaseId,
+                supplierId: supplierId,
+                shiftId: shiftId,
+                returnNumber: returnNumber,
+                totalRefundPaisa: totalRefundPaisa,
+                settlementMethod: settlementMethod,
+                paidToCashDrawer: paidToCashDrawer,
+                reason: reason,
+                actorUserId: actorUserId,
+                idempotencyKey: idempotencyKey,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String businessId,
+                required String storeId,
+                required String deviceId,
+                required String purchaseId,
+                required String supplierId,
+                Value<String?> shiftId = const Value.absent(),
+                required String returnNumber,
+                required int totalRefundPaisa,
+                required String settlementMethod,
+                Value<bool> paidToCashDrawer = const Value.absent(),
+                required String reason,
+                required String actorUserId,
+                required String idempotencyKey,
+                required int createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => PurchaseReturnsCompanion.insert(
+                id: id,
+                businessId: businessId,
+                storeId: storeId,
+                deviceId: deviceId,
+                purchaseId: purchaseId,
+                supplierId: supplierId,
+                shiftId: shiftId,
+                returnNumber: returnNumber,
+                totalRefundPaisa: totalRefundPaisa,
+                settlementMethod: settlementMethod,
+                paidToCashDrawer: paidToCashDrawer,
+                reason: reason,
+                actorUserId: actorUserId,
+                idempotencyKey: idempotencyKey,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PurchaseReturnsTable, PurchaseReturn>(table),
+                  $$PurchaseReturnsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({
+                businessId = false,
+                storeId = false,
+                purchaseId = false,
+                supplierId = false,
+                shiftId = false,
+                purchaseReturnItemsRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (purchaseReturnItemsRefs) db.purchaseReturnItems,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (businessId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.businessId,
+                            referencedTable: $$PurchaseReturnsTableReferences
+                                ._businessIdTable(db),
+                            referencedColumn: $$PurchaseReturnsTableReferences
+                                ._businessIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (storeId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.storeId,
+                            referencedTable: $$PurchaseReturnsTableReferences
+                                ._storeIdTable(db),
+                            referencedColumn: $$PurchaseReturnsTableReferences
+                                ._storeIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (purchaseId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.purchaseId,
+                            referencedTable: $$PurchaseReturnsTableReferences
+                                ._purchaseIdTable(db),
+                            referencedColumn: $$PurchaseReturnsTableReferences
+                                ._purchaseIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (supplierId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.supplierId,
+                            referencedTable: $$PurchaseReturnsTableReferences
+                                ._supplierIdTable(db),
+                            referencedColumn: $$PurchaseReturnsTableReferences
+                                ._supplierIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (shiftId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.shiftId,
+                            referencedTable: $$PurchaseReturnsTableReferences
+                                ._shiftIdTable(db),
+                            referencedColumn: $$PurchaseReturnsTableReferences
+                                ._shiftIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (purchaseReturnItemsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          PurchaseReturn,
+                          $PurchaseReturnsTable,
+                          PurchaseReturnItem,
+                          $PurchaseReturnItemsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$PurchaseReturnsTableReferences
+                              ._purchaseReturnItemsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$PurchaseReturnsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).purchaseReturnItemsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'purchase_return_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$PurchaseReturnsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PurchaseReturnsTable,
+      PurchaseReturn,
+      $$PurchaseReturnsTableFilterComposer,
+      $$PurchaseReturnsTableOrderingComposer,
+      $$PurchaseReturnsTableAnnotationComposer,
+      $$PurchaseReturnsTableCreateCompanionBuilder,
+      $$PurchaseReturnsTableUpdateCompanionBuilder,
+      (PurchaseReturn, $$PurchaseReturnsTableReferences),
+      PurchaseReturn,
+      PrefetchHooks Function({
+        bool businessId,
+        bool storeId,
+        bool purchaseId,
+        bool supplierId,
+        bool shiftId,
+        bool purchaseReturnItemsRefs,
+      })
+    >;
+typedef $$PurchaseReturnItemsTableCreateCompanionBuilder =
+    PurchaseReturnItemsCompanion Function({
+      required String id,
+      required String businessId,
+      required String purchaseReturnId,
+      required String purchaseItemId,
+      required String variantId,
+      Value<String?> batchId,
+      required int qtyScaled,
+      required int baseQtyScaled,
+      required int refundAmountPaisa,
+      Value<int> rowid,
+    });
+typedef $$PurchaseReturnItemsTableUpdateCompanionBuilder =
+    PurchaseReturnItemsCompanion Function({
+      Value<String> id,
+      Value<String> businessId,
+      Value<String> purchaseReturnId,
+      Value<String> purchaseItemId,
+      Value<String> variantId,
+      Value<String?> batchId,
+      Value<int> qtyScaled,
+      Value<int> baseQtyScaled,
+      Value<int> refundAmountPaisa,
+      Value<int> rowid,
+    });
+
+final class $$PurchaseReturnItemsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $PurchaseReturnItemsTable,
+          PurchaseReturnItem
+        > {
+  $$PurchaseReturnItemsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $BusinessesTable _businessIdTable(_$AppDatabase db) => db.businesses
+      .createAlias('purchase_return_items__business_id__businesses__id');
+
+  $$BusinessesTableProcessedTableManager get businessId {
+    final $_column = $_itemColumn<String>('business_id')!;
+
+    final manager = $$BusinessesTableTableManager(
+      $_db,
+      $_db.businesses,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_businessIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $PurchaseReturnsTable _purchaseReturnIdTable(_$AppDatabase db) =>
+      db.purchaseReturns.createAlias(
+        'purchase_return_items__purchase_return_id__purchase_returns__id',
+      );
+
+  $$PurchaseReturnsTableProcessedTableManager get purchaseReturnId {
+    final $_column = $_itemColumn<String>('purchase_return_id')!;
+
+    final manager = $$PurchaseReturnsTableTableManager(
+      $_db,
+      $_db.purchaseReturns,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_purchaseReturnIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $PurchaseItemsTable _purchaseItemIdTable(_$AppDatabase db) =>
+      db.purchaseItems.createAlias(
+        'purchase_return_items__purchase_item_id__purchase_items__id',
+      );
+
+  $$PurchaseItemsTableProcessedTableManager get purchaseItemId {
+    final $_column = $_itemColumn<String>('purchase_item_id')!;
+
+    final manager = $$PurchaseItemsTableTableManager(
+      $_db,
+      $_db.purchaseItems,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_purchaseItemIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$PurchaseReturnItemsTableFilterComposer
+    extends Composer<_$AppDatabase, $PurchaseReturnItemsTable> {
+  $$PurchaseReturnItemsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get variantId => $composableBuilder(
+    column: $table.variantId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get batchId => $composableBuilder(
+    column: $table.batchId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get qtyScaled => $composableBuilder(
+    column: $table.qtyScaled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get baseQtyScaled => $composableBuilder(
+    column: $table.baseQtyScaled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get refundAmountPaisa => $composableBuilder(
+    column: $table.refundAmountPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$BusinessesTableFilterComposer get businessId {
+    final $$BusinessesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableFilterComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$PurchaseReturnsTableFilterComposer get purchaseReturnId {
+    final $$PurchaseReturnsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.purchaseReturnId,
+      referencedTable: $db.purchaseReturns,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseReturnsTableFilterComposer(
+            $db: $db,
+            $table: $db.purchaseReturns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$PurchaseItemsTableFilterComposer get purchaseItemId {
+    final $$PurchaseItemsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.purchaseItemId,
+      referencedTable: $db.purchaseItems,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.purchaseItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PurchaseReturnItemsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PurchaseReturnItemsTable> {
+  $$PurchaseReturnItemsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get variantId => $composableBuilder(
+    column: $table.variantId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get batchId => $composableBuilder(
+    column: $table.batchId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get qtyScaled => $composableBuilder(
+    column: $table.qtyScaled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get baseQtyScaled => $composableBuilder(
+    column: $table.baseQtyScaled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get refundAmountPaisa => $composableBuilder(
+    column: $table.refundAmountPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$BusinessesTableOrderingComposer get businessId {
+    final $$BusinessesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableOrderingComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$PurchaseReturnsTableOrderingComposer get purchaseReturnId {
+    final $$PurchaseReturnsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.purchaseReturnId,
+      referencedTable: $db.purchaseReturns,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseReturnsTableOrderingComposer(
+            $db: $db,
+            $table: $db.purchaseReturns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$PurchaseItemsTableOrderingComposer get purchaseItemId {
+    final $$PurchaseItemsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.purchaseItemId,
+      referencedTable: $db.purchaseItems,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseItemsTableOrderingComposer(
+            $db: $db,
+            $table: $db.purchaseItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PurchaseReturnItemsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PurchaseReturnItemsTable> {
+  $$PurchaseReturnItemsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get variantId =>
+      $composableBuilder(column: $table.variantId, builder: (column) => column);
+
+  GeneratedColumn<String> get batchId =>
+      $composableBuilder(column: $table.batchId, builder: (column) => column);
+
+  GeneratedColumn<int> get qtyScaled =>
+      $composableBuilder(column: $table.qtyScaled, builder: (column) => column);
+
+  GeneratedColumn<int> get baseQtyScaled => $composableBuilder(
+    column: $table.baseQtyScaled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get refundAmountPaisa => $composableBuilder(
+    column: $table.refundAmountPaisa,
+    builder: (column) => column,
+  );
+
+  $$BusinessesTableAnnotationComposer get businessId {
+    final $$BusinessesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$PurchaseReturnsTableAnnotationComposer get purchaseReturnId {
+    final $$PurchaseReturnsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.purchaseReturnId,
+      referencedTable: $db.purchaseReturns,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseReturnsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.purchaseReturns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$PurchaseItemsTableAnnotationComposer get purchaseItemId {
+    final $$PurchaseItemsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.purchaseItemId,
+      referencedTable: $db.purchaseItems,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PurchaseItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.purchaseItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PurchaseReturnItemsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PurchaseReturnItemsTable,
+          PurchaseReturnItem,
+          $$PurchaseReturnItemsTableFilterComposer,
+          $$PurchaseReturnItemsTableOrderingComposer,
+          $$PurchaseReturnItemsTableAnnotationComposer,
+          $$PurchaseReturnItemsTableCreateCompanionBuilder,
+          $$PurchaseReturnItemsTableUpdateCompanionBuilder,
+          (PurchaseReturnItem, $$PurchaseReturnItemsTableReferences),
+          PurchaseReturnItem,
+          PrefetchHooks Function({
+            bool businessId,
+            bool purchaseReturnId,
+            bool purchaseItemId,
+          })
+        > {
+  $$PurchaseReturnItemsTableTableManager(
+    _$AppDatabase db,
+    $PurchaseReturnItemsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PurchaseReturnItemsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PurchaseReturnItemsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$PurchaseReturnItemsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> businessId = const Value.absent(),
+                Value<String> purchaseReturnId = const Value.absent(),
+                Value<String> purchaseItemId = const Value.absent(),
+                Value<String> variantId = const Value.absent(),
+                Value<String?> batchId = const Value.absent(),
+                Value<int> qtyScaled = const Value.absent(),
+                Value<int> baseQtyScaled = const Value.absent(),
+                Value<int> refundAmountPaisa = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PurchaseReturnItemsCompanion(
+                id: id,
+                businessId: businessId,
+                purchaseReturnId: purchaseReturnId,
+                purchaseItemId: purchaseItemId,
+                variantId: variantId,
+                batchId: batchId,
+                qtyScaled: qtyScaled,
+                baseQtyScaled: baseQtyScaled,
+                refundAmountPaisa: refundAmountPaisa,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String businessId,
+                required String purchaseReturnId,
+                required String purchaseItemId,
+                required String variantId,
+                Value<String?> batchId = const Value.absent(),
+                required int qtyScaled,
+                required int baseQtyScaled,
+                required int refundAmountPaisa,
+                Value<int> rowid = const Value.absent(),
+              }) => PurchaseReturnItemsCompanion.insert(
+                id: id,
+                businessId: businessId,
+                purchaseReturnId: purchaseReturnId,
+                purchaseItemId: purchaseItemId,
+                variantId: variantId,
+                batchId: batchId,
+                qtyScaled: qtyScaled,
+                baseQtyScaled: baseQtyScaled,
+                refundAmountPaisa: refundAmountPaisa,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PurchaseReturnItemsTable, PurchaseReturnItem>(
+                    table,
+                  ),
+                  $$PurchaseReturnItemsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({
+                businessId = false,
+                purchaseReturnId = false,
+                purchaseItemId = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (businessId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.businessId,
+                            referencedTable:
+                                $$PurchaseReturnItemsTableReferences
+                                    ._businessIdTable(db),
+                            referencedColumn:
+                                $$PurchaseReturnItemsTableReferences
+                                    ._businessIdTable(db)
+                                    .id,
+                          ) as T;
+                        }
+                        if (purchaseReturnId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.purchaseReturnId,
+                            referencedTable:
+                                $$PurchaseReturnItemsTableReferences
+                                    ._purchaseReturnIdTable(db),
+                            referencedColumn:
+                                $$PurchaseReturnItemsTableReferences
+                                    ._purchaseReturnIdTable(db)
+                                    .id,
+                          ) as T;
+                        }
+                        if (purchaseItemId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.purchaseItemId,
+                            referencedTable:
+                                $$PurchaseReturnItemsTableReferences
+                                    ._purchaseItemIdTable(db),
+                            referencedColumn:
+                                $$PurchaseReturnItemsTableReferences
+                                    ._purchaseItemIdTable(db)
+                                    .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$PurchaseReturnItemsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PurchaseReturnItemsTable,
+      PurchaseReturnItem,
+      $$PurchaseReturnItemsTableFilterComposer,
+      $$PurchaseReturnItemsTableOrderingComposer,
+      $$PurchaseReturnItemsTableAnnotationComposer,
+      $$PurchaseReturnItemsTableCreateCompanionBuilder,
+      $$PurchaseReturnItemsTableUpdateCompanionBuilder,
+      (PurchaseReturnItem, $$PurchaseReturnItemsTableReferences),
+      PurchaseReturnItem,
+      PrefetchHooks Function({
+        bool businessId,
+        bool purchaseReturnId,
+        bool purchaseItemId,
+      })
+    >;
+typedef $$ExpenseCategoriesTableCreateCompanionBuilder =
+    ExpenseCategoriesCompanion Function({
+      required String id,
+      required String businessId,
+      required String name,
+      Value<bool> isSystemDefault,
+      required int createdAt,
+      Value<int?> deletedAt,
+      Value<int> rowid,
+    });
+typedef $$ExpenseCategoriesTableUpdateCompanionBuilder =
+    ExpenseCategoriesCompanion Function({
+      Value<String> id,
+      Value<String> businessId,
+      Value<String> name,
+      Value<bool> isSystemDefault,
+      Value<int> createdAt,
+      Value<int?> deletedAt,
+      Value<int> rowid,
+    });
+
+final class $$ExpenseCategoriesTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $ExpenseCategoriesTable,
+          ExpenseCategory
+        > {
+  $$ExpenseCategoriesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $BusinessesTable _businessIdTable(_$AppDatabase db) => db.businesses
+      .createAlias('expense_categories__business_id__businesses__id');
+
+  $$BusinessesTableProcessedTableManager get businessId {
+    final $_column = $_itemColumn<String>('business_id')!;
+
+    final manager = $$BusinessesTableTableManager(
+      $_db,
+      $_db.businesses,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_businessIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$ExpensesTable, List<Expense>> _expensesRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.expenses,
+    aliasName: 'expense_categories__id__expenses__category_id',
+  );
+
+  $$ExpensesTableProcessedTableManager get expensesRefs {
+    final manager = $$ExpensesTableTableManager(
+      $_db,
+      $_db.expenses,
+    ).filter((f) => f.categoryId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_expensesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$ExpenseCategoriesTableFilterComposer
+    extends Composer<_$AppDatabase, $ExpenseCategoriesTable> {
+  $$ExpenseCategoriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isSystemDefault => $composableBuilder(
+    column: $table.isSystemDefault,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$BusinessesTableFilterComposer get businessId {
+    final $$BusinessesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableFilterComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> expensesRefs(
+    Expression<bool> Function($$ExpensesTableFilterComposer f) f,
+  ) {
+    final $$ExpensesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.expenses,
+      getReferencedColumn: (t) => t.categoryId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExpensesTableFilterComposer(
+            $db: $db,
+            $table: $db.expenses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$ExpenseCategoriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $ExpenseCategoriesTable> {
+  $$ExpenseCategoriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isSystemDefault => $composableBuilder(
+    column: $table.isSystemDefault,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$BusinessesTableOrderingComposer get businessId {
+    final $$BusinessesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableOrderingComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ExpenseCategoriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ExpenseCategoriesTable> {
+  $$ExpenseCategoriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<bool> get isSystemDefault => $composableBuilder(
+    column: $table.isSystemDefault,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  $$BusinessesTableAnnotationComposer get businessId {
+    final $$BusinessesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> expensesRefs<T extends Object>(
+    Expression<T> Function($$ExpensesTableAnnotationComposer a) f,
+  ) {
+    final $$ExpensesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.expenses,
+      getReferencedColumn: (t) => t.categoryId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExpensesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.expenses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$ExpenseCategoriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ExpenseCategoriesTable,
+          ExpenseCategory,
+          $$ExpenseCategoriesTableFilterComposer,
+          $$ExpenseCategoriesTableOrderingComposer,
+          $$ExpenseCategoriesTableAnnotationComposer,
+          $$ExpenseCategoriesTableCreateCompanionBuilder,
+          $$ExpenseCategoriesTableUpdateCompanionBuilder,
+          (ExpenseCategory, $$ExpenseCategoriesTableReferences),
+          ExpenseCategory,
+          PrefetchHooks Function({bool businessId, bool expensesRefs})
+        > {
+  $$ExpenseCategoriesTableTableManager(
+    _$AppDatabase db,
+    $ExpenseCategoriesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ExpenseCategoriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ExpenseCategoriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ExpenseCategoriesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> businessId = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<bool> isSystemDefault = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ExpenseCategoriesCompanion(
+                id: id,
+                businessId: businessId,
+                name: name,
+                isSystemDefault: isSystemDefault,
+                createdAt: createdAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String businessId,
+                required String name,
+                Value<bool> isSystemDefault = const Value.absent(),
+                required int createdAt,
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ExpenseCategoriesCompanion.insert(
+                id: id,
+                businessId: businessId,
+                name: name,
+                isSystemDefault: isSystemDefault,
+                createdAt: createdAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ExpenseCategoriesTable, ExpenseCategory>(table),
+                  $$ExpenseCategoriesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({businessId = false, expensesRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (expensesRefs) db.expenses],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (businessId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.businessId,
+                        referencedTable: $$ExpenseCategoriesTableReferences
+                            ._businessIdTable(db),
+                        referencedColumn: $$ExpenseCategoriesTableReferences
+                            ._businessIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (expensesRefs)
+                    await $_getPrefetchedDataByColumns<
+                      ExpenseCategory,
+                      $ExpenseCategoriesTable,
+                      Expense,
+                      $ExpensesTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$ExpenseCategoriesTableReferences
+                          ._expensesRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$ExpenseCategoriesTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).expensesRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'category_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ExpenseCategoriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ExpenseCategoriesTable,
+      ExpenseCategory,
+      $$ExpenseCategoriesTableFilterComposer,
+      $$ExpenseCategoriesTableOrderingComposer,
+      $$ExpenseCategoriesTableAnnotationComposer,
+      $$ExpenseCategoriesTableCreateCompanionBuilder,
+      $$ExpenseCategoriesTableUpdateCompanionBuilder,
+      (ExpenseCategory, $$ExpenseCategoriesTableReferences),
+      ExpenseCategory,
+      PrefetchHooks Function({bool businessId, bool expensesRefs})
+    >;
+typedef $$ExpensesTableCreateCompanionBuilder = ExpensesCompanion Function({
+  required String id,
+  required String businessId,
+  required String storeId,
+  required String deviceId,
+  Value<String?> shiftId,
+  required String categoryId,
+  required String title,
+  required int amountPaisa,
+  required String paymentMethod,
+  Value<bool> paidFromCashDrawer,
+  Value<String?> receiptNote,
+  required String recordedByUserId,
+  Value<bool> isReversed,
+  Value<String?> reversedByUserId,
+  Value<String?> reversedReason,
+  required String idempotencyKey,
+  required int incurredAt,
+  Value<String> syncState,
+  Value<int> rowid,
+});
+typedef $$ExpensesTableUpdateCompanionBuilder = ExpensesCompanion Function({
+  Value<String> id,
+  Value<String> businessId,
+  Value<String> storeId,
+  Value<String> deviceId,
+  Value<String?> shiftId,
+  Value<String> categoryId,
+  Value<String> title,
+  Value<int> amountPaisa,
+  Value<String> paymentMethod,
+  Value<bool> paidFromCashDrawer,
+  Value<String?> receiptNote,
+  Value<String> recordedByUserId,
+  Value<bool> isReversed,
+  Value<String?> reversedByUserId,
+  Value<String?> reversedReason,
+  Value<String> idempotencyKey,
+  Value<int> incurredAt,
+  Value<String> syncState,
+  Value<int> rowid,
+});
+
+final class $$ExpensesTableReferences
+    extends BaseReferences<_$AppDatabase, $ExpensesTable, Expense> {
+  $$ExpensesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $BusinessesTable _businessIdTable(_$AppDatabase db) =>
+      db.businesses.createAlias('expenses__business_id__businesses__id');
+
+  $$BusinessesTableProcessedTableManager get businessId {
+    final $_column = $_itemColumn<String>('business_id')!;
+
+    final manager = $$BusinessesTableTableManager(
+      $_db,
+      $_db.businesses,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_businessIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $StoresTable _storeIdTable(_$AppDatabase db) =>
+      db.stores.createAlias('expenses__store_id__stores__id');
+
+  $$StoresTableProcessedTableManager get storeId {
+    final $_column = $_itemColumn<String>('store_id')!;
+
+    final manager = $$StoresTableTableManager(
+      $_db,
+      $_db.stores,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_storeIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $CashShiftsTable _shiftIdTable(_$AppDatabase db) =>
+      db.cashShifts.createAlias('expenses__shift_id__cash_shifts__id');
+
+  $$CashShiftsTableProcessedTableManager? get shiftId {
+    final $_column = $_itemColumn<String>('shift_id');
+    if ($_column == null) return null;
+    final manager = $$CashShiftsTableTableManager(
+      $_db,
+      $_db.cashShifts,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_shiftIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $ExpenseCategoriesTable _categoryIdTable(_$AppDatabase db) => db
+      .expenseCategories
+      .createAlias('expenses__category_id__expense_categories__id');
+
+  $$ExpenseCategoriesTableProcessedTableManager get categoryId {
+    final $_column = $_itemColumn<String>('category_id')!;
+
+    final manager = $$ExpenseCategoriesTableTableManager(
+      $_db,
+      $_db.expenseCategories,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_categoryIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ExpensesTableFilterComposer
+    extends Composer<_$AppDatabase, $ExpensesTable> {
+  $$ExpensesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get amountPaisa => $composableBuilder(
+    column: $table.amountPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get paymentMethod => $composableBuilder(
+    column: $table.paymentMethod,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get paidFromCashDrawer => $composableBuilder(
+    column: $table.paidFromCashDrawer,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get receiptNote => $composableBuilder(
+    column: $table.receiptNote,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get recordedByUserId => $composableBuilder(
+    column: $table.recordedByUserId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isReversed => $composableBuilder(
+    column: $table.isReversed,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reversedByUserId => $composableBuilder(
+    column: $table.reversedByUserId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reversedReason => $composableBuilder(
+    column: $table.reversedReason,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get incurredAt => $composableBuilder(
+    column: $table.incurredAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get syncState => $composableBuilder(
+    column: $table.syncState,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$BusinessesTableFilterComposer get businessId {
+    final $$BusinessesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableFilterComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$StoresTableFilterComposer get storeId {
+    final $$StoresTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.storeId,
+      referencedTable: $db.stores,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoresTableFilterComposer(
+            $db: $db,
+            $table: $db.stores,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$CashShiftsTableFilterComposer get shiftId {
+    final $$CashShiftsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.shiftId,
+      referencedTable: $db.cashShifts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CashShiftsTableFilterComposer(
+            $db: $db,
+            $table: $db.cashShifts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ExpenseCategoriesTableFilterComposer get categoryId {
+    final $$ExpenseCategoriesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.categoryId,
+      referencedTable: $db.expenseCategories,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExpenseCategoriesTableFilterComposer(
+            $db: $db,
+            $table: $db.expenseCategories,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ExpensesTableOrderingComposer
+    extends Composer<_$AppDatabase, $ExpensesTable> {
+  $$ExpensesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get amountPaisa => $composableBuilder(
+    column: $table.amountPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get paymentMethod => $composableBuilder(
+    column: $table.paymentMethod,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get paidFromCashDrawer => $composableBuilder(
+    column: $table.paidFromCashDrawer,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get receiptNote => $composableBuilder(
+    column: $table.receiptNote,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get recordedByUserId => $composableBuilder(
+    column: $table.recordedByUserId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isReversed => $composableBuilder(
+    column: $table.isReversed,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reversedByUserId => $composableBuilder(
+    column: $table.reversedByUserId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reversedReason => $composableBuilder(
+    column: $table.reversedReason,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get incurredAt => $composableBuilder(
+    column: $table.incurredAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get syncState => $composableBuilder(
+    column: $table.syncState,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$BusinessesTableOrderingComposer get businessId {
+    final $$BusinessesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableOrderingComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$StoresTableOrderingComposer get storeId {
+    final $$StoresTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.storeId,
+      referencedTable: $db.stores,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoresTableOrderingComposer(
+            $db: $db,
+            $table: $db.stores,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$CashShiftsTableOrderingComposer get shiftId {
+    final $$CashShiftsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.shiftId,
+      referencedTable: $db.cashShifts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CashShiftsTableOrderingComposer(
+            $db: $db,
+            $table: $db.cashShifts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ExpenseCategoriesTableOrderingComposer get categoryId {
+    final $$ExpenseCategoriesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.categoryId,
+      referencedTable: $db.expenseCategories,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExpenseCategoriesTableOrderingComposer(
+            $db: $db,
+            $table: $db.expenseCategories,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ExpensesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ExpensesTable> {
+  $$ExpensesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceId =>
+      $composableBuilder(column: $table.deviceId, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<int> get amountPaisa => $composableBuilder(
+    column: $table.amountPaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get paymentMethod => $composableBuilder(
+    column: $table.paymentMethod,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get paidFromCashDrawer => $composableBuilder(
+    column: $table.paidFromCashDrawer,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get receiptNote => $composableBuilder(
+    column: $table.receiptNote,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get recordedByUserId => $composableBuilder(
+    column: $table.recordedByUserId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isReversed => $composableBuilder(
+    column: $table.isReversed,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get reversedByUserId => $composableBuilder(
+    column: $table.reversedByUserId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get reversedReason => $composableBuilder(
+    column: $table.reversedReason,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get incurredAt => $composableBuilder(
+    column: $table.incurredAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get syncState =>
+      $composableBuilder(column: $table.syncState, builder: (column) => column);
+
+  $$BusinessesTableAnnotationComposer get businessId {
+    final $$BusinessesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$StoresTableAnnotationComposer get storeId {
+    final $$StoresTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.storeId,
+      referencedTable: $db.stores,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoresTableAnnotationComposer(
+            $db: $db,
+            $table: $db.stores,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$CashShiftsTableAnnotationComposer get shiftId {
+    final $$CashShiftsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.shiftId,
+      referencedTable: $db.cashShifts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CashShiftsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.cashShifts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ExpenseCategoriesTableAnnotationComposer get categoryId {
+    final $$ExpenseCategoriesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.categoryId,
+          referencedTable: $db.expenseCategories,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$ExpenseCategoriesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.expenseCategories,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$ExpensesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ExpensesTable,
+          Expense,
+          $$ExpensesTableFilterComposer,
+          $$ExpensesTableOrderingComposer,
+          $$ExpensesTableAnnotationComposer,
+          $$ExpensesTableCreateCompanionBuilder,
+          $$ExpensesTableUpdateCompanionBuilder,
+          (Expense, $$ExpensesTableReferences),
+          Expense,
+          PrefetchHooks Function({
+            bool businessId,
+            bool storeId,
+            bool shiftId,
+            bool categoryId,
+          })
+        > {
+  $$ExpensesTableTableManager(_$AppDatabase db, $ExpensesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ExpensesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ExpensesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ExpensesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> businessId = const Value.absent(),
+                Value<String> storeId = const Value.absent(),
+                Value<String> deviceId = const Value.absent(),
+                Value<String?> shiftId = const Value.absent(),
+                Value<String> categoryId = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<int> amountPaisa = const Value.absent(),
+                Value<String> paymentMethod = const Value.absent(),
+                Value<bool> paidFromCashDrawer = const Value.absent(),
+                Value<String?> receiptNote = const Value.absent(),
+                Value<String> recordedByUserId = const Value.absent(),
+                Value<bool> isReversed = const Value.absent(),
+                Value<String?> reversedByUserId = const Value.absent(),
+                Value<String?> reversedReason = const Value.absent(),
+                Value<String> idempotencyKey = const Value.absent(),
+                Value<int> incurredAt = const Value.absent(),
+                Value<String> syncState = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ExpensesCompanion(
+                id: id,
+                businessId: businessId,
+                storeId: storeId,
+                deviceId: deviceId,
+                shiftId: shiftId,
+                categoryId: categoryId,
+                title: title,
+                amountPaisa: amountPaisa,
+                paymentMethod: paymentMethod,
+                paidFromCashDrawer: paidFromCashDrawer,
+                receiptNote: receiptNote,
+                recordedByUserId: recordedByUserId,
+                isReversed: isReversed,
+                reversedByUserId: reversedByUserId,
+                reversedReason: reversedReason,
+                idempotencyKey: idempotencyKey,
+                incurredAt: incurredAt,
+                syncState: syncState,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String businessId,
+                required String storeId,
+                required String deviceId,
+                Value<String?> shiftId = const Value.absent(),
+                required String categoryId,
+                required String title,
+                required int amountPaisa,
+                required String paymentMethod,
+                Value<bool> paidFromCashDrawer = const Value.absent(),
+                Value<String?> receiptNote = const Value.absent(),
+                required String recordedByUserId,
+                Value<bool> isReversed = const Value.absent(),
+                Value<String?> reversedByUserId = const Value.absent(),
+                Value<String?> reversedReason = const Value.absent(),
+                required String idempotencyKey,
+                required int incurredAt,
+                Value<String> syncState = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ExpensesCompanion.insert(
+                id: id,
+                businessId: businessId,
+                storeId: storeId,
+                deviceId: deviceId,
+                shiftId: shiftId,
+                categoryId: categoryId,
+                title: title,
+                amountPaisa: amountPaisa,
+                paymentMethod: paymentMethod,
+                paidFromCashDrawer: paidFromCashDrawer,
+                receiptNote: receiptNote,
+                recordedByUserId: recordedByUserId,
+                isReversed: isReversed,
+                reversedByUserId: reversedByUserId,
+                reversedReason: reversedReason,
+                idempotencyKey: idempotencyKey,
+                incurredAt: incurredAt,
+                syncState: syncState,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ExpensesTable, Expense>(table),
+                  $$ExpensesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({
+                businessId = false,
+                storeId = false,
+                shiftId = false,
+                categoryId = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (businessId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.businessId,
+                            referencedTable: $$ExpensesTableReferences
+                                ._businessIdTable(db),
+                            referencedColumn: $$ExpensesTableReferences
+                                ._businessIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (storeId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.storeId,
+                            referencedTable: $$ExpensesTableReferences
+                                ._storeIdTable(db),
+                            referencedColumn: $$ExpensesTableReferences
+                                ._storeIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (shiftId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.shiftId,
+                            referencedTable: $$ExpensesTableReferences
+                                ._shiftIdTable(db),
+                            referencedColumn: $$ExpensesTableReferences
+                                ._shiftIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (categoryId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.categoryId,
+                            referencedTable: $$ExpensesTableReferences
+                                ._categoryIdTable(db),
+                            referencedColumn: $$ExpensesTableReferences
+                                ._categoryIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$ExpensesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ExpensesTable,
+      Expense,
+      $$ExpensesTableFilterComposer,
+      $$ExpensesTableOrderingComposer,
+      $$ExpensesTableAnnotationComposer,
+      $$ExpensesTableCreateCompanionBuilder,
+      $$ExpensesTableUpdateCompanionBuilder,
+      (Expense, $$ExpensesTableReferences),
+      Expense,
+      PrefetchHooks Function({
+        bool businessId,
+        bool storeId,
+        bool shiftId,
+        bool categoryId,
+      })
+    >;
+typedef $$StockAuditsTableCreateCompanionBuilder =
+    StockAuditsCompanion Function({
+      required String id,
+      required String businessId,
+      required String storeId,
+      required String deviceId,
+      required String auditNumber,
+      Value<String> status,
+      Value<String?> notes,
+      Value<int> totalVarianceQtyScaled,
+      Value<int> totalVarianceCostPaisa,
+      required String conductedByUserId,
+      required String idempotencyKey,
+      required int createdAt,
+      Value<int?> postedAt,
+      Value<int> rowid,
+    });
+typedef $$StockAuditsTableUpdateCompanionBuilder =
+    StockAuditsCompanion Function({
+      Value<String> id,
+      Value<String> businessId,
+      Value<String> storeId,
+      Value<String> deviceId,
+      Value<String> auditNumber,
+      Value<String> status,
+      Value<String?> notes,
+      Value<int> totalVarianceQtyScaled,
+      Value<int> totalVarianceCostPaisa,
+      Value<String> conductedByUserId,
+      Value<String> idempotencyKey,
+      Value<int> createdAt,
+      Value<int?> postedAt,
+      Value<int> rowid,
+    });
+
+final class $$StockAuditsTableReferences
+    extends BaseReferences<_$AppDatabase, $StockAuditsTable, StockAudit> {
+  $$StockAuditsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $BusinessesTable _businessIdTable(_$AppDatabase db) =>
+      db.businesses.createAlias('stock_audits__business_id__businesses__id');
+
+  $$BusinessesTableProcessedTableManager get businessId {
+    final $_column = $_itemColumn<String>('business_id')!;
+
+    final manager = $$BusinessesTableTableManager(
+      $_db,
+      $_db.businesses,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_businessIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $StoresTable _storeIdTable(_$AppDatabase db) =>
+      db.stores.createAlias('stock_audits__store_id__stores__id');
+
+  $$StoresTableProcessedTableManager get storeId {
+    final $_column = $_itemColumn<String>('store_id')!;
+
+    final manager = $$StoresTableTableManager(
+      $_db,
+      $_db.stores,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_storeIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$StockAuditItemsTable, List<StockAuditItem>>
+  _stockAuditItemsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.stockAuditItems,
+    aliasName: 'stock_audits__id__stock_audit_items__stock_audit_id',
+  );
+
+  $$StockAuditItemsTableProcessedTableManager get stockAuditItemsRefs {
+    final manager = $$StockAuditItemsTableTableManager(
+      $_db,
+      $_db.stockAuditItems,
+    ).filter((f) => f.stockAuditId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _stockAuditItemsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$StockAuditsTableFilterComposer
+    extends Composer<_$AppDatabase, $StockAuditsTable> {
+  $$StockAuditsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get auditNumber => $composableBuilder(
+    column: $table.auditNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get totalVarianceQtyScaled => $composableBuilder(
+    column: $table.totalVarianceQtyScaled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get totalVarianceCostPaisa => $composableBuilder(
+    column: $table.totalVarianceCostPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get conductedByUserId => $composableBuilder(
+    column: $table.conductedByUserId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get postedAt => $composableBuilder(
+    column: $table.postedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$BusinessesTableFilterComposer get businessId {
+    final $$BusinessesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableFilterComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$StoresTableFilterComposer get storeId {
+    final $$StoresTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.storeId,
+      referencedTable: $db.stores,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoresTableFilterComposer(
+            $db: $db,
+            $table: $db.stores,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> stockAuditItemsRefs(
+    Expression<bool> Function($$StockAuditItemsTableFilterComposer f) f,
+  ) {
+    final $$StockAuditItemsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.stockAuditItems,
+      getReferencedColumn: (t) => t.stockAuditId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StockAuditItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.stockAuditItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$StockAuditsTableOrderingComposer
+    extends Composer<_$AppDatabase, $StockAuditsTable> {
+  $$StockAuditsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get auditNumber => $composableBuilder(
+    column: $table.auditNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get totalVarianceQtyScaled => $composableBuilder(
+    column: $table.totalVarianceQtyScaled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get totalVarianceCostPaisa => $composableBuilder(
+    column: $table.totalVarianceCostPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get conductedByUserId => $composableBuilder(
+    column: $table.conductedByUserId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get postedAt => $composableBuilder(
+    column: $table.postedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$BusinessesTableOrderingComposer get businessId {
+    final $$BusinessesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableOrderingComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$StoresTableOrderingComposer get storeId {
+    final $$StoresTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.storeId,
+      referencedTable: $db.stores,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoresTableOrderingComposer(
+            $db: $db,
+            $table: $db.stores,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$StockAuditsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $StockAuditsTable> {
+  $$StockAuditsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceId =>
+      $composableBuilder(column: $table.deviceId, builder: (column) => column);
+
+  GeneratedColumn<String> get auditNumber => $composableBuilder(
+    column: $table.auditNumber,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<int> get totalVarianceQtyScaled => $composableBuilder(
+    column: $table.totalVarianceQtyScaled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get totalVarianceCostPaisa => $composableBuilder(
+    column: $table.totalVarianceCostPaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get conductedByUserId => $composableBuilder(
+    column: $table.conductedByUserId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get postedAt =>
+      $composableBuilder(column: $table.postedAt, builder: (column) => column);
+
+  $$BusinessesTableAnnotationComposer get businessId {
+    final $$BusinessesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$StoresTableAnnotationComposer get storeId {
+    final $$StoresTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.storeId,
+      referencedTable: $db.stores,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoresTableAnnotationComposer(
+            $db: $db,
+            $table: $db.stores,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> stockAuditItemsRefs<T extends Object>(
+    Expression<T> Function($$StockAuditItemsTableAnnotationComposer a) f,
+  ) {
+    final $$StockAuditItemsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.stockAuditItems,
+      getReferencedColumn: (t) => t.stockAuditId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StockAuditItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.stockAuditItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$StockAuditsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $StockAuditsTable,
+          StockAudit,
+          $$StockAuditsTableFilterComposer,
+          $$StockAuditsTableOrderingComposer,
+          $$StockAuditsTableAnnotationComposer,
+          $$StockAuditsTableCreateCompanionBuilder,
+          $$StockAuditsTableUpdateCompanionBuilder,
+          (StockAudit, $$StockAuditsTableReferences),
+          StockAudit,
+          PrefetchHooks Function({
+            bool businessId,
+            bool storeId,
+            bool stockAuditItemsRefs,
+          })
+        > {
+  $$StockAuditsTableTableManager(_$AppDatabase db, $StockAuditsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$StockAuditsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$StockAuditsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$StockAuditsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> businessId = const Value.absent(),
+                Value<String> storeId = const Value.absent(),
+                Value<String> deviceId = const Value.absent(),
+                Value<String> auditNumber = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<int> totalVarianceQtyScaled = const Value.absent(),
+                Value<int> totalVarianceCostPaisa = const Value.absent(),
+                Value<String> conductedByUserId = const Value.absent(),
+                Value<String> idempotencyKey = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int?> postedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StockAuditsCompanion(
+                id: id,
+                businessId: businessId,
+                storeId: storeId,
+                deviceId: deviceId,
+                auditNumber: auditNumber,
+                status: status,
+                notes: notes,
+                totalVarianceQtyScaled: totalVarianceQtyScaled,
+                totalVarianceCostPaisa: totalVarianceCostPaisa,
+                conductedByUserId: conductedByUserId,
+                idempotencyKey: idempotencyKey,
+                createdAt: createdAt,
+                postedAt: postedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String businessId,
+                required String storeId,
+                required String deviceId,
+                required String auditNumber,
+                Value<String> status = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<int> totalVarianceQtyScaled = const Value.absent(),
+                Value<int> totalVarianceCostPaisa = const Value.absent(),
+                required String conductedByUserId,
+                required String idempotencyKey,
+                required int createdAt,
+                Value<int?> postedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StockAuditsCompanion.insert(
+                id: id,
+                businessId: businessId,
+                storeId: storeId,
+                deviceId: deviceId,
+                auditNumber: auditNumber,
+                status: status,
+                notes: notes,
+                totalVarianceQtyScaled: totalVarianceQtyScaled,
+                totalVarianceCostPaisa: totalVarianceCostPaisa,
+                conductedByUserId: conductedByUserId,
+                idempotencyKey: idempotencyKey,
+                createdAt: createdAt,
+                postedAt: postedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$StockAuditsTable, StockAudit>(table),
+                  $$StockAuditsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({
+                businessId = false,
+                storeId = false,
+                stockAuditItemsRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (stockAuditItemsRefs) db.stockAuditItems,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (businessId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.businessId,
+                            referencedTable: $$StockAuditsTableReferences
+                                ._businessIdTable(db),
+                            referencedColumn: $$StockAuditsTableReferences
+                                ._businessIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (storeId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.storeId,
+                            referencedTable: $$StockAuditsTableReferences
+                                ._storeIdTable(db),
+                            referencedColumn: $$StockAuditsTableReferences
+                                ._storeIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (stockAuditItemsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          StockAudit,
+                          $StockAuditsTable,
+                          StockAuditItem,
+                          $StockAuditItemsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$StockAuditsTableReferences
+                              ._stockAuditItemsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$StockAuditsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).stockAuditItemsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'stock_audit_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$StockAuditsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $StockAuditsTable,
+      StockAudit,
+      $$StockAuditsTableFilterComposer,
+      $$StockAuditsTableOrderingComposer,
+      $$StockAuditsTableAnnotationComposer,
+      $$StockAuditsTableCreateCompanionBuilder,
+      $$StockAuditsTableUpdateCompanionBuilder,
+      (StockAudit, $$StockAuditsTableReferences),
+      StockAudit,
+      PrefetchHooks Function({
+        bool businessId,
+        bool storeId,
+        bool stockAuditItemsRefs,
+      })
+    >;
+typedef $$StockAuditItemsTableCreateCompanionBuilder =
+    StockAuditItemsCompanion Function({
+      required String id,
+      required String businessId,
+      required String stockAuditId,
+      required String productId,
+      required String variantId,
+      Value<String?> batchId,
+      Value<String?> batchNumber,
+      required int systemQtyScaled,
+      required int countedQtyScaled,
+      required int varianceQtyScaled,
+      Value<int> unitCostPaisa,
+      Value<int> varianceCostPaisa,
+      Value<String?> notes,
+      Value<int> rowid,
+    });
+typedef $$StockAuditItemsTableUpdateCompanionBuilder =
+    StockAuditItemsCompanion Function({
+      Value<String> id,
+      Value<String> businessId,
+      Value<String> stockAuditId,
+      Value<String> productId,
+      Value<String> variantId,
+      Value<String?> batchId,
+      Value<String?> batchNumber,
+      Value<int> systemQtyScaled,
+      Value<int> countedQtyScaled,
+      Value<int> varianceQtyScaled,
+      Value<int> unitCostPaisa,
+      Value<int> varianceCostPaisa,
+      Value<String?> notes,
+      Value<int> rowid,
+    });
+
+final class $$StockAuditItemsTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $StockAuditItemsTable, StockAuditItem> {
+  $$StockAuditItemsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $BusinessesTable _businessIdTable(_$AppDatabase db) => db.businesses
+      .createAlias('stock_audit_items__business_id__businesses__id');
+
+  $$BusinessesTableProcessedTableManager get businessId {
+    final $_column = $_itemColumn<String>('business_id')!;
+
+    final manager = $$BusinessesTableTableManager(
+      $_db,
+      $_db.businesses,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_businessIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $StockAuditsTable _stockAuditIdTable(_$AppDatabase db) => db
+      .stockAudits
+      .createAlias('stock_audit_items__stock_audit_id__stock_audits__id');
+
+  $$StockAuditsTableProcessedTableManager get stockAuditId {
+    final $_column = $_itemColumn<String>('stock_audit_id')!;
+
+    final manager = $$StockAuditsTableTableManager(
+      $_db,
+      $_db.stockAudits,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_stockAuditIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $ProductsTable _productIdTable(_$AppDatabase db) =>
+      db.products.createAlias('stock_audit_items__product_id__products__id');
+
+  $$ProductsTableProcessedTableManager get productId {
+    final $_column = $_itemColumn<String>('product_id')!;
+
+    final manager = $$ProductsTableTableManager(
+      $_db,
+      $_db.products,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_productIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $ProductVariantsTable _variantIdTable(_$AppDatabase db) => db
+      .productVariants
+      .createAlias('stock_audit_items__variant_id__product_variants__id');
+
+  $$ProductVariantsTableProcessedTableManager get variantId {
+    final $_column = $_itemColumn<String>('variant_id')!;
+
+    final manager = $$ProductVariantsTableTableManager(
+      $_db,
+      $_db.productVariants,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_variantIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$StockAuditItemsTableFilterComposer
+    extends Composer<_$AppDatabase, $StockAuditItemsTable> {
+  $$StockAuditItemsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get batchId => $composableBuilder(
+    column: $table.batchId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get batchNumber => $composableBuilder(
+    column: $table.batchNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get systemQtyScaled => $composableBuilder(
+    column: $table.systemQtyScaled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get countedQtyScaled => $composableBuilder(
+    column: $table.countedQtyScaled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get varianceQtyScaled => $composableBuilder(
+    column: $table.varianceQtyScaled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get unitCostPaisa => $composableBuilder(
+    column: $table.unitCostPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get varianceCostPaisa => $composableBuilder(
+    column: $table.varianceCostPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$BusinessesTableFilterComposer get businessId {
+    final $$BusinessesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableFilterComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$StockAuditsTableFilterComposer get stockAuditId {
+    final $$StockAuditsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.stockAuditId,
+      referencedTable: $db.stockAudits,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StockAuditsTableFilterComposer(
+            $db: $db,
+            $table: $db.stockAudits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductsTableFilterComposer get productId {
+    final $$ProductsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.productId,
+      referencedTable: $db.products,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductsTableFilterComposer(
+            $db: $db,
+            $table: $db.products,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductVariantsTableFilterComposer get variantId {
+    final $$ProductVariantsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.variantId,
+      referencedTable: $db.productVariants,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductVariantsTableFilterComposer(
+            $db: $db,
+            $table: $db.productVariants,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$StockAuditItemsTableOrderingComposer
+    extends Composer<_$AppDatabase, $StockAuditItemsTable> {
+  $$StockAuditItemsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get batchId => $composableBuilder(
+    column: $table.batchId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get batchNumber => $composableBuilder(
+    column: $table.batchNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get systemQtyScaled => $composableBuilder(
+    column: $table.systemQtyScaled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get countedQtyScaled => $composableBuilder(
+    column: $table.countedQtyScaled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get varianceQtyScaled => $composableBuilder(
+    column: $table.varianceQtyScaled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get unitCostPaisa => $composableBuilder(
+    column: $table.unitCostPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get varianceCostPaisa => $composableBuilder(
+    column: $table.varianceCostPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$BusinessesTableOrderingComposer get businessId {
+    final $$BusinessesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableOrderingComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$StockAuditsTableOrderingComposer get stockAuditId {
+    final $$StockAuditsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.stockAuditId,
+      referencedTable: $db.stockAudits,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StockAuditsTableOrderingComposer(
+            $db: $db,
+            $table: $db.stockAudits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductsTableOrderingComposer get productId {
+    final $$ProductsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.productId,
+      referencedTable: $db.products,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductsTableOrderingComposer(
+            $db: $db,
+            $table: $db.products,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductVariantsTableOrderingComposer get variantId {
+    final $$ProductVariantsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.variantId,
+      referencedTable: $db.productVariants,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductVariantsTableOrderingComposer(
+            $db: $db,
+            $table: $db.productVariants,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$StockAuditItemsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $StockAuditItemsTable> {
+  $$StockAuditItemsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get batchId =>
+      $composableBuilder(column: $table.batchId, builder: (column) => column);
+
+  GeneratedColumn<String> get batchNumber => $composableBuilder(
+    column: $table.batchNumber,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get systemQtyScaled => $composableBuilder(
+    column: $table.systemQtyScaled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get countedQtyScaled => $composableBuilder(
+    column: $table.countedQtyScaled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get varianceQtyScaled => $composableBuilder(
+    column: $table.varianceQtyScaled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get unitCostPaisa => $composableBuilder(
+    column: $table.unitCostPaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get varianceCostPaisa => $composableBuilder(
+    column: $table.varianceCostPaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  $$BusinessesTableAnnotationComposer get businessId {
+    final $$BusinessesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$StockAuditsTableAnnotationComposer get stockAuditId {
+    final $$StockAuditsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.stockAuditId,
+      referencedTable: $db.stockAudits,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StockAuditsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.stockAudits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductsTableAnnotationComposer get productId {
+    final $$ProductsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.productId,
+      referencedTable: $db.products,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.products,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductVariantsTableAnnotationComposer get variantId {
+    final $$ProductVariantsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.variantId,
+      referencedTable: $db.productVariants,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductVariantsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.productVariants,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$StockAuditItemsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $StockAuditItemsTable,
+          StockAuditItem,
+          $$StockAuditItemsTableFilterComposer,
+          $$StockAuditItemsTableOrderingComposer,
+          $$StockAuditItemsTableAnnotationComposer,
+          $$StockAuditItemsTableCreateCompanionBuilder,
+          $$StockAuditItemsTableUpdateCompanionBuilder,
+          (StockAuditItem, $$StockAuditItemsTableReferences),
+          StockAuditItem,
+          PrefetchHooks Function({
+            bool businessId,
+            bool stockAuditId,
+            bool productId,
+            bool variantId,
+          })
+        > {
+  $$StockAuditItemsTableTableManager(
+    _$AppDatabase db,
+    $StockAuditItemsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$StockAuditItemsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$StockAuditItemsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$StockAuditItemsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> businessId = const Value.absent(),
+                Value<String> stockAuditId = const Value.absent(),
+                Value<String> productId = const Value.absent(),
+                Value<String> variantId = const Value.absent(),
+                Value<String?> batchId = const Value.absent(),
+                Value<String?> batchNumber = const Value.absent(),
+                Value<int> systemQtyScaled = const Value.absent(),
+                Value<int> countedQtyScaled = const Value.absent(),
+                Value<int> varianceQtyScaled = const Value.absent(),
+                Value<int> unitCostPaisa = const Value.absent(),
+                Value<int> varianceCostPaisa = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StockAuditItemsCompanion(
+                id: id,
+                businessId: businessId,
+                stockAuditId: stockAuditId,
+                productId: productId,
+                variantId: variantId,
+                batchId: batchId,
+                batchNumber: batchNumber,
+                systemQtyScaled: systemQtyScaled,
+                countedQtyScaled: countedQtyScaled,
+                varianceQtyScaled: varianceQtyScaled,
+                unitCostPaisa: unitCostPaisa,
+                varianceCostPaisa: varianceCostPaisa,
+                notes: notes,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String businessId,
+                required String stockAuditId,
+                required String productId,
+                required String variantId,
+                Value<String?> batchId = const Value.absent(),
+                Value<String?> batchNumber = const Value.absent(),
+                required int systemQtyScaled,
+                required int countedQtyScaled,
+                required int varianceQtyScaled,
+                Value<int> unitCostPaisa = const Value.absent(),
+                Value<int> varianceCostPaisa = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StockAuditItemsCompanion.insert(
+                id: id,
+                businessId: businessId,
+                stockAuditId: stockAuditId,
+                productId: productId,
+                variantId: variantId,
+                batchId: batchId,
+                batchNumber: batchNumber,
+                systemQtyScaled: systemQtyScaled,
+                countedQtyScaled: countedQtyScaled,
+                varianceQtyScaled: varianceQtyScaled,
+                unitCostPaisa: unitCostPaisa,
+                varianceCostPaisa: varianceCostPaisa,
+                notes: notes,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$StockAuditItemsTable, StockAuditItem>(table),
+                  $$StockAuditItemsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({
+                businessId = false,
+                stockAuditId = false,
+                productId = false,
+                variantId = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (businessId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.businessId,
+                            referencedTable: $$StockAuditItemsTableReferences
+                                ._businessIdTable(db),
+                            referencedColumn: $$StockAuditItemsTableReferences
+                                ._businessIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (stockAuditId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.stockAuditId,
+                            referencedTable: $$StockAuditItemsTableReferences
+                                ._stockAuditIdTable(db),
+                            referencedColumn: $$StockAuditItemsTableReferences
+                                ._stockAuditIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (productId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.productId,
+                            referencedTable: $$StockAuditItemsTableReferences
+                                ._productIdTable(db),
+                            referencedColumn: $$StockAuditItemsTableReferences
+                                ._productIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (variantId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.variantId,
+                            referencedTable: $$StockAuditItemsTableReferences
+                                ._variantIdTable(db),
+                            referencedColumn: $$StockAuditItemsTableReferences
+                                ._variantIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$StockAuditItemsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $StockAuditItemsTable,
+      StockAuditItem,
+      $$StockAuditItemsTableFilterComposer,
+      $$StockAuditItemsTableOrderingComposer,
+      $$StockAuditItemsTableAnnotationComposer,
+      $$StockAuditItemsTableCreateCompanionBuilder,
+      $$StockAuditItemsTableUpdateCompanionBuilder,
+      (StockAuditItem, $$StockAuditItemsTableReferences),
+      StockAuditItem,
+      PrefetchHooks Function({
+        bool businessId,
+        bool stockAuditId,
+        bool productId,
+        bool variantId,
+      })
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -54191,4 +73626,24 @@ class $AppDatabaseManager {
       $$SaleReturnItemsTableTableManager(_db, _db.saleReturnItems);
   $$HeldCartsTableTableManager get heldCarts =>
       $$HeldCartsTableTableManager(_db, _db.heldCarts);
+  $$SupplierLedgerEntriesTableTableManager get supplierLedgerEntries =>
+      $$SupplierLedgerEntriesTableTableManager(_db, _db.supplierLedgerEntries);
+  $$PurchasesTableTableManager get purchases =>
+      $$PurchasesTableTableManager(_db, _db.purchases);
+  $$PurchaseItemsTableTableManager get purchaseItems =>
+      $$PurchaseItemsTableTableManager(_db, _db.purchaseItems);
+  $$PurchasePaymentsTableTableManager get purchasePayments =>
+      $$PurchasePaymentsTableTableManager(_db, _db.purchasePayments);
+  $$PurchaseReturnsTableTableManager get purchaseReturns =>
+      $$PurchaseReturnsTableTableManager(_db, _db.purchaseReturns);
+  $$PurchaseReturnItemsTableTableManager get purchaseReturnItems =>
+      $$PurchaseReturnItemsTableTableManager(_db, _db.purchaseReturnItems);
+  $$ExpenseCategoriesTableTableManager get expenseCategories =>
+      $$ExpenseCategoriesTableTableManager(_db, _db.expenseCategories);
+  $$ExpensesTableTableManager get expenses =>
+      $$ExpensesTableTableManager(_db, _db.expenses);
+  $$StockAuditsTableTableManager get stockAudits =>
+      $$StockAuditsTableTableManager(_db, _db.stockAudits);
+  $$StockAuditItemsTableTableManager get stockAuditItems =>
+      $$StockAuditItemsTableTableManager(_db, _db.stockAuditItems);
 }

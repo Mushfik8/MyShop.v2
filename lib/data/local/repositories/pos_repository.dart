@@ -4,6 +4,7 @@ import 'package:drift/drift.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/domain/catalog_inventory_models.dart';
+import '../../../core/domain/finance_models.dart';
 import '../../../core/domain/pos_models.dart';
 import '../../../core/domain/rbac_permissions.dart';
 import '../../../core/domain/tenancy_models.dart';
@@ -411,6 +412,119 @@ class PosRepository {
               ..limit(limit))
             .get();
     return rows.map(_mapLedgerEntry).toList();
+  }
+
+  /// Records a manual debit (`deltaPaisa > 0`, increases customer due) or
+  /// credit/write-off (`deltaPaisa < 0`, decreases customer due) with audit trail.
+  Future<CustomerLedgerEntryEntity> adjustCustomerLedger({
+    required AuthenticatedStaffSession session,
+    required String customerId,
+    required int deltaPaisa,
+    required String reason,
+    required String idempotencyKey,
+  }) async {
+    session.requirePermission(HishabPermission.customerLedgerAdjust);
+    if (deltaPaisa == 0) {
+      throw const ValidationDomainException('Adjustment amount cannot be zero');
+    }
+    final cleanReason = _trimToNull(reason);
+    if (cleanReason == null) {
+      throw const ValidationDomainException(
+        'Reason is required for customer ledger adjustment',
+      );
+    }
+    final cleanIdemp = _trimToNull(idempotencyKey);
+    if (cleanIdemp == null) {
+      throw const ValidationDomainException('Idempotency key is required');
+    }
+    final nowMs = _clockUtcMs();
+
+    return _runSerialized(() async {
+      late String entryId;
+      await _db.transaction(() async {
+        final existingIdemp =
+            await (_db.select(_db.customerLedgerEntries)..where(
+                  (e) =>
+                      e.businessId.equals(session.business.id) &
+                      e.idempotencyKey.equals(cleanIdemp),
+                ))
+                .getSingleOrNull();
+        if (existingIdemp != null) {
+          entryId = existingIdemp.id;
+          return;
+        }
+
+        final cust =
+            await (_db.select(_db.customers)..where(
+                  (c) =>
+                      c.businessId.equals(session.business.id) &
+                      c.id.equals(customerId) &
+                      c.deletedAt.isNull(),
+                ))
+                .getSingleOrNull();
+        if (cust == null) {
+          throw const ValidationDomainException('Customer not found');
+        }
+
+        final newBalance = cust.currentBalancePaisa + deltaPaisa;
+        await (_db.update(
+          _db.customers,
+        )..where((c) => c.id.equals(customerId))).write(
+          CustomersCompanion(
+            currentBalancePaisa: Value(newBalance),
+            updatedAt: Value(nowMs),
+          ),
+        );
+
+        entryId = _nextId();
+        await _db
+            .into(_db.customerLedgerEntries)
+            .insert(
+              CustomerLedgerEntriesCompanion.insert(
+                id: entryId,
+                businessId: session.business.id,
+                storeId: Value(session.activeStore.id),
+                customerId: customerId,
+                entryType: CustomerLedgerEntryType.manualAdjustment.code,
+                amountPaisa: deltaPaisa,
+                balanceAfterPaisa: newBalance,
+                referenceType: const Value('manual_adjustment'),
+                notes: Value(cleanReason),
+                actorUserId: session.staffUser.id,
+                idempotencyKey: Value(cleanIdemp),
+                createdAt: nowMs,
+              ),
+            );
+
+        await _ledgerWriter.appendAuditAndOutboxTx(
+          businessId: session.business.id,
+          storeId: session.activeStore.id,
+          deviceId: session.device.id,
+          actorUserId: session.staffUser.id,
+          actionCode: 'CUSTOMER_LEDGER_ADJUSTED',
+          entityType: 'customer_ledger',
+          entityId: entryId,
+          beforeMap: <String, Object?>{
+            'customer_id': customerId,
+            'balance_paisa': cust.currentBalancePaisa,
+          },
+          afterMap: <String, Object?>{
+            'customer_id': customerId,
+            'delta_paisa': deltaPaisa,
+            'balance_after_paisa': newBalance,
+          },
+          reason: cleanReason,
+          outboxOpType: 'CUSTOMER_LEDGER_ADJUSTMENT',
+          outboxIdempotencyKey: cleanIdemp,
+          nowMs: nowMs,
+        );
+      });
+
+      final row = await (_db.select(
+        _db.customerLedgerEntries,
+      )..where((e) => e.id.equals(entryId))).getSingle();
+      return _mapLedgerEntry(row);
+    });
   }
 
   // ---------------------------------------------------------------------------
@@ -903,15 +1017,23 @@ class PosRepository {
 
   Future<List<CashShiftEntity>> listCashShifts({
     required AuthenticatedStaffSession session,
+    String? storeId,
     int limit = 30,
   }) async {
+    final targetStoreId = storeId ?? session.activeStore.id;
+    if (!session.canAccessStore(targetStoreId)) {
+      throw const PermissionDeniedException(
+        HishabPermission.storeManage,
+        'Staff user cannot view shifts for this store',
+      );
+    }
     final canViewAll = session.hasPermission(HishabPermission.posShiftViewAll);
     final rows =
         await (_db.select(_db.cashShifts)
               ..where((s) {
                 var pred =
                     s.businessId.equals(session.business.id) &
-                    s.storeId.equals(session.activeStore.id);
+                    s.storeId.equals(targetStoreId);
                 if (!canViewAll) {
                   pred = pred & s.openedByUserId.equals(session.staffUser.id);
                 }
@@ -1344,10 +1466,10 @@ class PosRepository {
                 lineUnitCostPaisa = costPaisa;
               }
 
-              cogsTotalPaisa +=
-                  ((baseQtyNeeded * lineUnitCostPaisa) +
-                      (ScaledQty.scale ~/ 2)) ~/
-                  ScaledQty.scale;
+              cogsTotalPaisa += DecimalMoneyMath.lineValuePaisa(
+                qtyScaled: baseQtyNeeded,
+                unitAmountPaisa: lineUnitCostPaisa,
+              );
             } else {
               lineUnitCostPaisa = variant.purchasePricePaisa;
             }
@@ -1647,7 +1769,9 @@ class PosRepository {
                 shiftId: Value(sale.shiftId),
                 returnNumber: returnNumber,
                 returnType: SaleReturnType.voidSale.code,
-                subtotalRefundPaisa: sale.subtotalPaisa - sale.discountPaisa,
+                subtotalRefundPaisa: sale.taxInclusive
+                    ? (sale.subtotalPaisa - sale.discountPaisa - sale.taxPaisa)
+                    : (sale.subtotalPaisa - sale.discountPaisa),
                 taxRefundPaisa: sale.taxPaisa,
                 totalRefundPaisa: sale.paidPaisa,
                 refundMethod: sale.paidPaisa > 0 ? input.refundMethod : 'none',
@@ -2705,6 +2829,14 @@ class PosRepository {
             ),
           );
     } else {
+      final restoredAvgCost = unitCostPaisa > 0 && baseQtyToRestore > 0
+          ? DecimalMoneyMath.movingWeightedAvgCostPaisa(
+              existingQtyScaled: existingBal.onHandQtyScaled,
+              existingAvgCostPaisa: existingBal.avgCostPaisa,
+              intakeQtyScaled: baseQtyToRestore,
+              intakeUnitCostPaisa: unitCostPaisa,
+            )
+          : existingBal.avgCostPaisa;
       await (_db.update(
         _db.inventoryBalances,
       )..where((b) => b.id.equals(existingBal.id))).write(
@@ -2715,6 +2847,7 @@ class PosRepository {
           allocatedOfflineQtyScaled: Value(
             existingBal.allocatedOfflineQtyScaled + allocRestored,
           ),
+          avgCostPaisa: Value(restoredAvgCost),
           version: Value(existingBal.version + 1),
           updatedAt: Value(nowMs),
         ),

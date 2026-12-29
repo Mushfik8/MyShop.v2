@@ -1,3 +1,4 @@
+import 'finance_models.dart';
 import 'value_objects.dart';
 
 /// Retail vertical presets tailored for Bangladesh shops.
@@ -128,6 +129,7 @@ enum StockMovementType {
   transferIn('transfer_in', 'Transfer In'),
   transferOut('transfer_out', 'Transfer Out'),
   purchaseIn('purchase_in', 'Purchase Intake'),
+  purchaseReturnOut('purchase_return_out', 'Purchase Return'),
   saleOut('sale_out', 'Sale Deduction'),
   saleReturnIn('sale_return_in', 'Sale Return'),
   saleVoidIn('sale_void_in', 'Sale Void Reversal'),
@@ -155,6 +157,7 @@ enum StockAdjustmentReason {
   expired('expired', 'Expired Stock Write-Off', false, true),
   theftLoss('theft_loss', 'Theft / Shrinkage Loss', false, true),
   transfer('transfer', 'Inter-Store Stock Transfer', true, true),
+  stockAudit('stock_audit', 'Physical Stock Audit / Count', true, true),
   bulkImport('bulk_import', 'Spreadsheet Import', true, false),
   other('other', 'Other Authorized Reason', true, true);
 
@@ -649,27 +652,11 @@ abstract final class UnitConversionCalculator {
   }
 
   static int parseQtyToScaled(String raw) {
-    final normalized = raw.trim();
-    if (normalized.isEmpty) {
-      throw const FormatException('Quantity cannot be empty');
-    }
-    final parsed = double.tryParse(normalized);
-    if (parsed == null || parsed.isNaN || parsed.isInfinite) {
-      throw FormatException('Invalid quantity "$raw"');
-    }
-    return ScaledQty.fromDouble(parsed).scaled;
+    return DecimalMoneyMath.parseDecimalToScaledQty(raw, allowNegative: true);
   }
 
   static int parseMoneyToPaisa(String raw) {
-    final normalized = raw.trim();
-    if (normalized.isEmpty) {
-      return 0;
-    }
-    final parsed = double.tryParse(normalized);
-    if (parsed == null || parsed.isNaN || parsed.isInfinite || parsed < 0) {
-      throw FormatException('Invalid price "$raw"');
-    }
-    return MoneyPaisa.fromBdt(parsed).paisa;
+    return DecimalMoneyMath.parseDecimalToPaisa(raw);
   }
 }
 

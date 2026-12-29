@@ -50,7 +50,12 @@ final List<_NavItemSpec> _allNavItems = <_NavItemSpec>[
     icon: LucideIcons.users,
     labelBuilder: (l10n) => l10n.navParties,
     isVisibleFor: (s) =>
-        s == null || s.hasPermission(HishabPermission.customerViewCreate),
+        s == null ||
+        s.hasPermission(HishabPermission.customerViewCreate) ||
+        s.hasPermission(HishabPermission.supplierManage) ||
+        s.hasPermission(HishabPermission.purchaseViewCreate) ||
+        s.hasPermission(HishabPermission.expenseCreate) ||
+        s.hasPermission(HishabPermission.expenseManage),
   ),
   _NavItemSpec(
     branchIndex: 4,

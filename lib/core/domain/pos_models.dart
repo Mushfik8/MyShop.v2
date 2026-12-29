@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'catalog_inventory_models.dart';
+import 'finance_models.dart';
 import 'tenancy_models.dart';
 import 'value_objects.dart';
 
@@ -492,9 +493,10 @@ class CartLineDraft {
     factorToBaseScaled: unitMultiplierScaled,
   );
 
-  int get grossAmountPaisa =>
-      ((qtyScaled * unitPricePaisa) + (ScaledQty.scale ~/ 2)) ~/
-      ScaledQty.scale;
+  int get grossAmountPaisa => DecimalMoneyMath.lineValuePaisa(
+    qtyScaled: qtyScaled,
+    unitAmountPaisa: unitPricePaisa,
+  );
 
   int computeLineDiscountPaisa() {
     final gross = grossAmountPaisa;
@@ -503,7 +505,10 @@ class CartLineDraft {
     }
     final computed = switch (discountKind) {
       DiscountKind.fixedPaisa => discountValue,
-      DiscountKind.percentBps => ((gross * discountValue) + 5000) ~/ 10000,
+      DiscountKind.percentBps => DecimalMoneyMath.applyRateBps(
+        basePaisa: gross,
+        rateBps: discountValue,
+      ),
     };
     return computed > gross ? gross : computed;
   }
@@ -514,9 +519,15 @@ class CartLineDraft {
       return 0;
     }
     if (taxInclusive) {
-      return ((taxable * taxRateBps) / (10000 + taxRateBps)).round();
+      return DecimalMoneyMath.divideRoundHalfUp(
+        BigInt.from(taxable) * BigInt.from(taxRateBps),
+        BigInt.from(10000 + taxRateBps),
+      );
     }
-    return ((taxable * taxRateBps) + 5000) ~/ 10000;
+    return DecimalMoneyMath.applyRateBps(
+      basePaisa: taxable,
+      rateBps: taxRateBps,
+    );
   }
 
   int computeLineTotalPaisa({required bool taxInclusive}) {
@@ -762,8 +773,10 @@ abstract final class PosPricingCalculator {
     if (afterLineDiscountsTotal > 0 && cartDiscountValue > 0) {
       cartDiscount = switch (cartDiscountKind) {
         DiscountKind.fixedPaisa => cartDiscountValue,
-        DiscountKind.percentBps =>
-          ((afterLineDiscountsTotal * cartDiscountValue) + 5000) ~/ 10000,
+        DiscountKind.percentBps => DecimalMoneyMath.applyRateBps(
+          basePaisa: afterLineDiscountsTotal,
+          rateBps: cartDiscountValue,
+        ),
       };
       if (cartDiscount > afterLineDiscountsTotal) {
         cartDiscount = afterLineDiscountsTotal;
@@ -775,26 +788,17 @@ abstract final class PosPricingCalculator {
 
     // Distribute cart discount proportionally per line before line tax calc so
     // tax and line totals reconcile down to the single paisa.
-    var allocatedCartDisc = 0;
+    final cartDiscShares = DecimalMoneyMath.allocateProportionally(
+      totalAmountPaisa: cartDiscount,
+      weights: lineAfterDiscounts,
+    );
     final lineTaxes = <int>[];
     final lineTotals = <int>[];
     var totalTax = 0;
 
     for (var i = 0; i < lines.length; i++) {
       final line = lines[i];
-      final lineNetBeforeCartDisc = lineAfterDiscounts[i];
-      final int lineCartDiscShare;
-      if (cartDiscount == 0 || afterLineDiscountsTotal <= 0) {
-        lineCartDiscShare = 0;
-      } else if (i == lines.length - 1) {
-        lineCartDiscShare = cartDiscount - allocatedCartDisc;
-      } else {
-        lineCartDiscShare =
-            (cartDiscount * lineNetBeforeCartDisc) ~/ afterLineDiscountsTotal;
-        allocatedCartDisc += lineCartDiscShare;
-      }
-
-      final lineTaxable = lineNetBeforeCartDisc - lineCartDiscShare;
+      final lineTaxable = lineAfterDiscounts[i] - cartDiscShares[i];
       final effectiveTaxBps = line.taxRateBps > 0
           ? line.taxRateBps
           : cartTaxRateBps;
@@ -802,10 +806,15 @@ abstract final class PosPricingCalculator {
       if (lineTaxable <= 0 || effectiveTaxBps <= 0) {
         taxPaisa = 0;
       } else if (taxInclusive) {
-        taxPaisa = ((lineTaxable * effectiveTaxBps) / (10000 + effectiveTaxBps))
-            .round();
+        taxPaisa = DecimalMoneyMath.divideRoundHalfUp(
+          BigInt.from(lineTaxable) * BigInt.from(effectiveTaxBps),
+          BigInt.from(10000 + effectiveTaxBps),
+        );
       } else {
-        taxPaisa = ((lineTaxable * effectiveTaxBps) + 5000) ~/ 10000;
+        taxPaisa = DecimalMoneyMath.applyRateBps(
+          basePaisa: lineTaxable,
+          rateBps: effectiveTaxBps,
+        );
       }
       totalTax += taxPaisa;
       lineTaxes.add(taxPaisa);
@@ -819,9 +828,10 @@ abstract final class PosPricingCalculator {
         roundingPaisa;
 
     final totalDiscount = lineDiscountTotal + cartDiscount;
-    final effectiveDiscountBps = grossSubtotal <= 0
-        ? 0
-        : ((totalDiscount * 10000) / grossSubtotal).round();
+    final effectiveDiscountBps = DecimalMoneyMath.ratioBps(
+      numeratorPaisa: totalDiscount,
+      denominatorPaisa: grossSubtotal,
+    );
 
     return PosPricingBreakdown(
       grossSubtotalPaisa: grossSubtotal,

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/local/database/app_database.dart';
 import '../../data/local/repositories/catalog_inventory_repository.dart';
+import '../../data/local/repositories/finance_purchasing_repository.dart';
 import '../../data/local/repositories/ledger_audit_outbox_writer.dart';
 import '../../data/local/repositories/pos_repository.dart';
 import '../../data/local/repositories/tenancy_auth_repository.dart';
@@ -68,3 +69,12 @@ final posRepositoryProvider = FutureProvider<PosRepository>((ref) async {
 final receiptPdfServiceProvider = Provider<ReceiptPdfService>(
   (ref) => ReceiptPdfService(),
 );
+
+final financePurchasingRepositoryProvider =
+    FutureProvider<FinancePurchasingRepository>((ref) async {
+      final db = await ref.watch(appDatabaseProvider.future);
+      return FinancePurchasingRepository(
+        db: db,
+        ledgerWriter: LedgerAuditOutboxWriter(db: db),
+      );
+    });
