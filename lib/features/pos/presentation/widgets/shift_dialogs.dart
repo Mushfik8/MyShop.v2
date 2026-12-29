@@ -181,42 +181,78 @@ Future<CashShiftEntity?> showOpenShiftDialog({
   required WidgetRef ref,
   required AuthenticatedStaffSession session,
 }) {
-  final curr = RegionalCurrency.fromCode(session.business.currencyCode);
-  final floatCtrl = TextEditingController(text: '0');
-  final noteCtrl = TextEditingController();
   return showHishabAdaptiveSheetOrDialog<CashShiftEntity>(
     context: context,
     title: 'Open Cash Shift',
     subtitle: 'Store: ${session.activeStore.name}',
     desktopMaxWidth: 420,
-    bodyBuilder: (modalCtx) => _AsyncActionSheetBody(
-      modalCtx: modalCtx,
+    bodyBuilder: (modalCtx) =>
+        _OpenShiftBody(modalCtx: modalCtx, ref: ref, session: session),
+  );
+}
+
+class _OpenShiftBody extends StatefulWidget {
+  const _OpenShiftBody({
+    required this.modalCtx,
+    required this.ref,
+    required this.session,
+  });
+
+  final BuildContext modalCtx;
+  final WidgetRef ref;
+  final AuthenticatedStaffSession session;
+
+  @override
+  State<_OpenShiftBody> createState() => _OpenShiftBodyState();
+}
+
+class _OpenShiftBodyState extends State<_OpenShiftBody> {
+  final _floatCtrl = TextEditingController(text: '0');
+  final _noteCtrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _floatCtrl.dispose();
+    _noteCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final curr = RegionalCurrency.fromCode(
+      widget.session.business.currencyCode,
+    );
+    return _AsyncActionSheetBody(
+      modalCtx: widget.modalCtx,
       confirmLabel: 'Open Shift',
       child: Column(
         children: [
           HishabCurrencyField(
             label: 'Opening Cash Float (${curr.symbol})',
-            controller: floatCtrl,
+            controller: _floatCtrl,
           ),
           const SizedBox(height: HishabSpacing.sm),
           HishabTextField(
             label: 'Opening Note (Optional)',
-            controller: noteCtrl,
+            controller: _noteCtrl,
           ),
         ],
       ),
       onExecute: () async {
-        final repo = await ref.read(posRepositoryProvider.future);
+        final repo = await resolveWidgetProviderFuture(
+          widget.ref,
+          posRepositoryProvider,
+        );
         return repo.openCashShift(
-          session: session,
+          session: widget.session,
           openingCashPaisa: UnitConversionCalculator.parseMoneyToPaisa(
-            floatCtrl.text,
+            _floatCtrl.text,
           ),
-          notes: noteCtrl.text,
+          notes: _noteCtrl.text,
         );
       },
-    ),
-  );
+    );
+  }
 }
 
 Future<CashShiftEntity?> showCloseShiftDialog({
@@ -226,45 +262,88 @@ Future<CashShiftEntity?> showCloseShiftDialog({
   required CashShiftEntity shift,
 }) {
   final curr = RegionalCurrency.fromCode(session.business.currencyCode);
-  final countedCtrl = TextEditingController(
-    text: (shift.expectedCashPaisa / 100.0).toStringAsFixed(2),
-  );
-  final noteCtrl = TextEditingController();
   return showHishabAdaptiveSheetOrDialog<CashShiftEntity>(
     context: context,
     title: 'Close Cash Shift',
     subtitle:
         'Expected Drawer Cash: ${curr.symbol}${(shift.expectedCashPaisa / 100.0).toStringAsFixed(2)}',
     desktopMaxWidth: 440,
-    bodyBuilder: (modalCtx) => _AsyncActionSheetBody(
+    bodyBuilder: (modalCtx) => _CloseShiftBody(
       modalCtx: modalCtx,
+      ref: ref,
+      session: session,
+      shift: shift,
+    ),
+  );
+}
+
+class _CloseShiftBody extends StatefulWidget {
+  const _CloseShiftBody({
+    required this.modalCtx,
+    required this.ref,
+    required this.session,
+    required this.shift,
+  });
+
+  final BuildContext modalCtx;
+  final WidgetRef ref;
+  final AuthenticatedStaffSession session;
+  final CashShiftEntity shift;
+
+  @override
+  State<_CloseShiftBody> createState() => _CloseShiftBodyState();
+}
+
+class _CloseShiftBodyState extends State<_CloseShiftBody> {
+  late final TextEditingController _countedCtrl = TextEditingController(
+    text: (widget.shift.expectedCashPaisa / 100.0).toStringAsFixed(2),
+  );
+  final _noteCtrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _countedCtrl.dispose();
+    _noteCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final curr = RegionalCurrency.fromCode(
+      widget.session.business.currencyCode,
+    );
+    return _AsyncActionSheetBody(
+      modalCtx: widget.modalCtx,
       confirmLabel: 'Close & Reconcile Shift',
       child: Column(
         children: [
           HishabCurrencyField(
             label: 'Counted Physical Cash (${curr.symbol})',
-            controller: countedCtrl,
+            controller: _countedCtrl,
           ),
           const SizedBox(height: HishabSpacing.sm),
           HishabTextField(
             label: 'Closing Note / Variance Explanation',
-            controller: noteCtrl,
+            controller: _noteCtrl,
           ),
         ],
       ),
       onExecute: () async {
-        final repo = await ref.read(posRepositoryProvider.future);
+        final repo = await resolveWidgetProviderFuture(
+          widget.ref,
+          posRepositoryProvider,
+        );
         return repo.closeCashShift(
-          session: session,
-          shiftId: shift.id,
+          session: widget.session,
+          shiftId: widget.shift.id,
           countedCashPaisa: UnitConversionCalculator.parseMoneyToPaisa(
-            countedCtrl.text,
+            _countedCtrl.text,
           ),
-          notes: noteCtrl.text,
+          notes: _noteCtrl.text,
         );
       },
-    ),
-  );
+    );
+  }
 }
 
 Future<CashShiftEntity?> showDrawerMovementDialog({
@@ -274,46 +353,93 @@ Future<CashShiftEntity?> showDrawerMovementDialog({
   required CashShiftEntity shift,
   required CashDrawerMovementType type,
 }) {
-  final curr = RegionalCurrency.fromCode(session.business.currencyCode);
-  final amtCtrl = TextEditingController();
-  final reasonCtrl = TextEditingController();
   return showHishabAdaptiveSheetOrDialog<CashShiftEntity>(
     context: context,
     title: type == CashDrawerMovementType.payIn
         ? 'Cash Drawer Pay-In'
         : 'Cash Drawer Pay-Out',
     desktopMaxWidth: 420,
-    bodyBuilder: (modalCtx) => _AsyncActionSheetBody(
+    bodyBuilder: (modalCtx) => _DrawerMovementBody(
       modalCtx: modalCtx,
+      ref: ref,
+      session: session,
+      shift: shift,
+      type: type,
+    ),
+  );
+}
+
+class _DrawerMovementBody extends StatefulWidget {
+  const _DrawerMovementBody({
+    required this.modalCtx,
+    required this.ref,
+    required this.session,
+    required this.shift,
+    required this.type,
+  });
+
+  final BuildContext modalCtx;
+  final WidgetRef ref;
+  final AuthenticatedStaffSession session;
+  final CashShiftEntity shift;
+  final CashDrawerMovementType type;
+
+  @override
+  State<_DrawerMovementBody> createState() => _DrawerMovementBodyState();
+}
+
+class _DrawerMovementBodyState extends State<_DrawerMovementBody> {
+  final _amtCtrl = TextEditingController();
+  final _reasonCtrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _amtCtrl.dispose();
+    _reasonCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final curr = RegionalCurrency.fromCode(
+      widget.session.business.currencyCode,
+    );
+    return _AsyncActionSheetBody(
+      modalCtx: widget.modalCtx,
       confirmLabel: 'Record Movement',
       child: Column(
         children: [
           HishabCurrencyField(
             label: 'Amount (${curr.symbol})',
-            controller: amtCtrl,
+            controller: _amtCtrl,
           ),
           const SizedBox(height: HishabSpacing.sm),
           HishabTextField(
             label: 'Reason (Required)',
-            hintText: type == CashDrawerMovementType.payIn
+            hintText: widget.type == CashDrawerMovementType.payIn
                 ? 'e.g. Change float added'
                 : 'e.g. Petty tea/cleaning drop',
-            controller: reasonCtrl,
+            controller: _reasonCtrl,
           ),
         ],
       ),
       onExecute: () async {
-        final repo = await ref.read(posRepositoryProvider.future);
+        final repo = await resolveWidgetProviderFuture(
+          widget.ref,
+          posRepositoryProvider,
+        );
         return repo.recordCashDrawerMovement(
-          session: session,
-          shiftId: shift.id,
-          type: type,
-          amountPaisa: UnitConversionCalculator.parseMoneyToPaisa(amtCtrl.text),
-          reason: reasonCtrl.text,
+          session: widget.session,
+          shiftId: widget.shift.id,
+          type: widget.type,
+          amountPaisa: UnitConversionCalculator.parseMoneyToPaisa(
+            _amtCtrl.text,
+          ),
+          reason: _reasonCtrl.text,
         );
       },
-    ),
-  );
+    );
+  }
 }
 
 class _AsyncActionSheetBody<T> extends StatefulWidget {

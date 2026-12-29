@@ -69,7 +69,10 @@ class _SupervisorOverrideFormBodyState
       _errorMsg = null;
     });
     try {
-      final repo = await widget.ref.read(tenancyAuthRepositoryProvider.future);
+      final repo = await resolveWidgetProviderFuture(
+        widget.ref,
+        tenancyAuthRepositoryProvider,
+      );
       final supervisor = await repo.verifySupervisorOverride(
         currentSession: widget.currentSession,
         supervisorUsername: _userCtrl.text,

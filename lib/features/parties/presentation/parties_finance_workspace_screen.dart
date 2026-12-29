@@ -30,7 +30,9 @@ enum _PartiesFinanceTab {
 }
 
 class PartiesFinanceWorkspaceScreen extends ConsumerStatefulWidget {
-  const PartiesFinanceWorkspaceScreen({super.key});
+  const PartiesFinanceWorkspaceScreen({super.key, this.initialTabKey});
+
+  final String? initialTabKey;
 
   @override
   ConsumerState<PartiesFinanceWorkspaceScreen> createState() =>
@@ -62,6 +64,33 @@ class _PartiesFinanceWorkspaceScreenState
   List<ExpenseCategoryEntity> _expenseCategories = const [];
   List<ExpenseEntity> _expenses = const [];
   List<PaymentHistoryEntry> _paymentHistory = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    _activeTab =
+        _tabFromKey(widget.initialTabKey) ?? _PartiesFinanceTab.customers;
+  }
+
+  @override
+  void didUpdateWidget(covariant PartiesFinanceWorkspaceScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.initialTabKey != widget.initialTabKey) {
+      final target = _tabFromKey(widget.initialTabKey);
+      if (target != null) _activeTab = target;
+    }
+  }
+
+  _PartiesFinanceTab? _tabFromKey(String? key) {
+    return switch (key?.toLowerCase()) {
+      'customers' => _PartiesFinanceTab.customers,
+      'suppliers' => _PartiesFinanceTab.suppliers,
+      'purchases' => _PartiesFinanceTab.purchases,
+      'expenses' => _PartiesFinanceTab.expenses,
+      'payments' => _PartiesFinanceTab.payments,
+      _ => null,
+    };
+  }
 
   @override
   void didChangeDependencies() {
@@ -335,133 +364,162 @@ class _PartiesFinanceWorkspaceScreenState
     final curr = RegionalCurrency.fromCode(session.business.currencyCode);
     final colors = context.hishabColors;
 
-    return Padding(
-      padding: const EdgeInsets.all(HishabSpacing.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Wrap(
-            spacing: HishabSpacing.sm,
-            runSpacing: HishabSpacing.sm,
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Parties, Purchasing & Ledger',
-                    style: HishabTypography.pageTitle,
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    session.hasPermission(HishabPermission.supplierManage)
-                        ? 'Customers, Suppliers, Purchase GRN, Operating Expenses & Payment History'
-                        : 'Customer Accounts, Due Collection & Payment Ledger',
-                    style: HishabTypography.captionMeta.copyWith(
-                      color: colors.textMuted,
-                    ),
-                  ),
-                ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final isCompact = constraints.maxWidth < 700;
+        final tabChips = <Widget>[
+          for (final tab in permittedTabs)
+            ChoiceChip(
+              avatar: Icon(
+                tab.icon,
+                size: 16,
+                color: effectiveTab == tab ? colors.primary : colors.textMuted,
               ),
+              label: Text(tab.label),
+              selected: effectiveTab == tab,
+              onSelected: (_) => setState(() => _activeTab = tab),
+            ),
+        ];
+
+        return Padding(
+          padding: EdgeInsets.all(
+            isCompact ? HishabSpacing.sm : HishabSpacing.md,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
               Wrap(
-                spacing: HishabSpacing.xs,
+                spacing: HishabSpacing.sm,
                 runSpacing: HishabSpacing.xs,
+                alignment: WrapAlignment.spaceBetween,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  SizedBox(
-                    width: 200,
-                    child: HishabDropdownField<String?>(
-                      label: 'Store Scope',
-                      value: _storeFilterId,
-                      items: [
-                        const DropdownMenuItem<String?>(
-                          value: null,
-                          child: Text('All Accessible Stores'),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Parties, Purchasing & Ledger',
+                        style: HishabTypography.pageTitle,
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        session.hasPermission(HishabPermission.supplierManage)
+                            ? 'Customers, Suppliers, Purchase GRN, Operating Expenses & Payment History'
+                            : 'Customer Accounts, Due Collection & Payment Ledger',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: HishabTypography.captionMeta.copyWith(
+                          color: colors.textMuted,
                         ),
-                        ...session.accessibleStores.map(
-                          (s) => DropdownMenuItem<String?>(
-                            value: s.id,
-                            child: Text(s.name),
-                          ),
-                        ),
-                      ],
-                      onChanged: (v) {
-                        setState(() => _storeFilterId = v);
-                        _loadAll();
-                      },
-                    ),
+                      ),
+                    ],
                   ),
-                  HishabSecondaryButton(
-                    label: 'Refresh',
-                    icon: LucideIcons.refreshCw,
-                    compact: true,
-                    onPressed: _loadAll,
+                  Wrap(
+                    spacing: HishabSpacing.xs,
+                    runSpacing: HishabSpacing.xs,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      SizedBox(
+                        width: isCompact ? 170 : 200,
+                        child: HishabDropdownField<String?>(
+                          label: 'Store Scope',
+                          value: _storeFilterId,
+                          items: [
+                            const DropdownMenuItem<String?>(
+                              value: null,
+                              child: Text(
+                                'All Accessible Stores',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            ...session.accessibleStores.map(
+                              (s) => DropdownMenuItem<String?>(
+                                value: s.id,
+                                child: Text(
+                                  s.name,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ),
+                          ],
+                          onChanged: (v) {
+                            setState(() => _storeFilterId = v);
+                            _loadAll();
+                          },
+                        ),
+                      ),
+                      HishabSecondaryButton(
+                        label: 'Refresh',
+                        icon: LucideIcons.refreshCw,
+                        compact: true,
+                        onPressed: _loadAll,
+                      ),
+                    ],
                   ),
                 ],
               ),
-            ],
-          ),
-          const SizedBox(height: HishabSpacing.sm),
-          Wrap(
-            spacing: HishabSpacing.xs,
-            runSpacing: HishabSpacing.xs,
-            children: [
-              for (final tab in permittedTabs)
-                ChoiceChip(
-                  avatar: Icon(
-                    tab.icon,
-                    size: 16,
-                    color: effectiveTab == tab
-                        ? colors.primary
-                        : colors.textMuted,
+              SizedBox(height: isCompact ? HishabSpacing.xs : HishabSpacing.sm),
+              if (isCompact)
+                SizedBox(
+                  height: 44,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: tabChips.length,
+                    separatorBuilder: (_, _) =>
+                        const SizedBox(width: HishabSpacing.xs),
+                    itemBuilder: (_, idx) => tabChips[idx],
                   ),
-                  label: Text(tab.label),
-                  selected: effectiveTab == tab,
-                  onSelected: (_) => setState(() => _activeTab = tab),
+                )
+              else
+                Wrap(
+                  spacing: HishabSpacing.xs,
+                  runSpacing: HishabSpacing.xs,
+                  children: tabChips,
                 ),
+              SizedBox(height: isCompact ? HishabSpacing.sm : HishabSpacing.md),
+              if (_error != null) ...[
+                HishabErrorState(
+                  title: 'Unable to load financial data',
+                  message: _error!,
+                  retryLabel: 'Retry',
+                  onRetry: _loadAll,
+                ),
+                const SizedBox(height: HishabSpacing.md),
+              ],
+              Expanded(
+                child: _loading
+                    ? const HishabLoadingState(
+                        message: 'Loading local ledger records...',
+                      )
+                    : switch (effectiveTab) {
+                        _PartiesFinanceTab.customers => _buildCustomersTab(
+                          session,
+                          curr,
+                        ),
+                        _PartiesFinanceTab.suppliers => _buildSuppliersTab(
+                          session,
+                          curr,
+                        ),
+                        _PartiesFinanceTab.purchases => _buildPurchasesTab(
+                          session,
+                          curr,
+                        ),
+                        _PartiesFinanceTab.expenses => _buildExpensesTab(
+                          session,
+                          curr,
+                        ),
+                        _PartiesFinanceTab.payments => _buildPaymentHistoryTab(
+                          session,
+                          curr,
+                        ),
+                      },
+              ),
             ],
           ),
-          const SizedBox(height: HishabSpacing.md),
-          if (_error != null) ...[
-            HishabErrorState(
-              title: 'Unable to load financial data',
-              message: _error!,
-              retryLabel: 'Retry',
-              onRetry: _loadAll,
-            ),
-            const SizedBox(height: HishabSpacing.md),
-          ],
-          Expanded(
-            child: _loading
-                ? const HishabLoadingState(
-                    message: 'Loading local ledger records...',
-                  )
-                : switch (effectiveTab) {
-                    _PartiesFinanceTab.customers => _buildCustomersTab(
-                      session,
-                      curr,
-                    ),
-                    _PartiesFinanceTab.suppliers => _buildSuppliersTab(
-                      session,
-                      curr,
-                    ),
-                    _PartiesFinanceTab.purchases => _buildPurchasesTab(
-                      session,
-                      curr,
-                    ),
-                    _PartiesFinanceTab.expenses => _buildExpensesTab(
-                      session,
-                      curr,
-                    ),
-                    _PartiesFinanceTab.payments => _buildPaymentHistoryTab(
-                      session,
-                      curr,
-                    ),
-                  },
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 

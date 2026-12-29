@@ -150,13 +150,8 @@ void main() {
 
       expect(find.byType(NavigationBar), findsOneWidget);
       expect(find.byType(NavigationRail), findsNothing);
-      expect(
-        find.text(
-          'PHASE 2 TENANCY ACTIVE · SALES & INVENTORY KPIs ARE MOCK PREVIEW',
-        ),
-        findsOneWidget,
-      );
-      expect(find.text('৳85,240'), findsOneWidget);
+      expect(find.textContaining('Owner Dashboard'), findsOneWidget);
+      expect(find.text('Net Sales (Ex-Tax)'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
       await _captureViewportScreenshot(
@@ -232,7 +227,8 @@ void main() {
 
       expect(find.byType(NavigationRail), findsOneWidget);
       expect(find.byType(NavigationBar), findsNothing);
-      expect(find.text('DHN-20261229-0084'), findsOneWidget);
+      expect(find.textContaining('Owner Dashboard'), findsOneWidget);
+      expect(find.text('No sales recorded yet'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
       await _captureViewportScreenshot(tester, key, '03_tablet_800x1280.png');
@@ -277,7 +273,7 @@ void main() {
       );
 
       expect(find.text('HishabFlow'), findsOneWidget);
-      expect(find.text('৳85,240'), findsOneWidget);
+      expect(find.textContaining('Owner Dashboard'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
       await _captureViewportScreenshot(
@@ -310,7 +306,7 @@ void main() {
 
       await tester.tap(find.text('Try Again'));
       await tester.pumpAndSettle();
-      expect(find.text('৳85,240'), findsOneWidget);
+      expect(find.textContaining('Owner Dashboard'), findsOneWidget);
 
       await tester.tap(find.text('Validate Product Form'));
       await tester.pumpAndSettle();

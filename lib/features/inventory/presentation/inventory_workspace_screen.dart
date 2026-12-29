@@ -187,42 +187,54 @@ class _InventoryWorkspaceScreenState
     if (session == null) {
       return;
     }
-    final repo = await ref.read(catalogInventoryRepositoryProvider.future);
-    final result = await repo.lookupByBarcode(
-      session: session,
-      barcode: event.barcode,
-      storeId: _filterStoreId ?? session.activeStore.id,
-    );
+    final BarcodeLookupResult? result;
+    try {
+      final repo = await resolveWidgetProviderFuture(
+        ref,
+        catalogInventoryRepositoryProvider,
+      );
+      result = await repo.lookupByBarcode(
+        session: session,
+        barcode: event.barcode,
+        storeId: _filterStoreId ?? session.activeStore.id,
+      );
+    } on Object catch (e) {
+      if (mounted) {
+        showHishabSnackBar(context, message: '$e', isError: true);
+      }
+      return;
+    }
 
     if (!mounted) {
       return;
     }
 
     if (result != null) {
-      final symbol = result.product.baseUnit?.symbol ?? 'pcs';
+      final matched = result;
+      final symbol = matched.product.baseUnit?.symbol ?? 'pcs';
       final action = await showHishabAdaptiveSheetOrDialog<String>(
         context: context,
-        title: result.product.name,
+        title: matched.product.name,
         subtitle:
-            'Matched ${result.matchedBarcode.symbology.displayName}: ${result.matchedBarcode.barcodeValue} (${event.source.name})',
+            'Matched ${matched.matchedBarcode.symbology.displayName}: ${matched.matchedBarcode.barcodeValue} (${event.source.name})',
         bodyBuilder: (ctx) => Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'SKU: ${result.variant.sku} · Variant: ${result.variant.variantName}',
+              'SKU: ${matched.variant.sku} · Variant: ${matched.variant.variantName}',
               style: HishabTypography.bodyStrong,
             ),
             const SizedBox(height: HishabSpacing.xs),
             Text(
-              'Store On-Hand: ${UnitConversionCalculator.formatScaledQty(result.storeOnHandScaled)} $symbol · '
-              'Selling Price: ${RegionalCurrency.fromCode(session.business.currencyCode).symbol}${MoneyPaisa(result.variant.sellingPricePaisa).asBdt.toStringAsFixed(2)}',
+              'Store On-Hand: ${UnitConversionCalculator.formatScaledQty(matched.storeOnHandScaled)} $symbol · '
+              'Selling Price: ${RegionalCurrency.fromCode(session.business.currencyCode).symbol}${MoneyPaisa(matched.variant.sellingPricePaisa).asBdt.toStringAsFixed(2)}',
               style: HishabTypography.bodyCompact,
             ),
-            if (result.batches.isNotEmpty) ...[
+            if (matched.batches.isNotEmpty) ...[
               const SizedBox(height: HishabSpacing.xs),
               Text(
-                'Active Batches: ${result.batches.map((b) => '${b.batchNumber} (${UnitConversionCalculator.formatScaledQty(b.onHandQtyScaled)})').join(', ')}',
+                'Active Batches: ${matched.batches.map((b) => '${b.batchNumber} (${UnitConversionCalculator.formatScaledQty(b.onHandQtyScaled)})').join(', ')}',
                 style: HishabTypography.captionMeta,
               ),
             ],
@@ -237,7 +249,7 @@ class _InventoryWorkspaceScreenState
                   onPressed: () => Navigator.of(ctx).pop(),
                 ),
                 if (session.hasPermission(HishabPermission.inventoryAdjust) &&
-                    result.product.trackInventory)
+                    matched.product.trackInventory)
                   HishabSecondaryButton(
                     label: 'Adjust Stock',
                     onPressed: () => Navigator.of(ctx).pop('adjust'),
@@ -257,9 +269,9 @@ class _InventoryWorkspaceScreenState
         return;
       }
       if (action == 'edit') {
-        await _openProductEditor(session, existing: result.product);
+        await _openProductEditor(session, existing: matched.product);
       } else if (action == 'adjust') {
-        await _openStockAdjustment(session, result.product);
+        await _openStockAdjustment(session, matched.product);
       }
       return;
     }
@@ -348,19 +360,28 @@ class _InventoryWorkspaceScreenState
     if (targetProduct == null || !mounted) {
       return;
     }
-    final repo = await ref.read(catalogInventoryRepositoryProvider.future);
-    await repo.addBarcodeAlias(
-      session: session,
-      variantId: targetProduct.primaryVariant.id,
-      barcodeValue: event.barcode,
-      symbology: event.symbology,
-    );
-    if (mounted) {
-      showHishabSnackBar(
-        context,
-        message: 'Linked "${event.barcode}" to ${targetProduct.name}.',
+    try {
+      final repo = await resolveWidgetProviderFuture(
+        ref,
+        catalogInventoryRepositoryProvider,
       );
-      await _loadAll();
+      await repo.addBarcodeAlias(
+        session: session,
+        variantId: targetProduct.primaryVariant.id,
+        barcodeValue: event.barcode,
+        symbology: event.symbology,
+      );
+      if (mounted) {
+        showHishabSnackBar(
+          context,
+          message: 'Linked "${event.barcode}" to ${targetProduct.name}.',
+        );
+        await _loadAll();
+      }
+    } on Object catch (e) {
+      if (mounted) {
+        showHishabSnackBar(context, message: '$e', isError: true);
+      }
     }
   }
 

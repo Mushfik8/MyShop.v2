@@ -1253,6 +1253,12 @@ class TenancyAuthRepository {
     required OfflineStockMode mode,
   }) async {
     session.requirePermission(HishabPermission.storeManage);
+    if (!session.canAccessStore(storeId)) {
+      throw const PermissionDeniedException(
+        HishabPermission.storeManage,
+        'Staff is not assigned to manage this store',
+      );
+    }
     final nowMs = _clockUtcMs();
 
     final current =
@@ -1287,6 +1293,117 @@ class TenancyAuthRepository {
         nowMs: nowMs,
       );
     });
+  }
+
+  Future<StoreEntity> updateStore({
+    required AuthenticatedStaffSession session,
+    required String storeId,
+    required String name,
+    required String code,
+    String? address,
+    String? phone,
+    OfflineStockMode? offlineStockMode,
+    bool? isActive,
+  }) async {
+    session.requirePermission(HishabPermission.storeManage);
+    if (!session.canAccessStore(storeId)) {
+      throw const PermissionDeniedException(
+        HishabPermission.storeManage,
+        'Staff is not assigned to manage this store',
+      );
+    }
+    final cleanName = name.trim();
+    final normalizedCode = code.trim().toUpperCase();
+    if (cleanName.isEmpty || normalizedCode.isEmpty) {
+      throw const ValidationDomainException('Store name and code are required');
+    }
+
+    final existing =
+        await (_db.select(_db.stores)..where(
+              (s) =>
+                  s.id.equals(storeId) &
+                  s.businessId.equals(session.business.id) &
+                  s.deletedAt.isNull(),
+            ))
+            .getSingleOrNull();
+    if (existing == null) {
+      throw const ValidationDomainException('Store not found');
+    }
+
+    final allStores =
+        await (_db.select(_db.stores)..where(
+              (s) =>
+                  s.businessId.equals(session.business.id) &
+                  s.deletedAt.isNull(),
+            ))
+            .get();
+    if (allStores.any((s) => s.id != storeId && s.code == normalizedCode)) {
+      throw ValidationDomainException(
+        'Store code "$normalizedCode" already exists',
+      );
+    }
+
+    final nextActive = isActive ?? existing.isActive;
+    if (!nextActive && existing.isDefault) {
+      throw const ValidationDomainException(
+        'Default flagship store cannot be deactivated',
+      );
+    }
+    if (!nextActive &&
+        allStores.where((s) => s.id != storeId && s.isActive).isEmpty) {
+      throw const ValidationDomainException(
+        'At least one active store is required',
+      );
+    }
+
+    final nextMode =
+        (offlineStockMode ??
+                OfflineStockMode.fromCode(existing.offlineStockMode))
+            .code;
+    final nowMs = _clockUtcMs();
+
+    await _db.transaction(() async {
+      await (_db.update(_db.stores)..where((s) => s.id.equals(storeId))).write(
+        StoresCompanion(
+          name: Value(cleanName),
+          code: Value(normalizedCode),
+          address: Value(_trimToNull(address)),
+          phone: Value(_trimToNull(phone)),
+          offlineStockMode: Value(nextMode),
+          isActive: Value(nextActive),
+          updatedAt: Value(nowMs),
+        ),
+      );
+
+      await _appendAuditAndOutboxTx(
+        businessId: session.business.id,
+        storeId: storeId,
+        deviceId: session.device.id,
+        actorUserId: session.staffUser.id,
+        actionCode: 'STORE_UPDATED',
+        entityType: 'store',
+        entityId: storeId,
+        beforeMap: <String, Object?>{
+          'name': existing.name,
+          'code': existing.code,
+          'offline_stock_mode': existing.offlineStockMode,
+          'is_active': existing.isActive,
+        },
+        afterMap: <String, Object?>{
+          'name': cleanName,
+          'code': normalizedCode,
+          'offline_stock_mode': nextMode,
+          'is_active': nextActive,
+        },
+        outboxOpType: 'UPSERT_STORE',
+        nowMs: nowMs,
+      );
+    });
+
+    final updated = await (_db.select(
+      _db.stores,
+    )..where((s) => s.id.equals(storeId))).getSingle();
+    return _mapStore(updated);
   }
 
   Future<BusinessEntity> updateBusinessProfile({
@@ -1379,7 +1496,10 @@ class TenancyAuthRepository {
               ..where((d) => d.businessId.equals(session.business.id))
               ..orderBy([(d) => OrderingTerm.asc(d.createdAt)]))
             .get();
-    return rows.map(_mapDevice).toList();
+    return rows
+        .where((d) => session.canAccessStore(d.storeId))
+        .map(_mapDevice)
+        .toList();
   }
 
   Future<DeviceEntity> registerOrUpdateDevice({
@@ -1408,6 +1528,13 @@ class TenancyAuthRepository {
     }
 
     final targetStoreId = storeId ?? existing.storeId;
+    if (!session.canAccessStore(existing.storeId) ||
+        !session.canAccessStore(targetStoreId)) {
+      throw const PermissionDeniedException(
+        HishabPermission.storeManage,
+        'Staff cannot update devices on unassigned stores',
+      );
+    }
     final storeExists =
         await (_db.select(_db.stores)..where(
               (s) =>
@@ -1483,6 +1610,12 @@ class TenancyAuthRepository {
     if (target == null) {
       throw const ValidationDomainException(
         'Device not found in this business',
+      );
+    }
+    if (!session.canAccessStore(target.storeId)) {
+      throw const PermissionDeniedException(
+        HishabPermission.storeManage,
+        'Staff cannot revoke devices on unassigned stores',
       );
     }
 
@@ -2006,6 +2139,224 @@ class TenancyAuthRepository {
       _db.staffUsers,
     )..where((u) => u.id.equals(userId))).getSingle();
     return _mapStaffUser(created, effectiveStores);
+  }
+
+  Future<StaffUserEntity> updateStaffUser({
+    required AuthenticatedStaffSession session,
+    required String staffUserId,
+    String? fullName,
+    String? phone,
+    String? email,
+    String? roleId,
+    List<String>? storeIds,
+    bool? canAccessAllStores,
+    bool? isActive,
+    String? newPassword,
+    String? newPin,
+    bool clearPinLockout = false,
+  }) async {
+    session.requirePermission(HishabPermission.staffManage);
+    final targetUser =
+        await (_db.select(_db.staffUsers)..where(
+              (u) =>
+                  u.id.equals(staffUserId) &
+                  u.businessId.equals(session.business.id) &
+                  u.deletedAt.isNull(),
+            ))
+            .getSingleOrNull();
+    if (targetUser == null) {
+      throw const ValidationDomainException('Staff user not found');
+    }
+
+    final currentRole = await (_db.select(
+      _db.roles,
+    )..where((r) => r.id.equals(targetUser.roleId))).getSingle();
+
+    if (currentRole.code == SystemRoleCode.owner.code &&
+        session.role.systemRole != SystemRoleCode.owner) {
+      throw const PermissionDeniedException(
+        HishabPermission.businessOwnershipTransfer,
+        'Only Business Owner can modify an Owner account',
+      );
+    }
+
+    late Role nextRole;
+    if (roleId != null && roleId != targetUser.roleId) {
+      nextRole =
+          await (_db.select(_db.roles)..where(
+                (r) =>
+                    r.id.equals(roleId) &
+                    r.businessId.equals(session.business.id) &
+                    r.deletedAt.isNull(),
+              ))
+              .getSingle();
+      if ((nextRole.code == SystemRoleCode.owner.code ||
+              nextRole.code == SystemRoleCode.admin.code) &&
+          session.role.systemRole != SystemRoleCode.owner) {
+        throw const PermissionDeniedException(
+          HishabPermission.businessOwnershipTransfer,
+          'Only Business Owner can assign Owner or Admin roles',
+        );
+      }
+      if (currentRole.code == SystemRoleCode.owner.code &&
+          nextRole.code != SystemRoleCode.owner.code) {
+        throw const PermissionDeniedException(
+          HishabPermission.businessOwnershipTransfer,
+          'Use Business Ownership Transfer to reassign the Owner role',
+        );
+      }
+    } else {
+      nextRole = currentRole;
+    }
+
+    final nextActive = isActive ?? targetUser.isActive;
+    if (!nextActive && targetUser.id == session.staffUser.id) {
+      throw const ValidationDomainException(
+        'Cannot deactivate your currently signed-in account',
+      );
+    }
+    if (!nextActive && currentRole.code == SystemRoleCode.owner.code) {
+      throw const ValidationDomainException(
+        'Business Owner account cannot be deactivated',
+      );
+    }
+
+    String? nextPassHash;
+    if (newPassword != null && newPassword.trim().isNotEmpty) {
+      if (newPassword.trim().length < 6) {
+        throw const ValidationDomainException(
+          'Password must be at least 6 characters',
+        );
+      }
+      nextPassHash = await _passwordHasher.hashSecret(newPassword.trim());
+    }
+
+    String? nextPinHash;
+    if (newPin != null && newPin.trim().isNotEmpty) {
+      if (!RegExp(r'^\d{4,6}$').hasMatch(newPin.trim())) {
+        throw const ValidationDomainException('PIN must be 4 to 6 digits');
+      }
+      nextPinHash = await _passwordHasher.hashSecret(
+        newPin.trim(),
+        iterations: 60000,
+      );
+    }
+
+    final existingAssignRows = await (_db.select(
+      _db.staffStoreAssignments,
+    )..where((a) => a.staffUserId.equals(targetUser.id))).get();
+    final existingStores = existingAssignRows.map((a) => a.storeId).toList();
+    final effectiveStores = storeIds == null
+        ? existingStores
+        : (storeIds.isEmpty ? <String>[session.activeStore.id] : storeIds);
+
+    for (final sId in effectiveStores) {
+      if (!session.canAccessStore(sId)) {
+        throw PermissionDeniedException(
+          HishabPermission.storeManage,
+          'Cannot assign store $sId outside your accessible scope',
+        );
+      }
+    }
+
+    final nextAllStores = canAccessAllStores ?? targetUser.canAccessAllStores;
+    if (nextAllStores &&
+        session.role.systemRole != SystemRoleCode.owner &&
+        session.role.systemRole != SystemRoleCode.admin) {
+      throw const PermissionDeniedException(
+        HishabPermission.storeManage,
+        'Only Owner/Admin can grant unrestricted all-store access',
+      );
+    }
+
+    final nextName = (fullName ?? targetUser.fullName).trim();
+    if (nextName.isEmpty) {
+      throw const ValidationDomainException('Full name cannot be empty');
+    }
+
+    final nowMs = _clockUtcMs();
+    await _db.transaction(() async {
+      await (_db.update(
+        _db.staffUsers,
+      )..where((u) => u.id.equals(targetUser.id))).write(
+        StaffUsersCompanion(
+          fullName: Value(nextName),
+          phone: phone != null
+              ? Value(_trimToNull(phone))
+              : const Value.absent(),
+          email: email != null
+              ? Value(_trimToNull(email))
+              : const Value.absent(),
+          roleId: Value(nextRole.id),
+          canAccessAllStores: Value(nextAllStores),
+          isActive: Value(nextActive),
+          passwordHash: nextPassHash != null
+              ? Value(nextPassHash)
+              : const Value.absent(),
+          pinHash: nextPinHash != null
+              ? Value(nextPinHash)
+              : const Value.absent(),
+          pinFailedAttempts: clearPinLockout
+              ? const Value(0)
+              : const Value.absent(),
+          pinLockedUntil: clearPinLockout
+              ? const Value(null)
+              : const Value.absent(),
+          updatedAt: Value(nowMs),
+        ),
+      );
+
+      if (storeIds != null) {
+        await (_db.delete(
+          _db.staffStoreAssignments,
+        )..where((a) => a.staffUserId.equals(targetUser.id))).go();
+        for (final sId in effectiveStores.toSet()) {
+          await _db
+              .into(_db.staffStoreAssignments)
+              .insert(
+                StaffStoreAssignmentsCompanion.insert(
+                  id: _nextId(),
+                  businessId: session.business.id,
+                  staffUserId: targetUser.id,
+                  storeId: sId,
+                ),
+              );
+        }
+      }
+
+      await _appendAuditAndOutboxTx(
+        businessId: session.business.id,
+        storeId: session.activeStore.id,
+        deviceId: session.device.id,
+        actorUserId: session.staffUser.id,
+        actionCode: 'STAFF_USER_UPDATED',
+        entityType: 'staff_user',
+        entityId: targetUser.id,
+        beforeMap: <String, Object?>{
+          'full_name': targetUser.fullName,
+          'role_code': currentRole.code,
+          'is_active': targetUser.isActive,
+          'can_access_all_stores': targetUser.canAccessAllStores,
+          'stores': existingStores,
+        },
+        afterMap: <String, Object?>{
+          'full_name': nextName,
+          'role_code': nextRole.code,
+          'is_active': nextActive,
+          'can_access_all_stores': nextAllStores,
+          'stores': effectiveStores,
+          'password_reset': nextPassHash != null,
+          'pin_reset': nextPinHash != null,
+        },
+        outboxOpType: 'UPSERT_STAFF_USER',
+        nowMs: nowMs,
+      );
+    });
+
+    final updated = await (_db.select(
+      _db.staffUsers,
+    )..where((u) => u.id.equals(targetUser.id))).getSingle();
+    return _mapStaffUser(updated, effectiveStores);
   }
 
   Future<void> transferBusinessOwnership({

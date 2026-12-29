@@ -147,8 +147,8 @@ void main() {
         final initial = await container.read(
           dashboardControllerProvider.future,
         );
-        expect(initial.storeId, MockStoreId.dhanmondi);
-        expect(initial.todaySalesBdt, 85240.00);
+        expect(initial.salesCount, 0);
+        expect(initial.recentSales, isEmpty);
 
         container
             .read(dashboardFilterProvider.notifier)
@@ -156,7 +156,7 @@ void main() {
         final emptyData = await container.read(
           dashboardControllerProvider.future,
         );
-        expect(emptyData.recentTransactions, isEmpty);
+        expect(emptyData.recentSales, isEmpty);
 
         container
             .read(dashboardFilterProvider.notifier)

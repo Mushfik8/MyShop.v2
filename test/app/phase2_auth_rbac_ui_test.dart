@@ -88,7 +88,8 @@ void main() {
 
       // Authenticated Owner lands on Dashboard with real tenancy summary
       expect(find.textContaining('Shapla Retail'), findsWidgets);
-      expect(find.text('৳85,240'), findsOneWidget);
+      expect(find.textContaining('Owner Dashboard'), findsOneWidget);
+      expect(find.text('Gross Profit'), findsOneWidget);
 
       // Open Settings -> Staff & Roles -> Create Cashier with PIN
       await tester.tap(find.text('Settings'));
@@ -173,7 +174,9 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.text('৳85,240'), findsNothing);
+      expect(find.text('Gross Profit'), findsNothing);
+      expect(find.textContaining('Owner Dashboard'), findsNothing);
+      expect(find.textContaining('Cashier Counter Interface'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

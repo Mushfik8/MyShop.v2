@@ -36,6 +36,27 @@ class FinancePurchasingRepository {
     return trimmed.isEmpty ? null : trimmed;
   }
 
+  List<String>? _resolveScopedStoreIds(
+    AuthenticatedStaffSession session,
+    String? requestedStoreId,
+  ) {
+    if (requestedStoreId != null) {
+      if (!session.canAccessStore(requestedStoreId)) {
+        throw PermissionDeniedException(
+          HishabPermission.storeManage,
+          'User "${session.staffUser.username}" does not have access to store $requestedStoreId',
+        );
+      }
+      return <String>[requestedStoreId];
+    }
+    if (session.staffUser.canAccessAllStores ||
+        session.role.systemRole == SystemRoleCode.owner ||
+        session.role.systemRole == SystemRoleCode.admin) {
+      return null;
+    }
+    return session.accessibleStores.map((s) => s.id).toList();
+  }
+
   Future<T> _runSerialized<T>(Future<T> Function() action) async {
     final prev = _writeTail;
     final gate = Completer<void>();
@@ -1081,6 +1102,12 @@ class FinancePurchasingRepository {
         if (pur == null) {
           throw const ValidationDomainException('Purchase invoice not found');
         }
+        if (!session.canAccessStore(pur.storeId)) {
+          throw const PermissionDeniedException(
+            HishabPermission.purchaseViewCreate,
+            'Staff does not have access to this store purchase',
+          );
+        }
         final sup = await (_db.select(
           _db.productSuppliers,
         )..where((s) => s.id.equals(pur.supplierId))).getSingle();
@@ -1406,6 +1433,12 @@ class FinancePurchasingRepository {
             ))
             .getSingleOrNull();
     if (row == null) return null;
+    if (!session.canAccessStore(row.storeId)) {
+      throw const PermissionDeniedException(
+        HishabPermission.purchaseViewCreate,
+        'Staff does not have access to this store purchase',
+      );
+    }
     return _hydratePurchase(row);
   }
 
@@ -1416,11 +1449,14 @@ class FinancePurchasingRepository {
     int limit = 100,
   }) async {
     session.requirePermission(HishabPermission.purchaseViewCreate);
+    final allowedStoreIds = _resolveScopedStoreIds(session, storeId);
     final rows =
         await (_db.select(_db.purchases)
               ..where((p) {
                 var pred = p.businessId.equals(session.business.id);
-                if (storeId != null) pred = pred & p.storeId.equals(storeId);
+                if (allowedStoreIds != null) {
+                  pred = pred & p.storeId.isIn(allowedStoreIds);
+                }
                 if (supplierId != null) {
                   pred = pred & p.supplierId.equals(supplierId);
                 }
@@ -1442,11 +1478,14 @@ class FinancePurchasingRepository {
     int limit = 100,
   }) async {
     session.requirePermission(HishabPermission.purchaseViewCreate);
+    final allowedStoreIds = _resolveScopedStoreIds(session, storeId);
     final rows =
         await (_db.select(_db.purchaseReturns)
               ..where((r) {
                 var pred = r.businessId.equals(session.business.id);
-                if (storeId != null) pred = pred & r.storeId.equals(storeId);
+                if (allowedStoreIds != null) {
+                  pred = pred & r.storeId.isIn(allowedStoreIds);
+                }
                 return pred;
               })
               ..orderBy([(r) => OrderingTerm.desc(r.createdAt)])
@@ -1622,6 +1661,12 @@ class FinancePurchasingRepository {
     }
 
     final targetStoreId = storeId ?? session.activeStore.id;
+    if (!session.canAccessStore(targetStoreId)) {
+      throw const PermissionDeniedException(
+        HishabPermission.expenseCreate,
+        'Staff does not have access to record expense for this store',
+      );
+    }
     final nowMs = incurredAtMs ?? _clockUtcMs();
 
     return _runSerialized(() async {
@@ -1750,6 +1795,12 @@ class FinancePurchasingRepository {
         if (exp == null) {
           throw const ValidationDomainException('Expense not found');
         }
+        if (!session.canAccessStore(exp.storeId)) {
+          throw const PermissionDeniedException(
+            HishabPermission.expenseManage,
+            'Staff does not have access to reverse expense for this store',
+          );
+        }
         if (exp.isReversed) {
           throw const SaleStateException('Expense is already reversed');
         }
@@ -1816,11 +1867,14 @@ class FinancePurchasingRepository {
         'Role is not permitted to view business expenses',
       );
     }
+    final allowedStoreIds = _resolveScopedStoreIds(session, storeId);
     final rows =
         await (_db.select(_db.expenses)
               ..where((e) {
                 var pred = e.businessId.equals(session.business.id);
-                if (storeId != null) pred = pred & e.storeId.equals(storeId);
+                if (allowedStoreIds != null) {
+                  pred = pred & e.storeId.isIn(allowedStoreIds);
+                }
                 if (!includeReversed) pred = pred & e.isReversed.equals(false);
                 return pred;
               })
@@ -2105,12 +2159,15 @@ class FinancePurchasingRepository {
     int limit = 50,
   }) async {
     session.requirePermission(HishabPermission.inventoryViewStock);
+    final allowedStoreIds = _resolveScopedStoreIds(session, storeId);
     final canViewCost = session.hasPermission(HishabPermission.catalogViewCost);
     final rows =
         await (_db.select(_db.stockAudits)
               ..where((a) {
                 var pred = a.businessId.equals(session.business.id);
-                if (storeId != null) pred = pred & a.storeId.equals(storeId);
+                if (allowedStoreIds != null) {
+                  pred = pred & a.storeId.isIn(allowedStoreIds);
+                }
                 return pred;
               })
               ..orderBy([(a) => OrderingTerm.desc(a.createdAt)])
@@ -2198,8 +2255,12 @@ class FinancePurchasingRepository {
     PaymentHistoryCategory? categoryFilter,
     int limit = 200,
   }) async {
-    final canViewSales =
+    final allowedStoreIds = _resolveScopedStoreIds(session, storeId);
+    final canFullSalesOps =
         session.hasPermission(HishabPermission.reportSalesOperational) ||
+        session.hasPermission(HishabPermission.reportProfitMargin);
+    final canViewSales =
+        canFullSalesOps ||
         session.hasPermission(HishabPermission.posSaleCreate);
     final canViewCustDue = session.hasPermission(
       HishabPermission.customerDueCollect,
@@ -2222,7 +2283,12 @@ class FinancePurchasingRepository {
                 var pred =
                     s.businessId.equals(session.business.id) &
                     s.syncState.equals(SaleSyncState.rejected.code).not();
-                if (storeId != null) pred = pred & s.storeId.equals(storeId);
+                if (allowedStoreIds != null) {
+                  pred = pred & s.storeId.isIn(allowedStoreIds);
+                }
+                if (!canFullSalesOps) {
+                  pred = pred & s.cashierUserId.equals(session.staffUser.id);
+                }
                 return pred;
               }))
               .get();
@@ -2262,7 +2328,12 @@ class FinancePurchasingRepository {
         final returns =
             await (_db.select(_db.saleReturns)..where((r) {
                   var pred = r.businessId.equals(session.business.id);
-                  if (storeId != null) pred = pred & r.storeId.equals(storeId);
+                  if (allowedStoreIds != null) {
+                    pred = pred & r.storeId.isIn(allowedStoreIds);
+                  }
+                  if (!canFullSalesOps) {
+                    pred = pred & r.cashierUserId.equals(session.staffUser.id);
+                  }
                   return pred;
                 }))
                 .get();
@@ -2307,7 +2378,12 @@ class FinancePurchasingRepository {
                 var pred =
                     e.businessId.equals(session.business.id) &
                     e.entryType.equals(CustomerLedgerEntryType.duePayment.code);
-                if (storeId != null) pred = pred & e.storeId.equals(storeId);
+                if (allowedStoreIds != null) {
+                  pred = pred & e.storeId.isIn(allowedStoreIds);
+                }
+                if (!canFullSalesOps) {
+                  pred = pred & e.actorUserId.equals(session.staffUser.id);
+                }
                 return pred;
               }))
               .get();
@@ -2343,7 +2419,9 @@ class FinancePurchasingRepository {
         for (final p
             in await (_db.select(_db.purchases)..where((p) {
                   var pred = p.businessId.equals(session.business.id);
-                  if (storeId != null) pred = pred & p.storeId.equals(storeId);
+                  if (allowedStoreIds != null) {
+                    pred = pred & p.storeId.isIn(allowedStoreIds);
+                  }
                   return pred;
                 }))
                 .get())
@@ -2360,7 +2438,9 @@ class FinancePurchasingRepository {
                       e.entryType.equals(
                         SupplierLedgerEntryType.supplierPayment.code,
                       );
-                  if (storeId != null) pred = pred & e.storeId.equals(storeId);
+                  if (allowedStoreIds != null) {
+                    pred = pred & e.storeId.isIn(allowedStoreIds);
+                  }
                   return pred;
                 }))
                 .get();
@@ -2400,7 +2480,9 @@ class FinancePurchasingRepository {
         final prRows =
             await (_db.select(_db.purchaseReturns)..where((r) {
                   var pred = r.businessId.equals(session.business.id);
-                  if (storeId != null) pred = pred & r.storeId.equals(storeId);
+                  if (allowedStoreIds != null) {
+                    pred = pred & r.storeId.isIn(allowedStoreIds);
+                  }
                   return pred;
                 }))
                 .get();
@@ -2438,7 +2520,9 @@ class FinancePurchasingRepository {
                 var pred =
                     e.businessId.equals(session.business.id) &
                     e.isReversed.equals(false);
-                if (storeId != null) pred = pred & e.storeId.equals(storeId);
+                if (allowedStoreIds != null) {
+                  pred = pred & e.storeId.isIn(allowedStoreIds);
+                }
                 return pred;
               }))
               .get();
@@ -2486,6 +2570,12 @@ class FinancePurchasingRepository {
             .getSingleOrNull();
     if (shiftRow == null) {
       throw const ValidationDomainException('Cash shift not found');
+    }
+    if (!session.canAccessStore(shiftRow.storeId)) {
+      throw const PermissionDeniedException(
+        HishabPermission.storeManage,
+        'Staff user does not have access to this store shift',
+      );
     }
     if (shiftRow.openedByUserId != session.staffUser.id &&
         !session.hasPermission(HishabPermission.posShiftViewAll)) {
@@ -2619,6 +2709,7 @@ class FinancePurchasingRepository {
   }) async {
     session.requirePermission(HishabPermission.reportProfitMargin);
     session.requirePermission(HishabPermission.catalogViewCost);
+    final allowedStoreIds = _resolveScopedStoreIds(session, storeId);
 
     final startMs = fromMs ?? 0;
     final endMs = toMs ?? 9223372036854775807;
@@ -2631,7 +2722,9 @@ class FinancePurchasingRepository {
                   s.soldAt.isBiggerOrEqualValue(startMs) &
                   s.soldAt.isSmallerOrEqualValue(endMs) &
                   s.syncState.equals(SaleSyncState.rejected.code).not();
-              if (storeId != null) pred = pred & s.storeId.equals(storeId);
+              if (allowedStoreIds != null) {
+                pred = pred & s.storeId.isIn(allowedStoreIds);
+              }
               return pred;
             }))
             .get();
@@ -2677,7 +2770,9 @@ class FinancePurchasingRepository {
                   r.businessId.equals(session.business.id) &
                   r.createdAt.isBiggerOrEqualValue(startMs) &
                   r.createdAt.isSmallerOrEqualValue(endMs);
-              if (storeId != null) pred = pred & r.storeId.equals(storeId);
+              if (allowedStoreIds != null) {
+                pred = pred & r.storeId.isIn(allowedStoreIds);
+              }
               return pred;
             }))
             .get();
@@ -2723,7 +2818,9 @@ class FinancePurchasingRepository {
                   e.isReversed.equals(false) &
                   e.incurredAt.isBiggerOrEqualValue(startMs) &
                   e.incurredAt.isSmallerOrEqualValue(endMs);
-              if (storeId != null) pred = pred & e.storeId.equals(storeId);
+              if (allowedStoreIds != null) {
+                pred = pred & e.storeId.isIn(allowedStoreIds);
+              }
               return pred;
             }))
             .get();
@@ -2752,7 +2849,9 @@ class FinancePurchasingRepository {
                   m.businessId.equals(session.business.id) &
                   m.createdAt.isBiggerOrEqualValue(startMs) &
                   m.createdAt.isSmallerOrEqualValue(endMs);
-              if (storeId != null) pred = pred & m.storeId.equals(storeId);
+              if (allowedStoreIds != null) {
+                pred = pred & m.storeId.isIn(allowedStoreIds);
+              }
               return pred;
             }))
             .get();
@@ -2793,7 +2892,9 @@ class FinancePurchasingRepository {
                   p.businessId.equals(session.business.id) &
                   p.purchasedAt.isBiggerOrEqualValue(startMs) &
                   p.purchasedAt.isSmallerOrEqualValue(endMs);
-              if (storeId != null) pred = pred & p.storeId.equals(storeId);
+              if (allowedStoreIds != null) {
+                pred = pred & p.storeId.isIn(allowedStoreIds);
+              }
               return pred;
             }))
             .get();
@@ -2827,7 +2928,9 @@ class FinancePurchasingRepository {
     final bals =
         await (_db.select(_db.inventoryBalances)..where((b) {
               var pred = b.businessId.equals(session.business.id);
-              if (storeId != null) pred = pred & b.storeId.equals(storeId);
+              if (allowedStoreIds != null) {
+                pred = pred & b.storeId.isIn(allowedStoreIds);
+              }
               return pred;
             }))
             .get();

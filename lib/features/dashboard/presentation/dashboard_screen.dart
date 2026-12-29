@@ -1,17 +1,18 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/design_system/design_system.dart';
 import '../../../core/domain/licensing_models.dart';
-import '../../../core/domain/rbac_permissions.dart';
 import '../../../core/domain/tenancy_models.dart';
+import '../../../core/domain/value_objects.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/responsive/hishab_breakpoints.dart';
 import '../../../core/state/app_session_provider.dart';
+import '../../../data/local/repositories/reporting_analytics_repository.dart';
 import '../domain/dashboard_mock_models.dart';
 import 'dashboard_controller.dart';
+import 'widgets/role_dashboard_views.dart';
 
 class DashboardScreen extends ConsumerStatefulWidget {
   const DashboardScreen({super.key});
@@ -27,52 +28,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
   void dispose() {
     _searchController.dispose();
     super.dispose();
-  }
-
-  String _formatBdt(double amount) {
-    final formatted = NumberFormat('#,##0.##', 'en_US').format(amount);
-    return '৳$formatted';
-  }
-
-  String _methodLabel(AppLocalizations l10n, String key) {
-    return switch (key) {
-      'cash' => l10n.paymentCash,
-      'bkash' => l10n.paymentBkash,
-      'card' => l10n.paymentCard,
-      'due' => l10n.paymentDue,
-      _ => key,
-    };
-  }
-
-  String _categoryLabel(AppLocalizations l10n, String key) {
-    return switch (key) {
-      'pharmacy' => l10n.categoryPharmacy,
-      'grocery' => l10n.categoryGrocery,
-      'electronics' => l10n.categoryElectronics,
-      'clothing' => l10n.categoryClothing,
-      _ => key,
-    };
-  }
-
-  Widget _syncStatusBadge(AppLocalizations l10n, MockSyncBadgeKind kind) {
-    return switch (kind) {
-      MockSyncBadgeKind.localOnly => HishabStatusBadge(
-        label: l10n.statusLocalOnly,
-        tone: HishabStatusTone.neutral,
-      ),
-      MockSyncBadgeKind.pendingSync => HishabStatusBadge(
-        label: l10n.statusPendingSync,
-        tone: HishabStatusTone.warning,
-      ),
-      MockSyncBadgeKind.confirmed => HishabStatusBadge(
-        label: l10n.statusConfirmed,
-        tone: HishabStatusTone.success,
-      ),
-      MockSyncBadgeKind.conflict => HishabStatusBadge(
-        label: l10n.statusConflict,
-        tone: HishabStatusTone.error,
-      ),
-    };
   }
 
   Future<void> _openFoundationFormCheck(BuildContext context) async {
@@ -116,9 +71,12 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     final dashboardAsync = ref.watch(dashboardControllerProvider);
     final tier = HishabBreakpoints.tierOf(context);
     final pad = HishabBreakpoints.pagePadding(tier);
-    final canViewBusinessFinancials =
-        session == null ||
-        session.hasPermission(HishabPermission.reportProfitMargin);
+    final curr = session == null
+        ? RegionalCurrency.bdt
+        : RegionalCurrency.fromCode(session.business.currencyCode);
+    final hasWideScope =
+        session != null &&
+        ReportingAnalyticsRepository.hasBusinessWideStoreScope(session);
 
     return Align(
       alignment: Alignment.topCenter,
@@ -139,16 +97,22 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                 ),
                 const SizedBox(height: HishabSpacing.md),
               ],
-              HishabDemoBanner(
-                title: l10n.prototypeBannerTitle,
-                subtitle: l10n.prototypeBannerSubtitle,
-              ),
-              const SizedBox(height: HishabSpacing.md),
               _DashboardControlToolbar(
-                previewMode: filter.previewMode,
+                session: session,
+                hasWideScope: hasWideScope,
+                filter: filter,
                 onSelectMode: (mode) => ref
                     .read(dashboardFilterProvider.notifier)
                     .setPreviewMode(mode),
+                onSelectPeriod: (p) => ref
+                    .read(dashboardFilterProvider.notifier)
+                    .setPeriodPreset(p),
+                onSelectStoreScope: (storeId, consolidated) => ref
+                    .read(dashboardFilterProvider.notifier)
+                    .setStoreScope(
+                      storeId: storeId,
+                      consolidatedAll: consolidated,
+                    ),
                 onOpenFormCheck: () => _openFoundationFormCheck(context),
                 onOpenConfirm: () => _openResetConfirmDialog(context),
               ),
@@ -166,30 +130,30 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                     onRetry: () =>
                         ref.read(dashboardControllerProvider.notifier).reload(),
                   ),
-                  data: (data) {
+                  data: (snapshot) {
                     if (filter.previewMode == DashboardPreviewMode.empty) {
                       return HishabEmptyState(
                         title: l10n.emptyDashboardTitle,
                         message: l10n.emptyDashboardMessage,
                         icon: LucideIcons.layoutDashboard,
-                        actionLabel: l10n.actionRefreshMock,
+                        actionLabel: 'Refresh Dashboard',
                         onAction: () => ref
                             .read(dashboardControllerProvider.notifier)
                             .reload(),
                       );
                     }
-                    return _DashboardDataContent(
-                      data: data,
-                      showBusinessFinancials: canViewBusinessFinancials,
+                    if (session == null) {
+                      return const SizedBox.shrink();
+                    }
+                    return RoleDashboardContent(
+                      session: session,
+                      snapshot: snapshot,
+                      currencySymbol: curr.symbol,
                       searchController: _searchController,
                       searchQuery: filter.searchQuery,
                       onSearchChanged: (query) => ref
                           .read(dashboardFilterProvider.notifier)
                           .setSearchQuery(query),
-                      formatBdt: _formatBdt,
-                      methodLabel: (key) => _methodLabel(l10n, key),
-                      categoryLabel: (key) => _categoryLabel(l10n, key),
-                      syncBadgeBuilder: (kind) => _syncStatusBadge(l10n, kind),
                     );
                   },
                 ),
@@ -203,14 +167,22 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
 
 class _DashboardControlToolbar extends StatelessWidget {
   const _DashboardControlToolbar({
-    required this.previewMode,
+    required this.session,
+    required this.hasWideScope,
+    required this.filter,
     required this.onSelectMode,
+    required this.onSelectPeriod,
+    required this.onSelectStoreScope,
     required this.onOpenFormCheck,
     required this.onOpenConfirm,
   });
 
-  final DashboardPreviewMode previewMode;
+  final AuthenticatedStaffSession? session;
+  final bool hasWideScope;
+  final DashboardFilterState filter;
   final ValueChanged<DashboardPreviewMode> onSelectMode;
+  final ValueChanged<DashboardPeriodPreset> onSelectPeriod;
+  final void Function(String? storeId, bool consolidated) onSelectStoreScope;
   final VoidCallback onOpenFormCheck;
   final VoidCallback onOpenConfirm;
 
@@ -218,6 +190,9 @@ class _DashboardControlToolbar extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colors = context.hishabColors;
+    final storeValue = filter.consolidatedAllStores && hasWideScope
+        ? '__ALL__'
+        : (filter.selectedStoreId ?? session?.activeStore.id);
 
     return HishabCard(
       padding: const EdgeInsets.all(HishabSpacing.sm),
@@ -232,10 +207,46 @@ class _DashboardControlToolbar extends StatelessWidget {
             runSpacing: HishabSpacing.xs,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Text(
-                '${l10n.previewStateLabel}:',
-                style: HishabTypography.captionMeta.copyWith(
-                  fontWeight: FontWeight.w600,
+              if (session != null &&
+                  (session!.accessibleStores.length > 1 || hasWideScope))
+                SizedBox(
+                  width: 195,
+                  child: HishabDropdownField<String?>(
+                    label: 'Store Scope',
+                    value: storeValue,
+                    items: [
+                      if (hasWideScope)
+                        const DropdownMenuItem<String?>(
+                          value: '__ALL__',
+                          child: Text('All Stores (Consolidated)'),
+                        ),
+                      for (final st in session!.accessibleStores)
+                        DropdownMenuItem<String?>(
+                          value: st.id,
+                          child: Text(st.name),
+                        ),
+                    ],
+                    onChanged: (v) {
+                      if (v == '__ALL__') {
+                        onSelectStoreScope(null, true);
+                      } else if (v != null) {
+                        onSelectStoreScope(v, false);
+                      }
+                    },
+                  ),
+                ),
+              SizedBox(
+                width: 145,
+                child: HishabDropdownField<DashboardPeriodPreset>(
+                  label: 'Period',
+                  value: filter.periodPreset,
+                  items: [
+                    for (final p in DashboardPeriodPreset.values)
+                      DropdownMenuItem(value: p, child: Text(p.label)),
+                  ],
+                  onChanged: (p) {
+                    if (p != null) onSelectPeriod(p);
+                  },
                 ),
               ),
               for (final mode in DashboardPreviewMode.values)
@@ -248,18 +259,18 @@ class _DashboardControlToolbar extends StatelessWidget {
                       DashboardPreviewMode.error => l10n.previewStateError,
                     },
                     style: HishabTypography.captionMeta.copyWith(
-                      color: previewMode == mode
+                      color: filter.previewMode == mode
                           ? colors.primary
                           : colors.textDark,
-                      fontWeight: previewMode == mode
+                      fontWeight: filter.previewMode == mode
                           ? FontWeight.w600
                           : FontWeight.w500,
                     ),
                   ),
-                  selected: previewMode == mode,
+                  selected: filter.previewMode == mode,
                   selectedColor: colors.primaryTint,
                   side: BorderSide(
-                    color: previewMode == mode
+                    color: filter.previewMode == mode
                         ? colors.primary
                         : colors.borderSubtle,
                   ),
@@ -352,503 +363,6 @@ class _ActiveTenancySummaryCard extends StatelessWidget {
               ),
             ],
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _DashboardDataContent extends StatelessWidget {
-  const _DashboardDataContent({
-    required this.data,
-    required this.showBusinessFinancials,
-    required this.searchController,
-    required this.searchQuery,
-    required this.onSearchChanged,
-    required this.formatBdt,
-    required this.methodLabel,
-    required this.categoryLabel,
-    required this.syncBadgeBuilder,
-  });
-
-  final MockDashboardData data;
-  final bool showBusinessFinancials;
-  final TextEditingController searchController;
-  final String searchQuery;
-  final ValueChanged<String> onSearchChanged;
-  final String Function(double) formatBdt;
-  final String Function(String) methodLabel;
-  final String Function(String) categoryLabel;
-  final Widget Function(MockSyncBadgeKind) syncBadgeBuilder;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final colors = context.hishabColors;
-
-    final query = searchQuery.trim().toLowerCase();
-    final filteredTx = query.isEmpty
-        ? data.recentTransactions
-        : data.recentTransactions.where((row) {
-            return row.invoiceNo.toLowerCase().contains(query) ||
-                row.customerName.toLowerCase().contains(query) ||
-                row.storeName.toLowerCase().contains(query);
-          }).toList();
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (!showBusinessFinancials) ...[
-          HishabCard(
-            borderColor: colors.primary.withValues(alpha: 0.35),
-            child: Row(
-              children: [
-                Icon(LucideIcons.shieldCheck, size: 18, color: colors.primary),
-                const SizedBox(width: HishabSpacing.sm),
-                const Expanded(
-                  child: Text(
-                    'Business-wide sales, profit, and credit due totals are hidden for Cashier role.',
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: HishabSpacing.md),
-        ] else ...[
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final cols = HishabBreakpoints.kpiColumnsForWidth(
-                constraints.maxWidth,
-              );
-              const spacing = HishabSpacing.sm;
-              final cardWidth =
-                  (constraints.maxWidth - (spacing * (cols - 1))) / cols;
-
-              final cards = <Widget>[
-                _KpiMetricCard(
-                  label: l10n.kpiTodaySales,
-                  value: formatBdt(data.todaySalesBdt),
-                  meta: l10n.kpiTrendToday,
-                  icon: LucideIcons.wallet,
-                  accentColor: colors.primary,
-                  accentBg: colors.primaryTint,
-                ),
-                _KpiMetricCard(
-                  label: l10n.kpiInvoicesCount,
-                  value: '${data.invoiceCount}',
-                  meta: l10n.kpiAvgTicket,
-                  icon: LucideIcons.receipt,
-                  accentColor: colors.success,
-                  accentBg: colors.successTint,
-                ),
-                _KpiMetricCard(
-                  label: l10n.kpiLowStockAlerts,
-                  value: '${data.lowStockCount}',
-                  meta: l10n.kpiNeedsReorder,
-                  icon: LucideIcons.boxes,
-                  accentColor: colors.warningText,
-                  accentBg: colors.warningTint,
-                ),
-                _KpiMetricCard(
-                  label: l10n.kpiCustomerDue,
-                  value: formatBdt(data.pendingDueBdt),
-                  meta: l10n.kpiAcrossCustomers,
-                  icon: LucideIcons.users,
-                  accentColor: colors.error,
-                  accentBg: colors.errorTint,
-                ),
-              ];
-
-              return Wrap(
-                spacing: spacing,
-                runSpacing: spacing,
-                children: [
-                  for (final card in cards)
-                    SizedBox(width: cardWidth, child: card),
-                ],
-              );
-            },
-          ),
-          const SizedBox(height: HishabSpacing.md),
-        ],
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final twoCol =
-                showBusinessFinancials && constraints.maxWidth >= 820;
-            final paymentCard = _PaymentMixCard(
-              title: l10n.sectionPaymentMix,
-              items: data.paymentMix,
-              methodLabel: methodLabel,
-              formatBdt: formatBdt,
-            );
-            final alertsCard = _StockAlertsCard(
-              title: l10n.sectionStockAlerts,
-              alerts: data.stockAlerts,
-              categoryLabel: categoryLabel,
-              minThresholdLabel: l10n.alertMinThreshold,
-            );
-
-            if (!showBusinessFinancials) {
-              return alertsCard;
-            }
-            if (twoCol) {
-              return Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(flex: 5, child: paymentCard),
-                  const SizedBox(width: HishabSpacing.md),
-                  Expanded(flex: 6, child: alertsCard),
-                ],
-              );
-            }
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                paymentCard,
-                const SizedBox(height: HishabSpacing.md),
-                alertsCard,
-              ],
-            );
-          },
-        ),
-        const SizedBox(height: HishabSpacing.md),
-        HishabCard(
-          padding: const EdgeInsets.all(HishabSpacing.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              LayoutBuilder(
-                builder: (context, constraints) {
-                  final wide = constraints.maxWidth >= 600;
-                  final searchBox = SizedBox(
-                    width: wide ? 280 : double.infinity,
-                    child: HishabSearchField(
-                      controller: searchController,
-                      hintText: l10n.searchTransactionsHint,
-                      onChanged: onSearchChanged,
-                    ),
-                  );
-                  if (wide) {
-                    return Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            l10n.sectionRecentSales,
-                            style: HishabTypography.sectionHeader,
-                          ),
-                        ),
-                        searchBox,
-                      ],
-                    );
-                  }
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(
-                        l10n.sectionRecentSales,
-                        style: HishabTypography.sectionHeader,
-                      ),
-                      const SizedBox(height: HishabSpacing.xs),
-                      searchBox,
-                    ],
-                  );
-                },
-              ),
-              const SizedBox(height: HishabSpacing.sm),
-              HishabDataTable<MockTransactionRow>(
-                items: filteredTx,
-                mobileCardTitle: (row) => '${row.invoiceNo} · ${row.timeLabel}',
-                emptyTitle: l10n.emptyDashboardTitle,
-                emptyMessage: l10n.emptyDashboardMessage,
-                footerText: l10n.tableShowingCount(
-                  filteredTx.length,
-                  data.recentTransactions.length,
-                ),
-                columns: <HishabColumn<MockTransactionRow>>[
-                  HishabColumn<MockTransactionRow>(
-                    label: l10n.colInvoice,
-                    flex: 3,
-                    sortValue: (row) => row.invoiceNo,
-                    showInMobileCard: false,
-                    cellBuilder: (_, row) => Text(
-                      row.invoiceNo,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: HishabTypography.numericCell,
-                    ),
-                  ),
-                  HishabColumn<MockTransactionRow>(
-                    label: l10n.colCustomer,
-                    flex: 3,
-                    sortValue: (row) => row.customerName,
-                    cellBuilder: (_, row) => Text(
-                      row.customerName,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: HishabTypography.bodyCompact,
-                    ),
-                  ),
-                  HishabColumn<MockTransactionRow>(
-                    label: l10n.colMethod,
-                    flex: 2,
-                    sortValue: (row) => row.methodKey,
-                    cellBuilder: (_, row) => Text(
-                      methodLabel(row.methodKey),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: HishabTypography.bodyCompact,
-                    ),
-                  ),
-                  HishabColumn<MockTransactionRow>(
-                    label: l10n.colAmount,
-                    flex: 2,
-                    numeric: true,
-                    sortValue: (row) => row.amountBdt,
-                    cellBuilder: (_, row) => Text(
-                      formatBdt(row.amountBdt),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: HishabTypography.numericCell,
-                    ),
-                  ),
-                  HishabColumn<MockTransactionRow>(
-                    label: l10n.colStatus,
-                    flex: 2,
-                    sortValue: (row) => row.syncStatus.index,
-                    cellBuilder: (_, row) => syncBadgeBuilder(row.syncStatus),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _KpiMetricCard extends StatelessWidget {
-  const _KpiMetricCard({
-    required this.label,
-    required this.value,
-    required this.meta,
-    required this.icon,
-    required this.accentColor,
-    required this.accentBg,
-  });
-
-  final String label;
-  final String value;
-  final String meta;
-  final IconData icon;
-  final Color accentColor;
-  final Color accentBg;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.hishabColors;
-    return HishabCard(
-      padding: const EdgeInsets.all(HishabSpacing.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: HishabTypography.captionMeta,
-                ),
-              ),
-              const SizedBox(width: HishabSpacing.xs),
-              Container(
-                width: 32,
-                height: 32,
-                decoration: BoxDecoration(
-                  color: accentBg,
-                  borderRadius: BorderRadius.circular(HishabRadius.sm),
-                ),
-                alignment: Alignment.center,
-                child: Icon(icon, size: 17, color: accentColor),
-              ),
-            ],
-          ),
-          const SizedBox(height: HishabSpacing.xs),
-          Text(
-            value,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: HishabTypography.displayTotal,
-          ),
-          const SizedBox(height: HishabSpacing.xxs),
-          Text(
-            meta,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: HishabTypography.captionMeta.copyWith(
-              color: colors.textMuted,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _PaymentMixCard extends StatelessWidget {
-  const _PaymentMixCard({
-    required this.title,
-    required this.items,
-    required this.methodLabel,
-    required this.formatBdt,
-  });
-
-  final String title;
-  final List<MockPaymentShare> items;
-  final String Function(String) methodLabel;
-  final String Function(double) formatBdt;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.hishabColors;
-    return HishabCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(title, style: HishabTypography.sectionHeader),
-          const SizedBox(height: HishabSpacing.md),
-          for (int i = 0; i < items.length; i++) ...[
-            _buildShareRow(colors, items[i]),
-            if (i < items.length - 1) const SizedBox(height: HishabSpacing.sm),
-          ],
-        ],
-      ),
-    );
-  }
-
-  Widget _buildShareRow(HishabColorTokens colors, MockPaymentShare item) {
-    final barColor = switch (item.channelKey) {
-      'cash' => colors.primary,
-      'bkash' => colors.success,
-      'card' => colors.textDark,
-      _ => colors.warning,
-    };
-    final pct = (item.ratio * 100).round();
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                methodLabel(item.channelKey),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: HishabTypography.bodyCompact.copyWith(
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ),
-            const SizedBox(width: HishabSpacing.xs),
-            Text(
-              '${formatBdt(item.amountBdt)} · $pct%',
-              style: HishabTypography.numericCell,
-            ),
-          ],
-        ),
-        const SizedBox(height: 6),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(HishabRadius.pill),
-          child: LinearProgressIndicator(
-            value: item.ratio,
-            minHeight: 7,
-            backgroundColor: colors.canvas,
-            valueColor: AlwaysStoppedAnimation<Color>(barColor),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _StockAlertsCard extends StatelessWidget {
-  const _StockAlertsCard({
-    required this.title,
-    required this.alerts,
-    required this.categoryLabel,
-    required this.minThresholdLabel,
-  });
-
-  final String title;
-  final List<MockStockAlertRow> alerts;
-  final String Function(String) categoryLabel;
-  final String Function(String) minThresholdLabel;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.hishabColors;
-    return HishabCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(title, style: HishabTypography.sectionHeader),
-          const SizedBox(height: HishabSpacing.sm),
-          for (int i = 0; i < alerts.length; i++) ...[
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: HishabSpacing.xs),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          alerts[i].productName,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: HishabTypography.bodyCompact.copyWith(
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          '${alerts[i].sku} · ${categoryLabel(alerts[i].categoryKey)}',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: HishabTypography.captionMeta,
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: HishabSpacing.xs),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      HishabStatusBadge(
-                        label: alerts[i].onHandLabel,
-                        tone: alerts[i].isCritical
-                            ? HishabStatusTone.error
-                            : HishabStatusTone.warning,
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        minThresholdLabel(alerts[i].thresholdLabel),
-                        style: HishabTypography.captionMeta.copyWith(
-                          fontSize: 11,
-                          color: colors.textMuted,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            if (i < alerts.length - 1) const Divider(),
-          ],
         ],
       ),
     );

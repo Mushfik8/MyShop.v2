@@ -368,21 +368,30 @@ class _PosWorkspaceScreenState extends ConsumerState<PosWorkspaceScreen> {
       ),
     );
     if (target == null || !mounted) return;
-    final catRepo = await ref.read(catalogInventoryRepositoryProvider.future);
-    await catRepo.addBarcodeAlias(
-      session: session,
-      variantId: target.primaryVariant.id,
-      barcodeValue: event.barcode,
-      symbology: event.symbology,
-    );
-    await _loadAll();
-    if (mounted) {
-      _addProductToCart(target);
-      showHishabSnackBar(
-        context,
-        message:
-            'Linked "${event.barcode}" to ${target.name} and added to cart.',
+    try {
+      final catRepo = await resolveWidgetProviderFuture(
+        ref,
+        catalogInventoryRepositoryProvider,
       );
+      await catRepo.addBarcodeAlias(
+        session: session,
+        variantId: target.primaryVariant.id,
+        barcodeValue: event.barcode,
+        symbology: event.symbology,
+      );
+      await _loadAll();
+      if (mounted) {
+        _addProductToCart(target);
+        showHishabSnackBar(
+          context,
+          message:
+              'Linked "${event.barcode}" to ${target.name} and added to cart.',
+        );
+      }
+    } on Object catch (e) {
+      if (mounted) {
+        showHishabSnackBar(context, message: '$e', isError: true);
+      }
     }
   }
 
@@ -659,59 +668,45 @@ class _PosWorkspaceScreenState extends ConsumerState<PosWorkspaceScreen> {
       return;
     }
 
-    final labelCtrl = TextEditingController(
-      text: _selectedCustomer != null
-          ? '${_selectedCustomer!.name} Cart'
-          : 'Counter Cart #${_heldCarts.length + 1}',
-    );
+    final initialLabel = _selectedCustomer != null
+        ? '${_selectedCustomer!.name} Cart'
+        : 'Counter Cart #${_heldCarts.length + 1}';
     final label = await showHishabAdaptiveSheetOrDialog<String>(
       context: context,
       title: 'Hold / Park Cart',
       subtitle: 'Temporarily saves items cleanly without deducting stock.',
       desktopMaxWidth: 400,
-      bodyBuilder: (ctx) => Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          HishabTextField(label: 'Hold Label / Note', controller: labelCtrl),
-          const SizedBox(height: HishabSpacing.md),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              HishabSecondaryButton(
-                label: 'Cancel',
-                onPressed: () => Navigator.of(ctx).pop(),
-              ),
-              const SizedBox(width: HishabSpacing.xs),
-              HishabPrimaryButton(
-                label: 'Park Cart',
-                icon: LucideIcons.pause,
-                onPressed: () => Navigator.of(ctx).pop(labelCtrl.text),
-              ),
-            ],
-          ),
-        ],
-      ),
+      bodyBuilder: (ctx) =>
+          _HoldCartLabelDialogBody(modalCtx: ctx, initialLabel: initialLabel),
     );
     if (label == null || !mounted) return;
 
-    final repo = await ref.read(posRepositoryProvider.future);
-    await repo.holdCart(
-      session: session,
-      label: label,
-      payload: HeldCartPayload(
-        lines: List<CartLineDraft>.from(_cartLines),
-        customerId: _selectedCustomer?.id,
-        customerName: _selectedCustomer?.name,
-        cartDiscountKind: _cartDiscountKind,
-        cartDiscountValue: _cartDiscountValue,
-        taxInclusive: _taxInclusive,
-      ),
-    );
-    _resetCartState();
-    await _loadAll();
-    if (mounted) {
-      showHishabSnackBar(context, message: 'Cart parked cleanly.');
+    try {
+      final repo = await resolveWidgetProviderFuture(
+        ref,
+        posRepositoryProvider,
+      );
+      await repo.holdCart(
+        session: session,
+        label: label,
+        payload: HeldCartPayload(
+          lines: List<CartLineDraft>.from(_cartLines),
+          customerId: _selectedCustomer?.id,
+          customerName: _selectedCustomer?.name,
+          cartDiscountKind: _cartDiscountKind,
+          cartDiscountValue: _cartDiscountValue,
+          taxInclusive: _taxInclusive,
+        ),
+      );
+      _resetCartState();
+      await _loadAll();
+      if (mounted) {
+        showHishabSnackBar(context, message: 'Cart parked cleanly.');
+      }
+    } on Object catch (e) {
+      if (mounted) {
+        showHishabSnackBar(context, message: '$e', isError: true);
+      }
     }
   }
 
@@ -898,7 +893,10 @@ class _PosWorkspaceScreenState extends ConsumerState<PosWorkspaceScreen> {
     required String? supervisorOverrideUserId,
     required String? supervisorOverrideReason,
   }) async {
-    final posRepo = await ref.read(posRepositoryProvider.future);
+    final posRepo = await resolveWidgetProviderFuture(
+      ref,
+      posRepositoryProvider,
+    );
     return posRepo.commitSale(
       session: session,
       input: SaleCheckoutInput(
@@ -2816,6 +2814,60 @@ class _KeyLegendChip extends StatelessWidget {
         '$keyLabel $action',
         style: HishabTypography.captionMeta.copyWith(fontSize: 11),
       ),
+    );
+  }
+}
+
+class _HoldCartLabelDialogBody extends StatefulWidget {
+  const _HoldCartLabelDialogBody({
+    required this.modalCtx,
+    required this.initialLabel,
+  });
+
+  final BuildContext modalCtx;
+  final String initialLabel;
+
+  @override
+  State<_HoldCartLabelDialogBody> createState() =>
+      _HoldCartLabelDialogBodyState();
+}
+
+class _HoldCartLabelDialogBodyState extends State<_HoldCartLabelDialogBody> {
+  late final TextEditingController _labelCtrl = TextEditingController(
+    text: widget.initialLabel,
+  );
+
+  @override
+  void dispose() {
+    _labelCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        HishabTextField(label: 'Hold Label / Note', controller: _labelCtrl),
+        const SizedBox(height: HishabSpacing.md),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            HishabSecondaryButton(
+              label: 'Cancel',
+              onPressed: () => Navigator.of(widget.modalCtx).pop(),
+            ),
+            const SizedBox(width: HishabSpacing.xs),
+            HishabPrimaryButton(
+              label: 'Park Cart',
+              icon: LucideIcons.pause,
+              onPressed: () =>
+                  Navigator.of(widget.modalCtx).pop(_labelCtrl.text),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }

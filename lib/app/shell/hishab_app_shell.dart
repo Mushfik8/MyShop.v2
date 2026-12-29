@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -9,6 +11,8 @@ import '../../core/domain/tenancy_models.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/responsive/hishab_breakpoints.dart';
 import '../../core/state/app_session_provider.dart';
+import '../../core/state/sync_providers.dart';
+import '../router/app_routes.dart';
 
 class _NavItemSpec {
   const _NavItemSpec({
@@ -63,8 +67,11 @@ final List<_NavItemSpec> _allNavItems = <_NavItemSpec>[
     labelBuilder: (l10n) => l10n.navReports,
     isVisibleFor: (s) =>
         s == null ||
+        s.hasPermission(HishabPermission.reportProfitMargin) ||
         s.hasPermission(HishabPermission.reportSalesOperational) ||
-        s.hasPermission(HishabPermission.reportShiftOwn),
+        s.hasPermission(HishabPermission.reportShiftOwn) ||
+        s.hasPermission(HishabPermission.inventoryAdjust) ||
+        s.hasPermission(HishabPermission.auditView),
   ),
   _NavItemSpec(
     branchIndex: 5,
@@ -94,10 +101,62 @@ class HishabAppShell extends ConsumerStatefulWidget {
   ConsumerState<HishabAppShell> createState() => _HishabAppShellState();
 }
 
-class _HishabAppShellState extends ConsumerState<HishabAppShell> {
+class _HishabAppShellState extends ConsumerState<HishabAppShell>
+    with WidgetsBindingObserver {
   bool _tabletRailExtended = false;
+  bool _resumingLifecycle = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      unawaited(_handleAppResumed());
+    }
+  }
+
+  Future<void> _handleAppResumed() async {
+    if (_resumingLifecycle || !mounted) return;
+    _resumingLifecycle = true;
+    try {
+      final session = ref.read(appSessionProvider).activeSession;
+      if (session != null) {
+        await ref.read(appSessionProvider.notifier).refreshSessionAndLicense();
+        final syncRuntime = ref.read(syncRuntimeProvider);
+        if (mounted &&
+            syncRuntime.isOnline &&
+            ref.read(syncTransportProvider) != null) {
+          await ref.read(syncRuntimeProvider.notifier).syncNow();
+        }
+      }
+    } on Object catch (_) {
+      // Keep resume non-fatal if background DB/sync isn't initialized yet.
+    } finally {
+      _resumingLifecycle = false;
+    }
+  }
 
   void _goToBranch(int branchIndex) {
+    final session = ref.read(appSessionProvider).activeSession;
+    final spec = _allNavItems
+        .where((i) => i.branchIndex == branchIndex)
+        .firstOrNull;
+    if (session != null && spec != null && !spec.isVisibleFor(session)) {
+      GoRouter.of(context).go(
+        '${AppRoutes.accessDenied}?from=${Uri.encodeComponent(spec.labelBuilder(AppLocalizations.of(context)))}',
+      );
+      return;
+    }
     widget.navigationShell.goBranch(
       branchIndex,
       initialLocation: branchIndex == widget.navigationShell.currentIndex,
@@ -119,8 +178,12 @@ class _HishabAppShellState extends ConsumerState<HishabAppShell> {
     await showModalBottomSheet<void>(
       context: context,
       useSafeArea: true,
+      isScrollControlled: true,
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.sizeOf(context).height * 0.85,
+      ),
       builder: (sheetContext) {
-        return Padding(
+        return SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(
             HishabSpacing.md,
             0,
@@ -181,16 +244,25 @@ class _HishabAppShellState extends ConsumerState<HishabAppShell> {
                   runSpacing: HishabSpacing.xs,
                   children: [
                     for (final store in session.accessibleStores)
-                      ChoiceChip(
-                        label: Text(store.name),
-                        selected: session.activeStore.id == store.id,
-                        selectedColor: colors.primaryTint,
-                        onSelected: (_) {
-                          ref
-                              .read(appSessionProvider.notifier)
-                              .switchStore(store.id);
-                          Navigator.of(sheetContext).pop();
-                        },
+                      ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxWidth: MediaQuery.sizeOf(sheetContext).width - 48,
+                        ),
+                        child: ChoiceChip(
+                          label: Text(
+                            store.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          selected: session.activeStore.id == store.id,
+                          selectedColor: colors.primaryTint,
+                          onSelected: (_) {
+                            ref
+                                .read(appSessionProvider.notifier)
+                                .switchStore(store.id);
+                            Navigator.of(sheetContext).pop();
+                          },
+                        ),
                       ),
                   ],
                 ),
@@ -498,41 +570,66 @@ class _WideTopBar extends StatelessWidget {
             const SizedBox(width: HishabSpacing.sm),
           ],
           if (activeStore != null && stores.isNotEmpty) ...[
-            Container(
-              height: 36,
-              padding: const EdgeInsets.symmetric(horizontal: HishabSpacing.xs),
-              decoration: BoxDecoration(
-                color: colors.surfaceSubtle,
-                borderRadius: BorderRadius.circular(HishabRadius.sm),
-                border: Border.all(color: colors.borderSubtle),
-              ),
-              child: DropdownButtonHideUnderline(
-                child: DropdownButton<String>(
-                  value: activeStore.id,
-                  isDense: true,
-                  icon: Icon(
-                    LucideIcons.store,
-                    size: 15,
-                    color: colors.textMuted,
-                  ),
-                  style: HishabTypography.bodyCompact.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
-                  items: [
-                    for (final store in stores)
-                      DropdownMenuItem<String>(
-                        value: store.id,
-                        child: Padding(
-                          padding: const EdgeInsets.only(right: 6),
-                          child: Text(store.name),
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: compact ? 155 : 210),
+              child: Container(
+                height: 36,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: HishabSpacing.xs,
+                ),
+                decoration: BoxDecoration(
+                  color: colors.surfaceSubtle,
+                  borderRadius: BorderRadius.circular(HishabRadius.sm),
+                  border: Border.all(color: colors.borderSubtle),
+                ),
+                child: DropdownButtonHideUnderline(
+                  child: DropdownButton<String>(
+                    value: activeStore.id,
+                    isDense: true,
+                    icon: Icon(
+                      LucideIcons.store,
+                      size: 15,
+                      color: colors.textMuted,
+                    ),
+                    style: HishabTypography.bodyCompact.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                    selectedItemBuilder: (ctx) => [
+                      for (final store in stores)
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: ConstrainedBox(
+                            constraints: BoxConstraints(
+                              maxWidth: compact ? 105 : 160,
+                            ),
+                            child: Text(
+                              store.name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
                         ),
-                      ),
-                  ],
-                  onChanged: (value) {
-                    if (value != null) {
-                      onSelectStore(value);
-                    }
-                  },
+                    ],
+                    items: [
+                      for (final store in stores)
+                        DropdownMenuItem<String>(
+                          value: store.id,
+                          child: Padding(
+                            padding: const EdgeInsets.only(right: 6),
+                            child: Text(
+                              store.name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ),
+                    ],
+                    onChanged: (value) {
+                      if (value != null) {
+                        onSelectStore(value);
+                      }
+                    },
+                  ),
                 ),
               ),
             ),
@@ -657,98 +754,107 @@ class _DesktopCollapsibleSidebar extends StatelessWidget {
         color: colors.surface,
         border: Border(right: BorderSide(color: colors.borderSubtle)),
       ),
-      child: Column(
-        children: [
-          Container(
-            height: 60,
-            padding: EdgeInsets.symmetric(
-              horizontal: collapsed ? HishabSpacing.sm : HishabSpacing.md,
-            ),
-            decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: colors.borderSubtle)),
-            ),
-            child: Row(
-              mainAxisAlignment: collapsed
-                  ? MainAxisAlignment.center
-                  : MainAxisAlignment.start,
-              children: [
-                const _BrandMark(size: 32),
-                if (!collapsed) ...[
-                  const SizedBox(width: HishabSpacing.sm),
-                  Expanded(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l10n.appName,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: HishabTypography.sectionHeader,
-                        ),
-                        Text(
-                          businessName,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: HishabTypography.captionMeta.copyWith(
-                            fontSize: 11,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.all(HishabSpacing.xs),
-              children: [
-                for (final item in items)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 4),
-                    child: _SidebarNavTile(
-                      icon: item.icon,
-                      label: item.labelBuilder(l10n),
-                      selected: selectedBranch == item.branchIndex,
-                      collapsed: collapsed,
-                      onTap: () => onSelectBranch(item.branchIndex),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          Container(
-            padding: const EdgeInsets.all(HishabSpacing.xs),
-            decoration: BoxDecoration(
-              border: Border(top: BorderSide(color: colors.borderSubtle)),
-            ),
-            child: Column(
-              children: [
-                _SidebarNavTile(
-                  icon: LucideIcons.users,
-                  label: l10n.navLockSwitchUser,
-                  selected: false,
-                  collapsed: collapsed,
-                  onTap: onLockSwitch,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final showExpanded = !collapsed && constraints.maxWidth >= 140;
+          return Column(
+            children: [
+              Container(
+                height: 60,
+                padding: EdgeInsets.symmetric(
+                  horizontal: showExpanded
+                      ? HishabSpacing.md
+                      : HishabSpacing.sm,
                 ),
-                const SizedBox(height: 2),
-                _SidebarNavTile(
-                  icon: collapsed
-                      ? LucideIcons.panelLeftOpen
-                      : LucideIcons.panelLeftClose,
-                  label: collapsed
-                      ? l10n.navExpandSidebar
-                      : l10n.navCollapseSidebar,
-                  selected: false,
-                  collapsed: collapsed,
-                  onTap: onToggleCollapse,
+                decoration: BoxDecoration(
+                  border: Border(
+                    bottom: BorderSide(color: colors.borderSubtle),
+                  ),
                 ),
-              ],
-            ),
-          ),
-        ],
+                child: Row(
+                  mainAxisAlignment: showExpanded
+                      ? MainAxisAlignment.start
+                      : MainAxisAlignment.center,
+                  children: [
+                    const _BrandMark(size: 32),
+                    if (showExpanded) ...[
+                      const SizedBox(width: HishabSpacing.sm),
+                      Expanded(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l10n.appName,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: HishabTypography.sectionHeader,
+                            ),
+                            Text(
+                              businessName,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: HishabTypography.captionMeta.copyWith(
+                                fontSize: 11,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.all(HishabSpacing.xs),
+                  children: [
+                    for (final item in items)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 4),
+                        child: _SidebarNavTile(
+                          icon: item.icon,
+                          label: item.labelBuilder(l10n),
+                          selected: selectedBranch == item.branchIndex,
+                          collapsed: !showExpanded,
+                          onTap: () => onSelectBranch(item.branchIndex),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.all(HishabSpacing.xs),
+                decoration: BoxDecoration(
+                  border: Border(top: BorderSide(color: colors.borderSubtle)),
+                ),
+                child: Column(
+                  children: [
+                    _SidebarNavTile(
+                      icon: LucideIcons.users,
+                      label: l10n.navLockSwitchUser,
+                      selected: false,
+                      collapsed: !showExpanded,
+                      onTap: onLockSwitch,
+                    ),
+                    const SizedBox(height: 2),
+                    _SidebarNavTile(
+                      icon: collapsed
+                          ? LucideIcons.panelLeftOpen
+                          : LucideIcons.panelLeftClose,
+                      label: collapsed
+                          ? l10n.navExpandSidebar
+                          : l10n.navCollapseSidebar,
+                      selected: false,
+                      collapsed: !showExpanded,
+                      onTap: onToggleCollapse,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:drift/drift.dart';
 import 'package:intl/intl.dart';
@@ -249,6 +250,12 @@ class PosRepository {
     required String idempotencyKey,
   }) async {
     session.requirePermission(HishabPermission.customerDueCollect);
+    if (!session.canAccessStore(session.activeStore.id)) {
+      throw const PermissionDeniedException(
+        HishabPermission.customerDueCollect,
+        'Staff is not assigned to this store',
+      );
+    }
     if (amountPaisa <= 0) {
       throw const ValidationDomainException(
         'Due collection amount must be greater than zero',
@@ -541,6 +548,12 @@ class PosRepository {
     int? expiresAtMs,
   }) async {
     session.requirePermission(HishabPermission.inventoryOfflineAllocate);
+    if (!session.canAccessStore(storeId)) {
+      throw const PermissionDeniedException(
+        HishabPermission.inventoryOfflineAllocate,
+        'Staff is not assigned to this store',
+      );
+    }
     if (allocatedQtyScaled <= 0) {
       throw const ValidationDomainException(
         'Allocation quantity must be greater than zero',
@@ -678,6 +691,18 @@ class PosRepository {
     String? storeId,
     String? deviceId,
   }) async {
+    if (!session.hasPermission(HishabPermission.inventoryViewStock) &&
+        !session.hasPermission(HishabPermission.inventoryOfflineAllocate)) {
+      throw const PermissionDeniedException(
+        HishabPermission.inventoryViewStock,
+      );
+    }
+    if (storeId != null && !session.canAccessStore(storeId)) {
+      throw const PermissionDeniedException(
+        HishabPermission.inventoryViewStock,
+        'Staff does not have access to requested store',
+      );
+    }
     final rows =
         await (_db.select(_db.offlineStockAllocations)
               ..where((a) {
@@ -694,7 +719,10 @@ class PosRepository {
               })
               ..orderBy([(a) => OrderingTerm.desc(a.updatedAt)]))
             .get();
-    return rows.map(_mapAllocation).toList();
+    return rows
+        .where((a) => session.canAccessStore(a.storeId))
+        .map(_mapAllocation)
+        .toList();
   }
 
   // ---------------------------------------------------------------------------
@@ -770,12 +798,21 @@ class PosRepository {
   }) async {
     session.requirePermission(HishabPermission.posSaleHoldResume);
     await _runSerialized(() async {
-      await (_db.delete(_db.heldCarts)..where(
-            (h) =>
-                h.businessId.equals(session.business.id) &
-                h.id.equals(heldCartId),
-          ))
-          .go();
+      final row =
+          await (_db.select(_db.heldCarts)..where(
+                (h) =>
+                    h.businessId.equals(session.business.id) &
+                    h.id.equals(heldCartId),
+              ))
+              .getSingleOrNull();
+      if (row == null) return;
+      if (!session.canAccessStore(row.storeId)) {
+        throw const PermissionDeniedException(
+          HishabPermission.posSaleHoldResume,
+          'Staff cannot delete held carts belonging to another store',
+        );
+      }
+      await (_db.delete(_db.heldCarts)..where((h) => h.id.equals(row.id))).go();
     });
   }
 
@@ -890,6 +927,12 @@ class PosRepository {
         if (shift == null) {
           throw const SaleStateException('Open cash shift not found');
         }
+        if (!session.canAccessStore(shift.storeId)) {
+          throw const PermissionDeniedException(
+            HishabPermission.posShiftManage,
+            'Staff does not have access to this store shift',
+          );
+        }
         final moveId = _nextId();
         await _db
             .into(_db.cashDrawerMovements)
@@ -976,6 +1019,12 @@ class PosRepository {
                 .getSingleOrNull();
         if (shift == null) {
           throw const SaleStateException('Open cash shift not found');
+        }
+        if (!session.canAccessStore(shift.storeId)) {
+          throw const PermissionDeniedException(
+            HishabPermission.posShiftManage,
+            'Staff does not have access to this store shift',
+          );
         }
         final variance = countedCashPaisa - shift.expectedCashPaisa;
         await (_db.update(
@@ -1591,17 +1640,17 @@ class PosRepository {
         }
 
         // Record net payment slices cleanly (plus tendered amount for Cash change)
-        var cashRecorded = false;
+        var remainingCashToApply = cashApplied;
         for (final p in activePayments) {
           if (p.method == PosPaymentMethod.customerDue) {
             continue;
           }
           final isCash = p.method == PosPaymentMethod.cash;
-          final appliedAmount = isCash && !cashRecorded
-              ? cashApplied
+          final appliedAmount = isCash
+              ? math.min(p.amountPaisa, remainingCashToApply)
               : p.amountPaisa;
           if (isCash) {
-            cashRecorded = true;
+            remainingCashToApply -= appliedAmount;
           }
           await _db
               .into(_db.salePayments)
@@ -1814,6 +1863,12 @@ class PosRepository {
                 .getSingleOrNull();
         if (sale == null) {
           throw const SaleStateException('Sale not found');
+        }
+        if (!session.canAccessStore(sale.storeId)) {
+          throw const PermissionDeniedException(
+            HishabPermission.posSaleReturnVoid,
+            'Staff cannot void sales from an unassigned store',
+          );
         }
         if (sale.status == SaleStatus.voided.code) {
           throw const SaleStateException('Sale is already voided');
@@ -2100,6 +2155,12 @@ class PosRepository {
                 .getSingleOrNull();
         if (sale == null) {
           throw const SaleStateException('Sale not found');
+        }
+        if (!session.canAccessStore(sale.storeId)) {
+          throw const PermissionDeniedException(
+            HishabPermission.posSaleReturnVoid,
+            'Staff cannot return sales from an unassigned store',
+          );
         }
         if (sale.status == SaleStatus.voided.code) {
           throw const SaleStateException('Cannot return a voided sale');
@@ -2395,6 +2456,20 @@ class PosRepository {
             ))
             .getSingleOrNull();
     if (row == null) return null;
+    if (!session.canAccessStore(row.storeId)) {
+      throw const PermissionDeniedException(
+        HishabPermission.storeManage,
+        'Staff user does not have access to this store sale',
+      );
+    }
+    if (!session.hasPermission(HishabPermission.reportSalesOperational) &&
+        !session.hasPermission(HishabPermission.posShiftViewAll) &&
+        row.cashierUserId != session.staffUser.id) {
+      throw const PermissionDeniedException(
+        HishabPermission.reportSalesOperational,
+        'Cashier can only view their own sales receipts',
+      );
+    }
     return _hydrateSale(session: session, row: row);
   }
 
@@ -2406,12 +2481,24 @@ class PosRepository {
     int limit = 100,
   }) async {
     final targetStoreId = storeId ?? session.activeStore.id;
+    if (!session.canAccessStore(targetStoreId)) {
+      throw const PermissionDeniedException(
+        HishabPermission.storeManage,
+        'Staff user does not have access to this store sales',
+      );
+    }
+    final canViewAllCashiers =
+        session.hasPermission(HishabPermission.reportSalesOperational) ||
+        session.hasPermission(HishabPermission.posShiftViewAll);
     final rows =
         await (_db.select(_db.sales)
               ..where((s) {
                 var pred =
                     s.businessId.equals(session.business.id) &
                     s.storeId.equals(targetStoreId);
+                if (!canViewAllCashiers) {
+                  pred = pred & s.cashierUserId.equals(session.staffUser.id);
+                }
                 if (status != null) {
                   pred = pred & s.status.equals(status.code);
                 }

@@ -1,10 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/local/database/app_database.dart';
+import '../../data/local/repositories/backup_restore_repository.dart';
 import '../../data/local/repositories/catalog_inventory_repository.dart';
 import '../../data/local/repositories/finance_purchasing_repository.dart';
 import '../../data/local/repositories/ledger_audit_outbox_writer.dart';
 import '../../data/local/repositories/pos_repository.dart';
+import '../../data/local/repositories/reporting_analytics_repository.dart';
 import '../../data/local/repositories/tenancy_auth_repository.dart';
 import '../../platform/hardware/receipt_pdf_service.dart';
 import '../security/google_auth_port.dart';
@@ -78,3 +80,54 @@ final financePurchasingRepositoryProvider =
         ledgerWriter: LedgerAuditOutboxWriter(db: db),
       );
     });
+
+final reportingAnalyticsRepositoryProvider =
+    FutureProvider<ReportingAnalyticsRepository>((ref) async {
+      final db = await ref.watch(appDatabaseProvider.future);
+      final catalogRepo = await ref.watch(
+        catalogInventoryRepositoryProvider.future,
+      );
+      final financeRepo = await ref.watch(
+        financePurchasingRepositoryProvider.future,
+      );
+      return ReportingAnalyticsRepository(
+        db: db,
+        catalogRepo: catalogRepo,
+        financeRepo: financeRepo,
+      );
+    });
+
+/// Resolves an already-populated [FutureProvider] synchronously via [AsyncValue.requireValue]
+/// to avoid Riverpod 3 `ProviderElementProxy` flush stalls when an offstage `IndexedStack`
+/// branch pauses `.future` subscriptions under `TickerMode(enabled: false)`.
+Future<T> resolveWidgetProviderFuture<T>(
+  WidgetRef ref,
+  FutureProvider<T> provider,
+) {
+  final current = ref.read(provider);
+  if (current.hasValue) {
+    return Future<T>.value(current.requireValue);
+  }
+  return ref.read(provider.future);
+}
+
+/// Variant of [resolveWidgetProviderFuture] for [Notifier] / [Ref] callers.
+Future<T> resolveRefProviderFuture<T>(Ref ref, FutureProvider<T> provider) {
+  final current = ref.read(provider);
+  if (current.hasValue) {
+    return Future<T>.value(current.requireValue);
+  }
+  return ref.read(provider.future);
+}
+
+final backupRestoreRepositoryProvider = FutureProvider<BackupRestoreRepository>(
+  (ref) async {
+    final db = await ref.watch(appDatabaseProvider.future);
+    final vault = ref.watch(localSecurityVaultServiceProvider);
+    return BackupRestoreRepository(
+      db: db,
+      vaultService: vault,
+      ledgerWriter: LedgerAuditOutboxWriter(db: db),
+    );
+  },
+);

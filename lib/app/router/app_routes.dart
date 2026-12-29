@@ -8,4 +8,5 @@ abstract final class AppRoutes {
   static const String parties = '/parties';
   static const String reports = '/reports';
   static const String settings = '/settings';
+  static const String accessDenied = '/access-denied';
 }

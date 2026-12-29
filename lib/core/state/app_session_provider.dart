@@ -138,13 +138,19 @@ class AppSessionNotifier extends Notifier<AppSessionState> {
       phase: AppAuthPhase.initializing,
       clearInitError: true,
     );
-    final repo = await ref.read(tenancyAuthRepositoryProvider.future);
+    final repo = await resolveRefProviderFuture(
+      ref,
+      tenancyAuthRepositoryProvider,
+    );
     _initialized = true;
     await _bootstrapFromRepo(repo);
   }
 
   Future<void> selectLoginBusiness(String businessId) async {
-    final repo = await ref.read(tenancyAuthRepositoryProvider.future);
+    final repo = await resolveRefProviderFuture(
+      ref,
+      tenancyAuthRepositoryProvider,
+    );
     final staff = await repo.listStaffForLogin(businessId);
     state = state.copyWith(
       selectedBusinessId: businessId,
@@ -197,7 +203,10 @@ class AppSessionNotifier extends Notifier<AppSessionState> {
     GoogleAccountProfile? linkedGoogleAccount,
     List<InitialStaffInput> initialStaff = const <InitialStaffInput>[],
   }) async {
-    final repo = await ref.read(tenancyAuthRepositoryProvider.future);
+    final repo = await resolveRefProviderFuture(
+      ref,
+      tenancyAuthRepositoryProvider,
+    );
     final session = await repo.createBusinessOnboarding(
       businessName: businessName,
       legalName: legalName,
@@ -231,7 +240,10 @@ class AppSessionNotifier extends Notifier<AppSessionState> {
     required String username,
     required String password,
   }) async {
-    final repo = await ref.read(tenancyAuthRepositoryProvider.future);
+    final repo = await resolveRefProviderFuture(
+      ref,
+      tenancyAuthRepositoryProvider,
+    );
     final session = await repo.authenticateWithPassword(
       businessId: businessId,
       username: username,
@@ -245,7 +257,10 @@ class AppSessionNotifier extends Notifier<AppSessionState> {
     required String staffUserId,
     required String pin,
   }) async {
-    final repo = await ref.read(tenancyAuthRepositoryProvider.future);
+    final repo = await resolveRefProviderFuture(
+      ref,
+      tenancyAuthRepositoryProvider,
+    );
     final session = await repo.authenticateWithPin(
       businessId: businessId,
       staffUserId: staffUserId,
@@ -265,7 +280,10 @@ class AppSessionNotifier extends Notifier<AppSessionState> {
   Future<List<GoogleLinkedBusinessAccount>> listBusinessesForGoogleProfile(
     GoogleAccountProfile profile,
   ) async {
-    final repo = await ref.read(tenancyAuthRepositoryProvider.future);
+    final repo = await resolveRefProviderFuture(
+      ref,
+      tenancyAuthRepositoryProvider,
+    );
     return repo.listBusinessesForGoogleSubject(profile.subjectId);
   }
 
@@ -273,7 +291,10 @@ class AppSessionNotifier extends Notifier<AppSessionState> {
     required GoogleAccountProfile profile,
     String? businessId,
   }) async {
-    final repo = await ref.read(tenancyAuthRepositoryProvider.future);
+    final repo = await resolveRefProviderFuture(
+      ref,
+      tenancyAuthRepositoryProvider,
+    );
     final session = await repo.authenticateWithGoogle(
       profile: profile,
       businessId: businessId,
@@ -286,7 +307,10 @@ class AppSessionNotifier extends Notifier<AppSessionState> {
     if (current == null) {
       return;
     }
-    final repo = await ref.read(tenancyAuthRepositoryProvider.future);
+    final repo = await resolveRefProviderFuture(
+      ref,
+      tenancyAuthRepositoryProvider,
+    );
     final updated = await repo.linkGoogleAccount(
       session: current,
       profile: profile,
@@ -299,7 +323,10 @@ class AppSessionNotifier extends Notifier<AppSessionState> {
     if (current == null) {
       return;
     }
-    final repo = await ref.read(tenancyAuthRepositoryProvider.future);
+    final repo = await resolveRefProviderFuture(
+      ref,
+      tenancyAuthRepositoryProvider,
+    );
     final updated = await repo.unlinkGoogleAccount(session: current);
     await ref.read(googleAuthPortProvider).signOut();
     await _applyAuthenticatedSession(repo, updated);
@@ -320,7 +347,10 @@ class AppSessionNotifier extends Notifier<AppSessionState> {
     if (current == null) {
       return;
     }
-    final repo = await ref.read(tenancyAuthRepositoryProvider.future);
+    final repo = await resolveRefProviderFuture(
+      ref,
+      tenancyAuthRepositoryProvider,
+    );
     await repo.updateBusinessProfile(
       session: current,
       name: name,
@@ -341,7 +371,10 @@ class AppSessionNotifier extends Notifier<AppSessionState> {
     if (current == null || current.activeStore.id == storeId) {
       return;
     }
-    final repo = await ref.read(tenancyAuthRepositoryProvider.future);
+    final repo = await resolveRefProviderFuture(
+      ref,
+      tenancyAuthRepositoryProvider,
+    );
     final updated = await repo.switchActiveStore(
       session: current,
       storeId: storeId,
@@ -354,7 +387,10 @@ class AppSessionNotifier extends Notifier<AppSessionState> {
     if (current == null) {
       return;
     }
-    final repo = await ref.read(tenancyAuthRepositoryProvider.future);
+    final repo = await resolveRefProviderFuture(
+      ref,
+      tenancyAuthRepositoryProvider,
+    );
     final refreshed = await repo.switchActiveStore(
       session: current,
       storeId: current.activeStore.id,
@@ -372,7 +408,10 @@ class AppSessionNotifier extends Notifier<AppSessionState> {
   }
 
   Future<void> lockOrSignOut() async {
-    final repo = await ref.read(tenancyAuthRepositoryProvider.future);
+    final repo = await resolveRefProviderFuture(
+      ref,
+      tenancyAuthRepositoryProvider,
+    );
     final businesses = await repo.listBusinesses();
     final targetBizId = state.selectedBusinessId ?? businesses.firstOrNull?.id;
     final staff = targetBizId != null

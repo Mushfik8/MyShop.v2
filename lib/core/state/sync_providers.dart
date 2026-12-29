@@ -96,7 +96,10 @@ class SyncRuntimeNotifier extends Notifier<SyncRuntimeState> {
 
     state = state.copyWith(isSyncing: true, clearLastError: true);
     try {
-      final engine = await ref.read(localSyncEngineProvider.future);
+      final engine = await resolveRefProviderFuture(
+        ref,
+        localSyncEngineProvider,
+      );
       final result = await engine.syncNow(
         session: session,
         isOnline: state.isOnline,

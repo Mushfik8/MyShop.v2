@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -6,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/domain/licensing_models.dart';
 import '../../../core/domain/rbac_permissions.dart';
+import '../../../core/domain/reporting_models.dart';
 import '../../../core/domain/sync_models.dart';
 import '../../../core/domain/tenancy_models.dart';
 import '../../../core/domain/value_objects.dart';
@@ -15,11 +19,14 @@ import '../../../core/security/audit_hash_chain.dart';
 import '../../../core/state/app_database_provider.dart';
 import '../../../core/state/app_session_provider.dart';
 import '../../../core/state/sync_providers.dart';
+import 'widgets/staff_store_edit_dialogs.dart';
 
 enum _SettingsTab { business, staffRoles, audit, license }
 
 class SettingsWorkspaceScreen extends ConsumerStatefulWidget {
-  const SettingsWorkspaceScreen({super.key});
+  const SettingsWorkspaceScreen({super.key, this.initialTabKey});
+
+  final String? initialTabKey;
 
   @override
   ConsumerState<SettingsWorkspaceScreen> createState() =>
@@ -37,11 +44,48 @@ class _SettingsWorkspaceScreenState
   List<RoleEntity> _roles = const <RoleEntity>[];
   List<StaffUserEntity> _staff = const <StaffUserEntity>[];
   List<AuditLogEntity> _auditLogs = const <AuditLogEntity>[];
+  List<StaffActivityLogEntry> _activityLogs = const <StaffActivityLogEntry>[];
+  final _activitySearchCtrl = TextEditingController();
+  String? _activityStaffFilterId;
+  String _activityActionFilter = '';
   AuditChainVerificationResult? _auditVerification;
   SyncIntegrityReport? _fullIntegrityReport;
   LicenseEvaluation? _licenseEval;
   String? _loadedBusinessId;
   bool _googleActionBusy = false;
+
+  @override
+  void dispose() {
+    _activitySearchCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _activeTab = _tabFromKey(widget.initialTabKey) ?? _SettingsTab.business;
+  }
+
+  @override
+  void didUpdateWidget(covariant SettingsWorkspaceScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.initialTabKey != widget.initialTabKey) {
+      final target = _tabFromKey(widget.initialTabKey);
+      if (target != null) {
+        _activeTab = target;
+      }
+    }
+  }
+
+  _SettingsTab? _tabFromKey(String? key) {
+    return switch (key?.toLowerCase()) {
+      'business' || 'stores' => _SettingsTab.business,
+      'staff' || 'staffroles' || 'roles' => _SettingsTab.staffRoles,
+      'audit' || 'activity' => _SettingsTab.audit,
+      'license' => _SettingsTab.license,
+      _ => null,
+    };
+  }
 
   @override
   void didChangeDependencies() {
@@ -67,7 +111,8 @@ class _SettingsWorkspaceScreenState
     if (session.hasPermission(HishabPermission.auditView)) {
       tabs.add(_SettingsTab.audit);
     }
-    if (session.hasPermission(HishabPermission.licenseManage)) {
+    if (session.hasPermission(HishabPermission.licenseManage) ||
+        session.hasPermission(HishabPermission.backupCreateRestore)) {
       tabs.add(_SettingsTab.license);
     }
     return tabs;
@@ -84,7 +129,10 @@ class _SettingsWorkspaceScreenState
     });
 
     try {
-      final repo = await ref.read(tenancyAuthRepositoryProvider.future);
+      final repo = await resolveWidgetProviderFuture(
+        ref,
+        tenancyAuthRepositoryProvider,
+      );
       final stores = await repo.listStores(session);
       final devices = session.hasPermission(HishabPermission.storeManage)
           ? await repo.listDevices(session)
@@ -101,6 +149,17 @@ class _SettingsWorkspaceScreenState
       final audits = session.hasPermission(HishabPermission.auditView)
           ? await repo.listAuditLogs(session, limit: 50)
           : const <AuditLogEntity>[];
+      final activity = session.hasPermission(HishabPermission.auditView)
+          ? await (await resolveWidgetProviderFuture(
+              ref,
+              reportingAnalyticsRepositoryProvider,
+            )).listStaffActivityLogs(
+              session: session,
+              staffUserId: _activityStaffFilterId,
+              actionFilter: _activityActionFilter,
+              limit: 100,
+            )
+          : const <StaffActivityLogEntry>[];
       final license = await repo.evaluateBusinessLicense(session.business.id);
 
       if (mounted) {
@@ -110,6 +169,7 @@ class _SettingsWorkspaceScreenState
           _roles = roles;
           _staff = staff;
           _auditLogs = audits;
+          _activityLogs = activity;
           _licenseEval = license;
           _loading = false;
         });
@@ -224,6 +284,61 @@ class _SettingsWorkspaceScreenState
     }
   }
 
+  Future<void> _openEditStoreModal(
+    AuthenticatedStaffSession session,
+    StoreEntity store,
+  ) async {
+    final updated = await showHishabAdaptiveSheetOrDialog<bool>(
+      context: context,
+      title: 'Edit Store · ${store.name}',
+      bodyBuilder: (_) =>
+          EditStoreFormBody(ref: ref, session: session, store: store),
+    );
+    if ((updated ?? false) && mounted) {
+      await ref.read(appSessionProvider.notifier).refreshSessionAndLicense();
+      await _loadAll();
+    }
+  }
+
+  Future<void> _openEditStaffModal(
+    AuthenticatedStaffSession session,
+    StaffUserEntity staffUser,
+  ) async {
+    final updated = await showHishabAdaptiveSheetOrDialog<bool>(
+      context: context,
+      title: 'Edit Staff · ${staffUser.fullName}',
+      bodyBuilder: (_) => EditStaffFormBody(
+        ref: ref,
+        session: session,
+        staffUser: staffUser,
+        roles: _roles,
+        stores: _stores,
+      ),
+    );
+    if ((updated ?? false) && mounted) {
+      await ref.read(appSessionProvider.notifier).refreshSessionAndLicense();
+      await _loadAll();
+    }
+  }
+
+  Future<void> _openEditRolePermissionsModal(
+    AuthenticatedStaffSession session,
+    RoleEntity role,
+  ) async {
+    final updated = await showHishabAdaptiveSheetOrDialog<bool>(
+      context: context,
+      title: 'Edit Permissions · ${role.name}',
+      subtitle:
+          'Changes enforce immediately on all active staff with this role.',
+      bodyBuilder: (_) =>
+          EditRolePermissionsFormBody(ref: ref, session: session, role: role),
+    );
+    if ((updated ?? false) && mounted) {
+      await ref.read(appSessionProvider.notifier).refreshSessionAndLicense();
+      await _loadAll();
+    }
+  }
+
   Future<void> _openAddStaffModal(AuthenticatedStaffSession session) async {
     final assignableRoles = _roles
         .where(
@@ -281,15 +396,27 @@ class _SettingsWorkspaceScreenState
   }
 
   Future<void> _verifyAuditChain(AuthenticatedStaffSession session) async {
-    final repo = await ref.read(tenancyAuthRepositoryProvider.future);
-    final res = await repo.verifyDeviceAuditIntegrity(session);
-    final engine = await ref.read(localSyncEngineProvider.future);
-    final full = await engine.verifyLocalIntegrity(session);
-    if (mounted) {
-      setState(() {
-        _auditVerification = res;
-        _fullIntegrityReport = full;
-      });
+    try {
+      final repo = await resolveWidgetProviderFuture(
+        ref,
+        tenancyAuthRepositoryProvider,
+      );
+      final res = await repo.verifyDeviceAuditIntegrity(session);
+      final engine = await resolveWidgetProviderFuture(
+        ref,
+        localSyncEngineProvider,
+      );
+      final full = await engine.verifyLocalIntegrity(session);
+      if (mounted) {
+        setState(() {
+          _auditVerification = res;
+          _fullIntegrityReport = full;
+        });
+      }
+    } on Object catch (e) {
+      if (mounted) {
+        showHishabSnackBar(context, message: '$e', isError: true);
+      }
     }
   }
 
@@ -475,25 +602,36 @@ class _SettingsWorkspaceScreenState
                             HishabPermission.businessSettingsManage,
                           )
                           ? (selected) async {
-                              final updated = Set<BusinessCategory>.from(
-                                session.business.categories,
-                              );
-                              if (selected) {
-                                updated.add(cat);
-                              } else if (updated.length > 1) {
-                                updated.remove(cat);
+                              try {
+                                final updated = Set<BusinessCategory>.from(
+                                  session.business.categories,
+                                );
+                                if (selected) {
+                                  updated.add(cat);
+                                } else if (updated.length > 1) {
+                                  updated.remove(cat);
+                                }
+                                final repo = await resolveWidgetProviderFuture(
+                                  ref,
+                                  tenancyAuthRepositoryProvider,
+                                );
+                                await repo.updateBusinessCategories(
+                                  session: session,
+                                  categories: updated.toList(),
+                                );
+                                await ref
+                                    .read(appSessionProvider.notifier)
+                                    .refreshSessionAndLicense();
+                                await _loadAll();
+                              } on Object catch (e) {
+                                if (mounted) {
+                                  showHishabSnackBar(
+                                    this.context,
+                                    message: '$e',
+                                    isError: true,
+                                  );
+                                }
                               }
-                              final repo = await ref.read(
-                                tenancyAuthRepositoryProvider.future,
-                              );
-                              await repo.updateBusinessCategories(
-                                session: session,
-                                categories: updated.toList(),
-                              );
-                              await ref
-                                  .read(appSessionProvider.notifier)
-                                  .refreshSessionAndLicense();
-                              await _loadAll();
                             }
                           : null,
                     ),
@@ -583,9 +721,25 @@ class _SettingsWorkspaceScreenState
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            '${_stores[i].name} (${_stores[i].code})',
-                            style: HishabTypography.bodyStrong,
+                          Wrap(
+                            spacing: HishabSpacing.xs,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              Text(
+                                '${_stores[i].name} (${_stores[i].code})',
+                                style: HishabTypography.bodyStrong,
+                              ),
+                              if (_stores[i].isDefault)
+                                const HishabStatusBadge(
+                                  label: 'Default',
+                                  tone: HishabStatusTone.primary,
+                                ),
+                              if (!_stores[i].isActive)
+                                const HishabStatusBadge(
+                                  label: 'Inactive',
+                                  tone: HishabStatusTone.error,
+                                ),
+                            ],
                           ),
                           Text(
                             'Stock mode: ${_stores[i].offlineStockMode.code}',
@@ -594,32 +748,56 @@ class _SettingsWorkspaceScreenState
                         ],
                       ),
                       if (session.hasPermission(HishabPermission.storeManage))
-                        HishabSecondaryButton(
-                          label:
-                              _stores[i].offlineStockMode ==
-                                  OfflineStockMode.strict
-                              ? 'Switch to Allocated'
-                              : 'Switch to Strict',
-                          compact: true,
-                          onPressed: () async {
-                            final next =
-                                _stores[i].offlineStockMode ==
-                                    OfflineStockMode.strict
-                                ? OfflineStockMode.allocated
-                                : OfflineStockMode.strict;
-                            final repo = await ref.read(
-                              tenancyAuthRepositoryProvider.future,
-                            );
-                            await repo.updateStoreOfflineMode(
-                              session: session,
-                              storeId: _stores[i].id,
-                              mode: next,
-                            );
-                            await ref
-                                .read(appSessionProvider.notifier)
-                                .refreshSessionAndLicense();
-                            await _loadAll();
-                          },
+                        Wrap(
+                          spacing: HishabSpacing.xs,
+                          children: [
+                            HishabSecondaryButton(
+                              label: 'Edit Store',
+                              icon: LucideIcons.pencil,
+                              compact: true,
+                              onPressed: () =>
+                                  _openEditStoreModal(session, _stores[i]),
+                            ),
+                            HishabSecondaryButton(
+                              label:
+                                  _stores[i].offlineStockMode ==
+                                      OfflineStockMode.strict
+                                  ? 'Switch to Allocated'
+                                  : 'Switch to Strict',
+                              compact: true,
+                              onPressed: () async {
+                                try {
+                                  final next =
+                                      _stores[i].offlineStockMode ==
+                                          OfflineStockMode.strict
+                                      ? OfflineStockMode.allocated
+                                      : OfflineStockMode.strict;
+                                  final repo =
+                                      await resolveWidgetProviderFuture(
+                                        ref,
+                                        tenancyAuthRepositoryProvider,
+                                      );
+                                  await repo.updateStoreOfflineMode(
+                                    session: session,
+                                    storeId: _stores[i].id,
+                                    mode: next,
+                                  );
+                                  await ref
+                                      .read(appSessionProvider.notifier)
+                                      .refreshSessionAndLicense();
+                                  await _loadAll();
+                                } on Object catch (e) {
+                                  if (mounted) {
+                                    showHishabSnackBar(
+                                      this.context,
+                                      message: '$e',
+                                      isError: true,
+                                    );
+                                  }
+                                }
+                              },
+                            ),
+                          ],
                         ),
                     ],
                   ),
@@ -706,14 +884,26 @@ class _SettingsWorkspaceScreenState
                                       destructive: true,
                                     );
                                     if (confirmed) {
-                                      final repo = await ref.read(
-                                        tenancyAuthRepositoryProvider.future,
-                                      );
-                                      await repo.revokeDevice(
-                                        session: session,
-                                        targetDeviceId: _devices[i].id,
-                                      );
-                                      await _loadAll();
+                                      try {
+                                        final repo =
+                                            await resolveWidgetProviderFuture(
+                                              ref,
+                                              tenancyAuthRepositoryProvider,
+                                            );
+                                        await repo.revokeDevice(
+                                          session: session,
+                                          targetDeviceId: _devices[i].id,
+                                        );
+                                        await _loadAll();
+                                      } on Object catch (e) {
+                                        if (mounted) {
+                                          showHishabSnackBar(
+                                            this.context,
+                                            message: '$e',
+                                            isError: true,
+                                          );
+                                        }
+                                      }
                                     }
                                   },
                                 ),
@@ -797,15 +987,60 @@ class _SettingsWorkspaceScreenState
                     ),
                   ),
                   HishabColumn<StaffUserEntity>(
-                    label: 'PIN',
+                    label: 'Stores',
+                    flex: 3,
+                    cellBuilder: (_, u) {
+                      final label = u.canAccessAllStores
+                          ? 'All Stores'
+                          : u.assignedStoreIds
+                                .map(
+                                  (id) =>
+                                      _stores
+                                          .where((s) => s.id == id)
+                                          .firstOrNull
+                                          ?.code ??
+                                      id,
+                                )
+                                .join(', ');
+                      return Text(
+                        label.isEmpty ? 'Default' : label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: HishabTypography.captionMeta,
+                      );
+                    },
+                  ),
+                  HishabColumn<StaffUserEntity>(
+                    label: 'Status / PIN',
                     flex: 2,
-                    cellBuilder: (_, u) => HishabStatusBadge(
-                      label: u.hasPin ? 'Enabled' : 'None',
-                      tone: u.hasPin
-                          ? HishabStatusTone.success
-                          : HishabStatusTone.neutral,
+                    cellBuilder: (_, u) => Wrap(
+                      spacing: 4,
+                      children: [
+                        HishabStatusBadge(
+                          label: u.isActive ? 'Active' : 'Disabled',
+                          tone: u.isActive
+                              ? HishabStatusTone.success
+                              : HishabStatusTone.error,
+                        ),
+                        if (u.hasPin)
+                          const HishabStatusBadge(
+                            label: 'PIN',
+                            tone: HishabStatusTone.neutral,
+                          ),
+                      ],
                     ),
                   ),
+                  if (session.hasPermission(HishabPermission.staffManage))
+                    HishabColumn<StaffUserEntity>(
+                      label: 'Manage',
+                      flex: 2,
+                      showInMobileCard: true,
+                      cellBuilder: (_, u) => HishabSecondaryButton(
+                        label: 'Edit Staff',
+                        compact: true,
+                        onPressed: () => _openEditStaffModal(session, u),
+                      ),
+                    ),
                 ],
               ),
             ],
@@ -858,9 +1093,26 @@ class _SettingsWorkspaceScreenState
                           ],
                         ),
                       ),
-                      HishabStatusBadge(
-                        label: '${_roles[i].permissions.length} caps',
-                        tone: HishabStatusTone.neutral,
+                      Wrap(
+                        spacing: HishabSpacing.xs,
+                        children: [
+                          HishabStatusBadge(
+                            label: '${_roles[i].permissions.length} caps',
+                            tone: HishabStatusTone.neutral,
+                          ),
+                          if (session.hasPermission(
+                                HishabPermission.roleManage,
+                              ) &&
+                              _roles[i].code != SystemRoleCode.owner.code)
+                            HishabSecondaryButton(
+                              label: 'Permissions',
+                              compact: true,
+                              onPressed: () => _openEditRolePermissionsModal(
+                                session,
+                                _roles[i],
+                              ),
+                            ),
+                        ],
                       ),
                     ],
                   ),
@@ -952,22 +1204,33 @@ class _SettingsWorkspaceScreenState
                             : 'Enable Cloud Sync',
                         compact: true,
                         onPressed: () async {
-                          final repo = await ref.read(
-                            tenancyAuthRepositoryProvider.future,
-                          );
-                          final nextMode =
-                              session.business.deploymentMode ==
-                                  DeploymentMode.cloudSynced
-                              ? DeploymentMode.localOnly
-                              : DeploymentMode.cloudSynced;
-                          await repo.updateBusinessDeploymentMode(
-                            session: session,
-                            mode: nextMode,
-                          );
-                          await ref
-                              .read(appSessionProvider.notifier)
-                              .refreshSessionAndLicense();
-                          await _loadAll();
+                          try {
+                            final repo = await resolveWidgetProviderFuture(
+                              ref,
+                              tenancyAuthRepositoryProvider,
+                            );
+                            final nextMode =
+                                session.business.deploymentMode ==
+                                    DeploymentMode.cloudSynced
+                                ? DeploymentMode.localOnly
+                                : DeploymentMode.cloudSynced;
+                            await repo.updateBusinessDeploymentMode(
+                              session: session,
+                              mode: nextMode,
+                            );
+                            await ref
+                                .read(appSessionProvider.notifier)
+                                .refreshSessionAndLicense();
+                            await _loadAll();
+                          } on Object catch (e) {
+                            if (mounted) {
+                              showHishabSnackBar(
+                                this.context,
+                                message: '$e',
+                                isError: true,
+                              );
+                            }
+                          }
                         },
                       ),
                       HishabPrimaryButton(
@@ -1067,16 +1330,27 @@ class _SettingsWorkspaceScreenState
                           label: 'Acknowledge',
                           compact: true,
                           onPressed: () async {
-                            final engine = await ref.read(
-                              localSyncEngineProvider.future,
-                            );
-                            await engine.acknowledgeConflict(
-                              session: session,
-                              conflictId: c.id,
-                            );
-                            ref
-                                .read(syncRuntimeProvider.notifier)
-                                .notifyLocalOutboxChanged();
+                            try {
+                              final engine = await resolveWidgetProviderFuture(
+                                ref,
+                                localSyncEngineProvider,
+                              );
+                              await engine.acknowledgeConflict(
+                                session: session,
+                                conflictId: c.id,
+                              );
+                              ref
+                                  .read(syncRuntimeProvider.notifier)
+                                  .notifyLocalOutboxChanged();
+                            } on Object catch (e) {
+                              if (mounted) {
+                                showHishabSnackBar(
+                                  this.context,
+                                  message: '$e',
+                                  isError: true,
+                                );
+                              }
+                            }
                           },
                         )
                       else
@@ -1185,13 +1459,77 @@ class _SettingsWorkspaceScreenState
                 ),
               ],
               const SizedBox(height: HishabSpacing.sm),
-              HishabDataTable<AuditLogEntity>(
-                items: _auditLogs,
-                mobileCardTitle: (a) => a.actionCode,
-                emptyTitle: 'No audit events',
-                emptyMessage: 'Audit events appear as actions are recorded.',
+              Wrap(
+                spacing: HishabSpacing.sm,
+                runSpacing: HishabSpacing.xs,
+                children: [
+                  SizedBox(
+                    width: 220,
+                    child: HishabDropdownField<String?>(
+                      label: 'Filter by Staff',
+                      value: _activityStaffFilterId,
+                      items: [
+                        const DropdownMenuItem<String?>(
+                          value: null,
+                          child: Text('All Staff Members'),
+                        ),
+                        ..._staff.map(
+                          (u) => DropdownMenuItem<String?>(
+                            value: u.id,
+                            child: Text(u.fullName),
+                          ),
+                        ),
+                      ],
+                      onChanged: (v) {
+                        setState(() => _activityStaffFilterId = v);
+                        _loadAll();
+                      },
+                    ),
+                  ),
+                  SizedBox(
+                    width: 220,
+                    child: HishabSearchField(
+                      controller: _activitySearchCtrl,
+                      hintText: 'Filter action (e.g. SALE, STAFF, DENIED)',
+                      onChanged: (val) {
+                        _activityActionFilter = val;
+                        _loadAll();
+                      },
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: HishabSpacing.sm),
+              HishabDataTable<StaffActivityLogEntry>(
+                items: _activityLogs,
+                mobileCardTitle: (a) => '${a.actionCode} · ${a.actorName}',
+                emptyTitle: 'No activity events',
+                emptyMessage:
+                    'Staff activity events appear as actions are recorded.',
                 columns: [
-                  HishabColumn<AuditLogEntity>(
+                  HishabColumn<StaffActivityLogEntry>(
+                    label: 'Staff',
+                    flex: 2,
+                    cellBuilder: (_, a) => Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          a.actorName,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: HishabTypography.bodyCompact.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        Text(
+                          a.actorRoleName,
+                          style: HishabTypography.captionMeta,
+                        ),
+                      ],
+                    ),
+                  ),
+                  HishabColumn<StaffActivityLogEntry>(
                     label: 'Action',
                     flex: 3,
                     cellBuilder: (_, a) => Text(
@@ -1203,13 +1541,17 @@ class _SettingsWorkspaceScreenState
                       ),
                     ),
                   ),
-                  HishabColumn<AuditLogEntity>(
-                    label: 'Entity',
+                  HishabColumn<StaffActivityLogEntry>(
+                    label: 'Store / Entity',
                     flex: 2,
-                    cellBuilder: (_, a) =>
-                        Text(a.entityType, style: HishabTypography.bodyCompact),
+                    cellBuilder: (_, a) => Text(
+                      '${a.storeName ?? 'Global'} · ${a.entityType}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: HishabTypography.captionMeta,
+                    ),
                   ),
-                  HishabColumn<AuditLogEntity>(
+                  HishabColumn<StaffActivityLogEntry>(
                     label: 'Time (UTC)',
                     flex: 2,
                     cellBuilder: (_, a) => Text(
@@ -1219,14 +1561,6 @@ class _SettingsWorkspaceScreenState
                           isUtc: true,
                         ),
                       ),
-                      style: HishabTypography.numericCell,
-                    ),
-                  ),
-                  HishabColumn<AuditLogEntity>(
-                    label: 'Chain Hash',
-                    flex: 2,
-                    cellBuilder: (_, a) => Text(
-                      a.entryHash.substring(0, 12),
                       style: HishabTypography.numericCell,
                     ),
                   ),
@@ -1292,9 +1626,130 @@ class _SettingsWorkspaceScreenState
               style: HishabTypography.captionMeta,
             ),
           ],
+          if (session.hasPermission(HishabPermission.backupCreateRestore)) ...[
+            const SizedBox(height: HishabSpacing.md),
+            const Divider(),
+            const SizedBox(height: HishabSpacing.sm),
+            Text(
+              'Encrypted Local Backup & Restore',
+              style: HishabTypography.bodyStrong,
+            ),
+            const SizedBox(height: HishabSpacing.xs),
+            Wrap(
+              spacing: HishabSpacing.xs,
+              runSpacing: HishabSpacing.xs,
+              children: [
+                HishabSecondaryButton(
+                  label: 'Export Backup (.hbfbak)',
+                  icon: LucideIcons.download,
+                  compact: true,
+                  onPressed: () => _openBackupExportFlow(session),
+                ),
+                HishabSecondaryButton(
+                  label: 'Verify & Restore Backup',
+                  icon: LucideIcons.upload,
+                  compact: true,
+                  onPressed: () => _openBackupRestoreFlow(session),
+                ),
+              ],
+            ),
+          ],
         ],
       ),
     );
+  }
+
+  Future<void> _openBackupExportFlow(AuthenticatedStaffSession session) async {
+    final pass = await showHishabAdaptiveSheetOrDialog<String>(
+      context: context,
+      title: 'Export Encrypted Business Backup',
+      subtitle:
+          'Exports AES-256-GCM encrypted, SHA-256 verified business records.',
+      bodyBuilder: (ctx) => _BackupPassphraseFormBody(
+        modalCtx: ctx,
+        confirmLabel: 'Choose Destination & Export',
+      ),
+    );
+    if (pass == null || !mounted) return;
+    try {
+      final backupRepo = await resolveWidgetProviderFuture(
+        ref,
+        backupRestoreRepositoryProvider,
+      );
+      final encoded = await backupRepo.exportEncryptedBackupJson(
+        session: session,
+        passphrase: pass.trim().isEmpty ? null : pass.trim(),
+      );
+      final stamp = DateFormat('yyyyMMdd_HHmmss').format(DateTime.now());
+      final saved = await FilePicker.saveFile(
+        dialogTitle: 'Save HishabFlow Encrypted Backup',
+        fileName: 'hishabflow_backup_$stamp.hbfbak',
+        bytes: utf8.encode(encoded),
+      );
+      if (mounted) {
+        showHishabSnackBar(
+          context,
+          message: saved != null
+              ? 'Encrypted backup exported cleanly.'
+              : 'Backup export cancelled.',
+        );
+        await _loadAll();
+      }
+    } on Object catch (e) {
+      if (mounted) {
+        showHishabSnackBar(context, message: '$e', isError: true);
+      }
+    }
+  }
+
+  Future<void> _openBackupRestoreFlow(AuthenticatedStaffSession session) async {
+    try {
+      final picked = await FilePicker.pickFile(
+        dialogTitle: 'Select HishabFlow Backup (.hbfbak)',
+        type: FileType.any,
+      );
+      if (picked == null || !mounted) return;
+      final bytes = await picked.readAsBytes();
+      final raw = utf8.decode(bytes);
+      if (!mounted) return;
+
+      final pass = await showHishabAdaptiveSheetOrDialog<String>(
+        context: context,
+        title: 'Verify & Restore Backup',
+        subtitle: 'Enter backup passphrase if encrypted with one, or leave blank for device vault key. Replaces current business data atomically.',
+        bodyBuilder: (ctx) => _BackupPassphraseFormBody(
+          modalCtx: ctx,
+          confirmLabel: 'Verify & Restore Now',
+          destructive: true,
+        ),
+      );
+      if (pass == null || !mounted) return;
+
+      final backupRepo = await resolveWidgetProviderFuture(
+        ref,
+        backupRestoreRepositoryProvider,
+      );
+      final outcome = await backupRepo.restoreBackupFromJson(
+        session: session,
+        rawEnvelope: raw,
+        passphrase: pass.trim().isEmpty ? null : pass.trim(),
+      );
+      if (mounted) {
+        await ref.read(appSessionProvider.notifier).refreshSessionAndLicense();
+        await _loadAll();
+        if (mounted) {
+          showHishabSnackBar(
+            context,
+            message:
+                'Restored ${outcome.restoredRowCount} rows across ${outcome.restoredTableCount} tables cleanly.',
+          );
+        }
+      }
+    } on Object catch (e) {
+      if (mounted) {
+        showHishabSnackBar(context, message: '$e', isError: true);
+      }
+    }
   }
 }
 
@@ -1334,7 +1789,10 @@ class _AddStoreFormBodyState extends State<_AddStoreFormBody> {
       _modalErr = null;
     });
     try {
-      final repo = await widget.ref.read(tenancyAuthRepositoryProvider.future);
+      final repo = await resolveWidgetProviderFuture(
+        widget.ref,
+        tenancyAuthRepositoryProvider,
+      );
       await repo.createStore(
         session: widget.session,
         name: _nameCtrl.text,
@@ -1485,7 +1943,10 @@ class _AddStaffFormBodyState extends State<_AddStaffFormBody> {
       _modalErr = null;
     });
     try {
-      final repo = await widget.ref.read(tenancyAuthRepositoryProvider.future);
+      final repo = await resolveWidgetProviderFuture(
+        widget.ref,
+        tenancyAuthRepositoryProvider,
+      );
       await repo.createStaffUser(
         session: widget.session,
         fullName: _nameCtrl.text,
@@ -1633,7 +2094,10 @@ class _CustomRoleFormBodyState extends State<_CustomRoleFormBody> {
       _modalErr = null;
     });
     try {
-      final repo = await widget.ref.read(tenancyAuthRepositoryProvider.future);
+      final repo = await resolveWidgetProviderFuture(
+        widget.ref,
+        tenancyAuthRepositoryProvider,
+      );
       await repo.createCustomRole(
         session: widget.session,
         name: _nameCtrl.text,
@@ -1755,7 +2219,10 @@ class _ActivateLicenseFormBodyState extends State<_ActivateLicenseFormBody> {
       _modalErr = null;
     });
     try {
-      final repo = await widget.ref.read(tenancyAuthRepositoryProvider.future);
+      final repo = await resolveWidgetProviderFuture(
+        widget.ref,
+        tenancyAuthRepositoryProvider,
+      );
       await repo.activateLicenseToken(
         session: widget.session,
         tokenString: _tokenCtrl.text,
@@ -2105,7 +2572,10 @@ class _EditDeviceFormBodyState extends State<_EditDeviceFormBody> {
       _modalErr = null;
     });
     try {
-      final repo = await widget.ref.read(tenancyAuthRepositoryProvider.future);
+      final repo = await resolveWidgetProviderFuture(
+        widget.ref,
+        tenancyAuthRepositoryProvider,
+      );
       await repo.registerOrUpdateDevice(
         session: widget.session,
         deviceId: widget.device.id,
@@ -2178,6 +2648,75 @@ class _EditDeviceFormBodyState extends State<_EditDeviceFormBody> {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _BackupPassphraseFormBody extends StatefulWidget {
+  const _BackupPassphraseFormBody({
+    required this.modalCtx,
+    required this.confirmLabel,
+    this.destructive = false,
+  });
+
+  final BuildContext modalCtx;
+  final String confirmLabel;
+  final bool destructive;
+
+  @override
+  State<_BackupPassphraseFormBody> createState() =>
+      _BackupPassphraseFormBodyState();
+}
+
+class _BackupPassphraseFormBodyState extends State<_BackupPassphraseFormBody> {
+  final _passCtrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _passCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TextFormField(
+          controller: _passCtrl,
+          obscureText: true,
+          decoration: const InputDecoration(
+            labelText: 'Backup Passphrase (Optional)',
+            hintText: 'Leave blank to use local hardware vault key',
+          ),
+        ),
+        const SizedBox(height: HishabSpacing.md),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            HishabSecondaryButton(
+              label: 'Cancel',
+              onPressed: () => Navigator.of(widget.modalCtx).pop(),
+            ),
+            const SizedBox(width: HishabSpacing.xs),
+            if (widget.destructive)
+              HishabDangerButton(
+                label: widget.confirmLabel,
+                icon: LucideIcons.upload,
+                onPressed: () =>
+                    Navigator.of(widget.modalCtx).pop(_passCtrl.text),
+              )
+            else
+              HishabPrimaryButton(
+                label: widget.confirmLabel,
+                icon: LucideIcons.download,
+                onPressed: () =>
+                    Navigator.of(widget.modalCtx).pop(_passCtrl.text),
+              ),
+          ],
+        ),
+      ],
     );
   }
 }

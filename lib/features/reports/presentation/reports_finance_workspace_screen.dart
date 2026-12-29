@@ -8,20 +8,32 @@ import '../../../core/domain/catalog_inventory_models.dart';
 import '../../../core/domain/finance_models.dart';
 import '../../../core/domain/pos_models.dart';
 import '../../../core/domain/rbac_permissions.dart';
+import '../../../core/domain/reporting_models.dart';
 import '../../../core/domain/tenancy_models.dart';
 import '../../../core/domain/value_objects.dart';
 import '../../../core/state/app_database_provider.dart';
 import '../../../core/state/app_session_provider.dart';
+import '../../../data/local/repositories/reporting_analytics_repository.dart';
 import '../../inventory/presentation/widgets/stock_adjustment_sheet_body.dart';
 import '../../inventory/presentation/widgets/stock_transfer_sheet_body.dart';
 import '../../pos/presentation/widgets/shift_dialogs.dart';
+import 'widgets/advanced_reports_views.dart';
 import 'widgets/stock_audit_dialog.dart';
 
 enum _ReportsFinanceTab {
   pnl('Profit & Loss', LucideIcons.trendingUp),
+  consolidated('Consolidated Business', LucideIcons.building2),
+  sales('Sales Report', LucideIcons.receipt),
+  purchases('Purchase Report', LucideIcons.packagePlus),
+  products('Product Performance', LucideIcons.barChart3),
+  expenses('Expense Report', LucideIcons.walletCards),
+  reconciliation('Payment Reconciliation', LucideIcons.arrowLeftRight),
   cashShifts('Cash Reconciliation & Shifts', LucideIcons.calculator),
+  lowStockExpiry('Low-Stock & Expiry', LucideIcons.triangleAlert),
+  discrepancies('Stock Discrepancies', LucideIcons.scale),
   stockAudits('Stock Audits', LucideIcons.clipboardCheck),
-  transfersDamage('Transfers & Damage', LucideIcons.arrowLeftRight);
+  transfersDamage('Transfers & Damage', LucideIcons.truck),
+  activity('Staff Activity Logs', LucideIcons.history);
 
   const _ReportsFinanceTab(this.label, this.icon);
   final String label;
@@ -39,7 +51,9 @@ enum _DateRangePreset {
 }
 
 class ReportsFinanceWorkspaceScreen extends ConsumerStatefulWidget {
-  const ReportsFinanceWorkspaceScreen({super.key});
+  const ReportsFinanceWorkspaceScreen({super.key, this.initialTabKey});
+
+  final String? initialTabKey;
 
   @override
   ConsumerState<ReportsFinanceWorkspaceScreen> createState() =>
@@ -51,6 +65,9 @@ class _ReportsFinanceWorkspaceScreenState
   _ReportsFinanceTab _activeTab = _ReportsFinanceTab.pnl;
   _DateRangePreset _datePreset = _DateRangePreset.allTime;
   String? _storeFilterId;
+  int _expiryWindowDays = 30;
+  String? _activityStaffId;
+  String _activityQuery = '';
   bool _loading = false;
   String? _error;
 
@@ -58,6 +75,17 @@ class _ReportsFinanceWorkspaceScreenState
   String? _loadedStoreId;
 
   ProfitAndLossReport? _pnl;
+  ConsolidatedBusinessReport? _consolidated;
+  SalesReportSummary? _salesReport;
+  PurchaseReportSummary? _purchaseReport;
+  ProductPerformanceReport? _productPerf;
+  ExpenseReportSummary? _expenseReport;
+  PaymentReconciliationReport? _paymentReconciliation;
+  LowStockExpiryReport? _lowStockExpiry;
+  StockDiscrepancyReport? _discrepancies;
+  List<StaffActivityLogEntry> _activityLogs = const [];
+  List<StaffUserEntity> _staffUsers = const [];
+
   List<CashShiftEntity> _shifts = const [];
   String? _selectedShiftId;
   CashShiftReconciliationSummary? _selectedShiftSummary;
@@ -65,6 +93,42 @@ class _ReportsFinanceWorkspaceScreenState
   List<ProductAggregate> _products = const [];
   List<MeasureUnitEntity> _units = const [];
   List<StockMovementEntity> _movements = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    _activeTab = _tabFromKey(widget.initialTabKey) ?? _ReportsFinanceTab.pnl;
+  }
+
+  @override
+  void didUpdateWidget(covariant ReportsFinanceWorkspaceScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.initialTabKey != widget.initialTabKey) {
+      final target = _tabFromKey(widget.initialTabKey);
+      if (target != null) {
+        _activeTab = target;
+      }
+    }
+  }
+
+  _ReportsFinanceTab? _tabFromKey(String? key) {
+    return switch (key?.toLowerCase()) {
+      'pnl' => _ReportsFinanceTab.pnl,
+      'consolidated' => _ReportsFinanceTab.consolidated,
+      'sales' => _ReportsFinanceTab.sales,
+      'purchases' => _ReportsFinanceTab.purchases,
+      'products' => _ReportsFinanceTab.products,
+      'expenses' => _ReportsFinanceTab.expenses,
+      'reconciliation' => _ReportsFinanceTab.reconciliation,
+      'cashshifts' => _ReportsFinanceTab.cashShifts,
+      'lowstock' || 'lowstockexpiry' => _ReportsFinanceTab.lowStockExpiry,
+      'discrepancies' => _ReportsFinanceTab.discrepancies,
+      'stockaudits' => _ReportsFinanceTab.stockAudits,
+      'transfers' => _ReportsFinanceTab.transfersDamage,
+      'activity' => _ReportsFinanceTab.activity,
+      _ => null,
+    };
+  }
 
   @override
   void didChangeDependencies() {
@@ -81,18 +145,44 @@ class _ReportsFinanceWorkspaceScreenState
   }
 
   List<_ReportsFinanceTab> _permittedTabs(AuthenticatedStaffSession s) {
+    final canCostProfit =
+        s.hasPermission(HishabPermission.reportProfitMargin) &&
+        s.hasPermission(HishabPermission.catalogViewCost);
+    final wideScope = ReportingAnalyticsRepository.hasBusinessWideStoreScope(s);
+
     return <_ReportsFinanceTab>[
-      if (s.hasPermission(HishabPermission.reportProfitMargin))
-        _ReportsFinanceTab.pnl,
+      if (canCostProfit) _ReportsFinanceTab.pnl,
+      if (canCostProfit && wideScope) _ReportsFinanceTab.consolidated,
+      if (s.hasPermission(HishabPermission.reportSalesOperational))
+        _ReportsFinanceTab.sales,
+      if (s.hasPermission(HishabPermission.purchaseViewCreate) &&
+          s.hasPermission(HishabPermission.catalogViewCost))
+        _ReportsFinanceTab.purchases,
+      if (s.hasPermission(HishabPermission.reportSalesOperational))
+        _ReportsFinanceTab.products,
+      if (s.hasPermission(HishabPermission.expenseManage) ||
+          s.hasPermission(HishabPermission.reportProfitMargin))
+        _ReportsFinanceTab.expenses,
+      if (s.hasPermission(HishabPermission.reportSalesOperational) ||
+          s.hasPermission(HishabPermission.reportProfitMargin) ||
+          s.hasPermission(HishabPermission.reportShiftOwn))
+        _ReportsFinanceTab.reconciliation,
       if (s.hasPermission(HishabPermission.reportShiftOwn) ||
           s.hasPermission(HishabPermission.posShiftManage))
         _ReportsFinanceTab.cashShifts,
+      if (s.hasPermission(HishabPermission.inventoryViewStock))
+        _ReportsFinanceTab.lowStockExpiry,
+      if (s.hasPermission(HishabPermission.inventoryAdjust) ||
+          s.hasPermission(HishabPermission.reportSalesOperational))
+        _ReportsFinanceTab.discrepancies,
       if (s.hasPermission(HishabPermission.inventoryAdjust) ||
           s.hasPermission(HishabPermission.inventoryViewStock))
         _ReportsFinanceTab.stockAudits,
       if (s.hasPermission(HishabPermission.inventoryTransfer) ||
           s.hasPermission(HishabPermission.inventoryAdjust))
         _ReportsFinanceTab.transfersDamage,
+      if (s.hasPermission(HishabPermission.auditView))
+        _ReportsFinanceTab.activity,
     ];
   }
 
@@ -139,16 +229,132 @@ class _ReportsFinanceWorkspaceScreenState
       );
       final posRepo = await ref.read(posRepositoryProvider.future);
       final catRepo = await ref.read(catalogInventoryRepositoryProvider.future);
+      final rptRepo = await ref.read(
+        reportingAnalyticsRepositoryProvider.future,
+      );
+      final authRepo = await resolveWidgetProviderFuture(
+        ref,
+        tenancyAuthRepositoryProvider,
+      );
 
       final (fromMs, toMs) = _resolvePeriodRange();
-      final pnl = session.hasPermission(HishabPermission.reportProfitMargin)
+      final canCostProfit =
+          session.hasPermission(HishabPermission.reportProfitMargin) &&
+          session.hasPermission(HishabPermission.catalogViewCost);
+      final wideScope = ReportingAnalyticsRepository.hasBusinessWideStoreScope(
+        session,
+      );
+      final scopedStore = wideScope
+          ? _storeFilterId
+          : (_storeFilterId ?? session.activeStore.id);
+
+      final pnl = canCostProfit
           ? await finRepo.generateProfitAndLossReport(
               session: session,
-              storeId: _storeFilterId,
+              storeId: scopedStore,
               fromMs: fromMs,
               toMs: toMs,
             )
           : null;
+
+      final consolidated = (canCostProfit && wideScope)
+          ? await rptRepo.getConsolidatedBusinessReport(
+              session: session,
+              fromMs: fromMs,
+              toMs: toMs,
+            )
+          : null;
+
+      final canOpsSales = session.hasPermission(
+        HishabPermission.reportSalesOperational,
+      );
+      final salesRpt = canOpsSales
+          ? await rptRepo.getSalesReport(
+              session: session,
+              storeId: scopedStore,
+              fromMs: fromMs,
+              toMs: toMs,
+            )
+          : null;
+
+      final purchaseRpt =
+          (session.hasPermission(HishabPermission.purchaseViewCreate) &&
+              session.hasPermission(HishabPermission.catalogViewCost))
+          ? await rptRepo.getPurchaseReport(
+              session: session,
+              storeId: scopedStore,
+              fromMs: fromMs,
+              toMs: toMs,
+            )
+          : null;
+
+      final prodPerfRpt = canOpsSales
+          ? await rptRepo.getProductPerformanceReport(
+              session: session,
+              storeId: scopedStore,
+              fromMs: fromMs,
+              toMs: toMs,
+            )
+          : null;
+
+      final expenseRpt =
+          (session.hasPermission(HishabPermission.expenseManage) ||
+              session.hasPermission(HishabPermission.reportProfitMargin))
+          ? await rptRepo.getExpenseReport(
+              session: session,
+              storeId: scopedStore,
+              fromMs: fromMs,
+              toMs: toMs,
+            )
+          : null;
+
+      final canRec =
+          canOpsSales ||
+          session.hasPermission(HishabPermission.reportProfitMargin) ||
+          session.hasPermission(HishabPermission.reportShiftOwn);
+      final paymentRecRpt = canRec
+          ? await rptRepo.getPaymentReconciliationReport(
+              session: session,
+              storeId: scopedStore,
+              fromMs: fromMs,
+              toMs: toMs,
+            )
+          : null;
+
+      final lowExpRpt =
+          session.hasPermission(HishabPermission.inventoryViewStock)
+          ? await rptRepo.getLowStockExpiryReport(
+              session: session,
+              storeId: scopedStore,
+              withinDays: _expiryWindowDays,
+            )
+          : null;
+
+      final discRpt =
+          (session.hasPermission(HishabPermission.inventoryAdjust) ||
+              canOpsSales)
+          ? await rptRepo.getStockDiscrepancyReport(
+              session: session,
+              storeId: scopedStore,
+              fromMs: fromMs,
+              toMs: toMs,
+            )
+          : null;
+
+      final actLogs = session.hasPermission(HishabPermission.auditView)
+          ? await rptRepo.listStaffActivityLogs(
+              session: session,
+              storeId: scopedStore,
+              staffUserId: _activityStaffId,
+              actionFilter: _activityQuery,
+              fromMs: fromMs,
+              toMs: toMs,
+            )
+          : const <StaffActivityLogEntry>[];
+
+      final staffList = session.hasPermission(HishabPermission.staffView)
+          ? await authRepo.listStaffUsers(session)
+          : const <StaffUserEntity>[];
 
       final canShifts =
           session.hasPermission(HishabPermission.reportShiftOwn) ||
@@ -156,7 +362,7 @@ class _ReportsFinanceWorkspaceScreenState
       final shifts = canShifts
           ? await posRepo.listCashShifts(
               session: session,
-              storeId: _storeFilterId ?? session.activeStore.id,
+              storeId: scopedStore ?? session.activeStore.id,
             )
           : const <CashShiftEntity>[];
 
@@ -178,7 +384,7 @@ class _ReportsFinanceWorkspaceScreenState
       final audits = canViewStock
           ? await finRepo.listStockAudits(
               session: session,
-              storeId: _storeFilterId,
+              storeId: scopedStore,
             )
           : const <StockAuditRecord>[];
 
@@ -191,7 +397,7 @@ class _ReportsFinanceWorkspaceScreenState
       final moves = session.hasPermission(HishabPermission.inventoryViewStock)
           ? await catRepo.listStockMovements(
               session: session,
-              storeId: _storeFilterId,
+              storeId: scopedStore,
               limit: 80,
             )
           : const <StockMovementEntity>[];
@@ -199,6 +405,16 @@ class _ReportsFinanceWorkspaceScreenState
       if (!mounted) return;
       setState(() {
         _pnl = pnl;
+        _consolidated = consolidated;
+        _salesReport = salesRpt;
+        _purchaseReport = purchaseRpt;
+        _productPerf = prodPerfRpt;
+        _expenseReport = expenseRpt;
+        _paymentReconciliation = paymentRecRpt;
+        _lowStockExpiry = lowExpRpt;
+        _discrepancies = discRpt;
+        _activityLogs = actLogs;
+        _staffUsers = staffList;
         _shifts = shifts;
         _selectedShiftId = shiftIdToShow;
         _selectedShiftSummary = shiftSummary;
@@ -323,147 +539,276 @@ class _ReportsFinanceWorkspaceScreenState
     final curr = RegionalCurrency.fromCode(session.business.currencyCode);
     final colors = context.hishabColors;
 
-    return Padding(
-      padding: const EdgeInsets.all(HishabSpacing.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Wrap(
-            spacing: HishabSpacing.sm,
-            runSpacing: HishabSpacing.sm,
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Reports & Financial Statements',
-                    style: HishabTypography.pageTitle,
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    session.hasPermission(HishabPermission.reportProfitMargin)
-                        ? 'Historical Cost P&L, Cash Reconciliation, Shift Closing, Stock Audits & Transfers'
-                        : 'Shift Cash Reconciliation & Counter Summary',
-                    style: HishabTypography.captionMeta.copyWith(
-                      color: colors.textMuted,
-                    ),
-                  ),
-                ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final isCompact = constraints.maxWidth < 700;
+        final tabChips = <Widget>[
+          for (final tab in permittedTabs)
+            ChoiceChip(
+              avatar: Icon(
+                tab.icon,
+                size: 16,
+                color: effectiveTab == tab ? colors.primary : colors.textMuted,
               ),
+              label: Text(tab.label),
+              selected: effectiveTab == tab,
+              onSelected: (_) => setState(() => _activeTab = tab),
+            ),
+        ];
+
+        return Padding(
+          padding: EdgeInsets.all(
+            isCompact ? HishabSpacing.sm : HishabSpacing.md,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
               Wrap(
-                spacing: HishabSpacing.xs,
+                spacing: HishabSpacing.sm,
                 runSpacing: HishabSpacing.xs,
+                alignment: WrapAlignment.spaceBetween,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  SizedBox(
-                    width: 190,
-                    child: HishabDropdownField<String?>(
-                      label: 'Store Scope',
-                      value: _storeFilterId,
-                      items: [
-                        if (session.hasPermission(HishabPermission.storeManage))
-                          const DropdownMenuItem<String?>(
-                            value: null,
-                            child: Text('All Accessible Stores'),
-                          ),
-                        ...session.accessibleStores.map(
-                          (s) => DropdownMenuItem<String?>(
-                            value: s.id,
-                            child: Text(s.name),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Reports & Financial Statements',
+                        style: HishabTypography.pageTitle,
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        session.hasPermission(
+                              HishabPermission.reportProfitMargin,
+                            )
+                            ? 'Historical Cost P&L, Cash Reconciliation, Shift Closing, Stock Audits & Transfers'
+                            : 'Shift Cash Reconciliation & Counter Summary',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: HishabTypography.captionMeta.copyWith(
+                          color: colors.textMuted,
+                        ),
+                      ),
+                    ],
+                  ),
+                  Wrap(
+                    spacing: HishabSpacing.xs,
+                    runSpacing: HishabSpacing.xs,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      SizedBox(
+                        width: isCompact ? 160 : 190,
+                        child: HishabDropdownField<String?>(
+                          label: 'Store Scope',
+                          value: _storeFilterId,
+                          items: [
+                            if (ReportingAnalyticsRepository.hasBusinessWideStoreScope(
+                              session,
+                            ))
+                              const DropdownMenuItem<String?>(
+                                value: null,
+                                child: Text(
+                                  'All Accessible Stores',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ...session.accessibleStores.map(
+                              (s) => DropdownMenuItem<String?>(
+                                value: s.id,
+                                child: Text(
+                                  s.name,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ),
+                          ],
+                          onChanged: (v) {
+                            setState(() => _storeFilterId = v);
+                            _loadAll();
+                          },
+                        ),
+                      ),
+                      if (effectiveTab != _ReportsFinanceTab.cashShifts &&
+                          effectiveTab != _ReportsFinanceTab.lowStockExpiry)
+                        SizedBox(
+                          width: isCompact ? 128 : 160,
+                          child: HishabDropdownField<_DateRangePreset>(
+                            label: 'Period',
+                            value: _datePreset,
+                            items: _DateRangePreset.values
+                                .map(
+                                  (p) => DropdownMenuItem(
+                                    value: p,
+                                    child: Text(
+                                      p.label,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                )
+                                .toList(),
+                            onChanged: (v) {
+                              if (v != null) {
+                                setState(() => _datePreset = v);
+                                _loadAll();
+                              }
+                            },
                           ),
                         ),
-                      ],
-                      onChanged: (v) {
-                        setState(() => _storeFilterId = v);
-                        _loadAll();
-                      },
-                    ),
-                  ),
-                  if (effectiveTab == _ReportsFinanceTab.pnl)
-                    SizedBox(
-                      width: 160,
-                      child: HishabDropdownField<_DateRangePreset>(
-                        label: 'Period',
-                        value: _datePreset,
-                        items: _DateRangePreset.values
-                            .map(
-                              (p) => DropdownMenuItem(
-                                value: p,
-                                child: Text(p.label),
-                              ),
-                            )
-                            .toList(),
-                        onChanged: (v) {
-                          if (v != null) {
-                            setState(() => _datePreset = v);
-                            _loadAll();
-                          }
-                        },
+                      HishabSecondaryButton(
+                        label: 'Refresh',
+                        icon: LucideIcons.refreshCw,
+                        compact: true,
+                        onPressed: _loadAll,
                       ),
-                    ),
-                  HishabSecondaryButton(
-                    label: 'Refresh',
-                    icon: LucideIcons.refreshCw,
-                    compact: true,
-                    onPressed: _loadAll,
+                    ],
                   ),
                 ],
               ),
-            ],
-          ),
-          const SizedBox(height: HishabSpacing.sm),
-          Wrap(
-            spacing: HishabSpacing.xs,
-            runSpacing: HishabSpacing.xs,
-            children: [
-              for (final tab in permittedTabs)
-                ChoiceChip(
-                  avatar: Icon(
-                    tab.icon,
-                    size: 16,
-                    color: effectiveTab == tab
-                        ? colors.primary
-                        : colors.textMuted,
+              SizedBox(height: isCompact ? HishabSpacing.xs : HishabSpacing.sm),
+              if (isCompact)
+                SizedBox(
+                  height: 44,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: tabChips.length,
+                    separatorBuilder: (_, _) =>
+                        const SizedBox(width: HishabSpacing.xs),
+                    itemBuilder: (_, idx) => tabChips[idx],
                   ),
-                  label: Text(tab.label),
-                  selected: effectiveTab == tab,
-                  onSelected: (_) => setState(() => _activeTab = tab),
+                )
+              else
+                Wrap(
+                  spacing: HishabSpacing.xs,
+                  runSpacing: HishabSpacing.xs,
+                  children: tabChips,
                 ),
+              SizedBox(height: isCompact ? HishabSpacing.sm : HishabSpacing.md),
+              if (_error != null) ...[
+                HishabErrorState(
+                  title: 'Report Load Failed',
+                  message: _error!,
+                  retryLabel: 'Retry',
+                  onRetry: _loadAll,
+                ),
+                const SizedBox(height: HishabSpacing.md),
+              ],
+              Expanded(
+                child: _loading
+                    ? const HishabLoadingState(
+                        message:
+                            'Calculating decimal-safe financial metrics...',
+                      )
+                    : switch (effectiveTab) {
+                        _ReportsFinanceTab.pnl => _buildPnlTab(curr),
+                        _ReportsFinanceTab.consolidated =>
+                          _consolidated != null
+                              ? ConsolidatedBusinessReportView(
+                                  report: _consolidated!,
+                                  currency: curr,
+                                )
+                              : const HishabLoadingState(
+                                  message: 'Loading consolidated report...',
+                                ),
+                        _ReportsFinanceTab.sales =>
+                          _salesReport != null
+                              ? SalesReportView(
+                                  report: _salesReport!,
+                                  currency: curr,
+                                )
+                              : const HishabLoadingState(
+                                  message: 'Loading sales report...',
+                                ),
+                        _ReportsFinanceTab.purchases =>
+                          _purchaseReport != null
+                              ? PurchaseReportView(
+                                  report: _purchaseReport!,
+                                  currency: curr,
+                                )
+                              : const HishabLoadingState(
+                                  message: 'Loading purchase report...',
+                                ),
+                        _ReportsFinanceTab.products =>
+                          _productPerf != null
+                              ? ProductPerformanceReportView(
+                                  report: _productPerf!,
+                                  currency: curr,
+                                )
+                              : const HishabLoadingState(
+                                  message: 'Analyzing product velocity...',
+                                ),
+                        _ReportsFinanceTab.expenses =>
+                          _expenseReport != null
+                              ? ExpenseReportView(
+                                  report: _expenseReport!,
+                                  currency: curr,
+                                )
+                              : const HishabLoadingState(
+                                  message: 'Loading expense report...',
+                                ),
+                        _ReportsFinanceTab.reconciliation =>
+                          _paymentReconciliation != null
+                              ? PaymentReconciliationReportView(
+                                  report: _paymentReconciliation!,
+                                  currency: curr,
+                                )
+                              : const HishabLoadingState(
+                                  message: 'Reconciling payment methods...',
+                                ),
+                        _ReportsFinanceTab.cashShifts => _buildCashShiftsTab(
+                          session,
+                          curr,
+                        ),
+                        _ReportsFinanceTab.lowStockExpiry =>
+                          _lowStockExpiry != null
+                              ? LowStockExpiryReportView(
+                                  report: _lowStockExpiry!,
+                                  currency: curr,
+                                  onChangeWindowDays: (days) {
+                                    setState(() => _expiryWindowDays = days);
+                                    _loadAll();
+                                  },
+                                )
+                              : const HishabLoadingState(
+                                  message: 'Checking low stock & expiry...',
+                                ),
+                        _ReportsFinanceTab.discrepancies =>
+                          _discrepancies != null
+                              ? StockDiscrepancyReportView(
+                                  report: _discrepancies!,
+                                  currency: curr,
+                                )
+                              : const HishabLoadingState(
+                                  message: 'Loading stock discrepancies...',
+                                ),
+                        _ReportsFinanceTab.stockAudits => _buildStockAuditsTab(
+                          session,
+                          curr,
+                        ),
+                        _ReportsFinanceTab.transfersDamage =>
+                          _buildTransfersDamageTab(session, curr),
+                        _ReportsFinanceTab.activity =>
+                          StaffActivityLogsReportView(
+                            logs: _activityLogs,
+                            staffUsers: _staffUsers,
+                            selectedStaffId: _activityStaffId,
+                            onSelectStaffId: (id) {
+                              setState(() => _activityStaffId = id);
+                              _loadAll();
+                            },
+                            onSearchChanged: (q) {
+                              _activityQuery = q;
+                              _loadAll();
+                            },
+                          ),
+                      },
+              ),
             ],
           ),
-          const SizedBox(height: HishabSpacing.md),
-          if (_error != null) ...[
-            HishabErrorState(
-              title: 'Report Load Failed',
-              message: _error!,
-              retryLabel: 'Retry',
-              onRetry: _loadAll,
-            ),
-            const SizedBox(height: HishabSpacing.md),
-          ],
-          Expanded(
-            child: _loading
-                ? const HishabLoadingState(
-                    message: 'Calculating decimal-safe financial metrics...',
-                  )
-                : switch (effectiveTab) {
-                    _ReportsFinanceTab.pnl => _buildPnlTab(curr),
-                    _ReportsFinanceTab.cashShifts => _buildCashShiftsTab(
-                      session,
-                      curr,
-                    ),
-                    _ReportsFinanceTab.stockAudits => _buildStockAuditsTab(
-                      session,
-                      curr,
-                    ),
-                    _ReportsFinanceTab.transfersDamage =>
-                      _buildTransfersDamageTab(session, curr),
-                  },
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 

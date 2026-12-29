@@ -8,6 +8,8 @@ import '../../core/domain/pos_models.dart';
 import '../../core/domain/sync_models.dart';
 import '../../core/domain/tenancy_models.dart';
 import '../../core/domain/value_objects.dart';
+import '../../core/security/password_hasher.dart';
+import 'cloud_server_rbac_gateway.dart';
 import 'cloud_sync_authority_server.dart';
 
 /// Client-to-server transport contract supporting local in-process testing,
@@ -133,12 +135,23 @@ class DirectSyncTransport implements SyncTransportPort {
   }
 }
 
-/// Real loopback `dart:io` HTTP JSON server exposing [CloudSyncAuthorityServer].
+/// Real loopback `dart:io` HTTP JSON server exposing [CloudSyncAuthorityServer]
+/// and server-authorized RBAC endpoints via [CloudServerRbacGateway].
 /// Supports clean `stop()` / `start()` restarts over persistent disk SQLite files.
 class HttpLoopbackSyncServer {
-  HttpLoopbackSyncServer(this.authority);
+  HttpLoopbackSyncServer(
+    this.authority, {
+    CloudServerRbacGateway? rbacGateway,
+    PasswordHasher? passwordHasher,
+  }) : rbac =
+           rbacGateway ??
+           CloudServerRbacGateway(
+             authority: authority,
+             passwordHasher: passwordHasher,
+           );
 
   final CloudSyncAuthorityServer authority;
+  final CloudServerRbacGateway rbac;
   HttpServer? _httpServer;
 
   int get port {
@@ -265,6 +278,161 @@ class HttpLoopbackSyncServer {
         return;
       }
 
+      if (req.method == 'POST' && path == '/api/auth/login') {
+        final body = await _readJsonBody(req);
+        final login = await rbac.authenticateStaff(
+          businessId: body['businessId'] as String,
+          username: body['username'] as String,
+          secret: body['secret'] as String,
+          isPin: body['isPin'] as bool? ?? false,
+          deviceId: body['deviceId'] as String,
+        );
+        await _writeJson(req.response, HttpStatus.ok, login.toJson());
+        return;
+      }
+
+      if (path.startsWith('/api/')) {
+        final body = req.method == 'POST'
+            ? await _readJsonBody(req)
+            : <String, dynamic>{};
+        final token = _extractBearerToken(req, body);
+
+        if (req.method == 'POST' && path == '/api/staff/list') {
+          final staff = await rbac.fetchStaffUsers(authToken: token);
+          await _writeJson(req.response, HttpStatus.ok, {'items': staff});
+          return;
+        }
+        if (req.method == 'POST' && path == '/api/staff/save') {
+          final saved = await rbac.saveStaffUser(
+            authToken: token,
+            existingStaffUserId: body['existingStaffUserId'] as String?,
+            fullName: body['fullName'] as String,
+            username: body['username'] as String?,
+            password: body['password'] as String?,
+            pin: body['pin'] as String?,
+            roleId: body['roleId'] as String,
+            storeIds: ((body['storeIds'] as List?) ?? const [])
+                .map((e) => e.toString())
+                .toList(),
+            canAccessAllStores: body['canAccessAllStores'] as bool? ?? false,
+            isActive: body['isActive'] as bool? ?? true,
+          );
+          await _writeJson(req.response, HttpStatus.ok, saved);
+          return;
+        }
+        if (req.method == 'POST' && path == '/api/stores/list') {
+          final stores = await rbac.fetchStores(authToken: token);
+          await _writeJson(req.response, HttpStatus.ok, {'items': stores});
+          return;
+        }
+        if (req.method == 'POST' && path == '/api/stores/save') {
+          final saved = await rbac.saveStore(
+            authToken: token,
+            existingStoreId: body['existingStoreId'] as String?,
+            name: body['name'] as String,
+            code: body['code'] as String,
+            address: body['address'] as String?,
+            phone: body['phone'] as String?,
+            offlineStockMode: OfflineStockMode.fromCode(
+              body['offlineStockMode'] as String? ?? 'strict',
+            ),
+            isActive: body['isActive'] as bool? ?? true,
+          );
+          await _writeJson(req.response, HttpStatus.ok, saved);
+          return;
+        }
+        if (req.method == 'POST' && path == '/api/reports/dashboard') {
+          final data = await rbac.fetchDashboardSummary(
+            authToken: token,
+            storeId: body['storeId'] as String?,
+            fromMs: (body['fromMs'] as num?)?.toInt(),
+            toMs: (body['toMs'] as num?)?.toInt(),
+          );
+          await _writeJson(req.response, HttpStatus.ok, data);
+          return;
+        }
+        if (req.method == 'POST' && path == '/api/reports/pnl') {
+          final data = await rbac.fetchProfitAndLossReport(
+            authToken: token,
+            storeId: body['storeId'] as String?,
+            fromMs: (body['fromMs'] as num?)?.toInt(),
+            toMs: (body['toMs'] as num?)?.toInt(),
+          );
+          await _writeJson(req.response, HttpStatus.ok, data);
+          return;
+        }
+        if (req.method == 'POST' && path == '/api/reports/consolidated') {
+          final data = await rbac.fetchConsolidatedReport(
+            authToken: token,
+            fromMs: (body['fromMs'] as num?)?.toInt(),
+            toMs: (body['toMs'] as num?)?.toInt(),
+          );
+          await _writeJson(req.response, HttpStatus.ok, data);
+          return;
+        }
+        if (req.method == 'POST' && path == '/api/reports/sales') {
+          final data = await rbac.fetchSalesReport(
+            authToken: token,
+            storeId: body['storeId'] as String?,
+            fromMs: (body['fromMs'] as num?)?.toInt(),
+            toMs: (body['toMs'] as num?)?.toInt(),
+          );
+          await _writeJson(req.response, HttpStatus.ok, data);
+          return;
+        }
+        if (req.method == 'POST' && path == '/api/reports/purchases') {
+          final data = await rbac.fetchPurchaseReport(
+            authToken: token,
+            storeId: body['storeId'] as String?,
+            fromMs: (body['fromMs'] as num?)?.toInt(),
+            toMs: (body['toMs'] as num?)?.toInt(),
+          );
+          await _writeJson(req.response, HttpStatus.ok, data);
+          return;
+        }
+        if (req.method == 'POST' && path == '/api/reports/expenses') {
+          final data = await rbac.fetchExpenseReport(
+            authToken: token,
+            storeId: body['storeId'] as String?,
+            fromMs: (body['fromMs'] as num?)?.toInt(),
+            toMs: (body['toMs'] as num?)?.toInt(),
+          );
+          await _writeJson(req.response, HttpStatus.ok, data);
+          return;
+        }
+        if (req.method == 'POST' && path == '/api/reports/discrepancies') {
+          final data = await rbac.fetchStockDiscrepancyReport(
+            authToken: token,
+            storeId: body['storeId'] as String?,
+            fromMs: (body['fromMs'] as num?)?.toInt(),
+            toMs: (body['toMs'] as num?)?.toInt(),
+          );
+          await _writeJson(req.response, HttpStatus.ok, data);
+          return;
+        }
+        if (req.method == 'POST' && path == '/api/activity-logs') {
+          final items = await rbac.fetchActivityLogs(
+            authToken: token,
+            storeId: body['storeId'] as String?,
+            staffUserId: body['staffUserId'] as String?,
+            actionFilter: body['actionFilter'] as String?,
+            limit: (body['limit'] as num?)?.toInt() ?? 100,
+          );
+          await _writeJson(req.response, HttpStatus.ok, {'items': items});
+          return;
+        }
+        if (req.method == 'POST' && path == '/api/sync/push-authorized') {
+          final resp = await rbac.pushAuthorizedOutbox(
+            authToken: token,
+            request: SyncPushBatchRequest.fromJson(
+              (body['request'] as Map).cast<String, dynamic>(),
+            ),
+          );
+          await _writeJson(req.response, HttpStatus.ok, resp.toJson());
+          return;
+        }
+      }
+
       await _writeJson(req.response, HttpStatus.notFound, <String, Object?>{
         'error': 'Unknown route $path',
       });
@@ -281,6 +449,14 @@ class HttpLoopbackSyncServer {
         <String, Object?>{'error': e.toString(), 'retryable': true},
       );
     }
+  }
+
+  String _extractBearerToken(HttpRequest req, Map<String, dynamic> body) {
+    final header = req.headers.value(HttpHeaders.authorizationHeader);
+    if (header != null && header.toLowerCase().startsWith('bearer ')) {
+      return header.substring(7).trim();
+    }
+    return (body['authToken'] as String?) ?? '';
   }
 
   Future<Map<String, dynamic>> _readJsonBody(HttpRequest req) async {
@@ -347,15 +523,17 @@ class HttpSyncTransportClient implements SyncTransportPort {
 
   Future<Map<String, dynamic>> _postJson(
     String path,
-    Map<String, Object?> body,
-  ) async {
+    Map<String, Object?> body, {
+    String? authToken,
+  }) async {
     try {
+      final headers = <String, String>{
+        'content-type': 'application/json',
+        if (authToken != null && authToken.isNotEmpty)
+          'authorization': 'Bearer $authToken',
+      };
       final resp = await _client
-          .post(
-            baseUri.resolve(path),
-            headers: const {'content-type': 'application/json'},
-            body: jsonEncode(body),
-          )
+          .post(baseUri.resolve(path), headers: headers, body: jsonEncode(body))
           .timeout(requestTimeout);
       if (resp.statusCode >= 400) {
         final err = _extractErr(resp.body);
@@ -501,6 +679,31 @@ class HttpSyncTransportClient implements SyncTransportPort {
       'storeId': storeId,
     });
     return SyncPullResponse.fromJson(res);
+  }
+
+  Future<ServerLoginResult> authenticateStaffOnServer({
+    required String businessId,
+    required String username,
+    required String secret,
+    bool isPin = false,
+    required String deviceId,
+  }) async {
+    final res = await _postJson('/api/auth/login', <String, Object?>{
+      'businessId': businessId,
+      'username': username,
+      'secret': secret,
+      'isPin': isPin,
+      'deviceId': deviceId,
+    });
+    return ServerLoginResult.fromJson(res);
+  }
+
+  Future<Map<String, dynamic>> postAuthorizedEndpoint({
+    required String path,
+    required String authToken,
+    Map<String, Object?> body = const <String, Object?>{},
+  }) {
+    return _postJson(path, body, authToken: authToken);
   }
 }
 

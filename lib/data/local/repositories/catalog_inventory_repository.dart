@@ -1469,6 +1469,12 @@ class CatalogInventoryRepository {
     bool lowStockOnly = false,
   }) async {
     session.requirePermission(HishabPermission.catalogViewSell);
+    if (storeId != null && !session.canAccessStore(storeId)) {
+      throw const PermissionDeniedException(
+        HishabPermission.storeManage,
+        'Staff user does not have access to this store',
+      );
+    }
     final canViewCost = session.hasPermission(HishabPermission.catalogViewCost);
     final canViewStock = session.hasPermission(
       HishabPermission.inventoryViewStock,
@@ -1920,6 +1926,12 @@ class CatalogInventoryRepository {
     String? storeId,
   }) async {
     session.requirePermission(HishabPermission.inventoryViewStock);
+    if (storeId != null && !session.canAccessStore(storeId)) {
+      throw const PermissionDeniedException(
+        HishabPermission.storeManage,
+        'Staff user does not have access to this store',
+      );
+    }
     final products = await listProducts(
       session: session,
       storeId: storeId,
@@ -1959,6 +1971,12 @@ class CatalogInventoryRepository {
     int withinDays = 30,
   }) async {
     session.requirePermission(HishabPermission.inventoryViewStock);
+    if (storeId != null && !session.canAccessStore(storeId)) {
+      throw const PermissionDeniedException(
+        HishabPermission.storeManage,
+        'Staff user does not have access to this store',
+      );
+    }
     final nowMs = _clockUtcMs();
     final cutoffMs = nowMs + (withinDays * Duration.millisecondsPerDay);
     final products = await listProducts(session: session, storeId: storeId);
