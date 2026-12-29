@@ -15032,6 +15032,17 @@ class $SyncOutboxTable extends SyncOutbox
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _expectedVersionsJsonMeta =
+      const VerificationMeta('expectedVersionsJson');
+  @override
+  late final GeneratedColumn<String> expectedVersionsJson =
+      GeneratedColumn<String>(
+        'expected_versions_json',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
   static const VerificationMeta _statusMeta = const VerificationMeta('status');
   @override
   late final GeneratedColumn<String> status = GeneratedColumn<String>(
@@ -15077,6 +15088,28 @@ class $SyncOutboxTable extends SyncOutbox
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _leaseTokenMeta = const VerificationMeta(
+    'leaseToken',
+  );
+  @override
+  late final GeneratedColumn<String> leaseToken = GeneratedColumn<String>(
+    'lease_token',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _clientTimestampMsMeta = const VerificationMeta(
+    'clientTimestampMs',
+  );
+  @override
+  late final GeneratedColumn<int> clientTimestampMs = GeneratedColumn<int>(
+    'client_timestamp_ms',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
@@ -15110,10 +15143,13 @@ class $SyncOutboxTable extends SyncOutbox
     entityId,
     idempotencyKey,
     payloadJson,
+    expectedVersionsJson,
     status,
     attemptCount,
     nextRetryAt,
     lastError,
+    leaseToken,
+    clientTimestampMs,
     createdAt,
     ackedAt,
   ];
@@ -15207,6 +15243,15 @@ class $SyncOutboxTable extends SyncOutbox
     } else if (isInserting) {
       context.missing(_payloadJsonMeta);
     }
+    if (data.containsKey('expected_versions_json')) {
+      context.handle(
+        _expectedVersionsJsonMeta,
+        expectedVersionsJson.isAcceptableOrUnknown(
+          data['expected_versions_json']!,
+          _expectedVersionsJsonMeta,
+        ),
+      );
+    }
     if (data.containsKey('status')) {
       context.handle(
         _statusMeta,
@@ -15235,6 +15280,21 @@ class $SyncOutboxTable extends SyncOutbox
       context.handle(
         _lastErrorMeta,
         lastError.isAcceptableOrUnknown(data['last_error']!, _lastErrorMeta),
+      );
+    }
+    if (data.containsKey('lease_token')) {
+      context.handle(
+        _leaseTokenMeta,
+        leaseToken.isAcceptableOrUnknown(data['lease_token']!, _leaseTokenMeta),
+      );
+    }
+    if (data.containsKey('client_timestamp_ms')) {
+      context.handle(
+        _clientTimestampMsMeta,
+        clientTimestampMs.isAcceptableOrUnknown(
+          data['client_timestamp_ms']!,
+          _clientTimestampMsMeta,
+        ),
       );
     }
     if (data.containsKey('created_at')) {
@@ -15300,6 +15360,10 @@ class $SyncOutboxTable extends SyncOutbox
         DriftSqlType.string,
         data['${effectivePrefix}payload_json'],
       )!,
+      expectedVersionsJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}expected_versions_json'],
+      ),
       status: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}status'],
@@ -15315,6 +15379,14 @@ class $SyncOutboxTable extends SyncOutbox
       lastError: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}last_error'],
+      ),
+      leaseToken: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}lease_token'],
+      ),
+      clientTimestampMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}client_timestamp_ms'],
       ),
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
@@ -15343,10 +15415,13 @@ class SyncOutboxData extends DataClass implements Insertable<SyncOutboxData> {
   final String entityId;
   final String idempotencyKey;
   final String payloadJson;
+  final String? expectedVersionsJson;
   final String status;
   final int attemptCount;
   final int nextRetryAt;
   final String? lastError;
+  final String? leaseToken;
+  final int? clientTimestampMs;
   final int createdAt;
   final int? ackedAt;
   const SyncOutboxData({
@@ -15359,10 +15434,13 @@ class SyncOutboxData extends DataClass implements Insertable<SyncOutboxData> {
     required this.entityId,
     required this.idempotencyKey,
     required this.payloadJson,
+    this.expectedVersionsJson,
     required this.status,
     required this.attemptCount,
     required this.nextRetryAt,
     this.lastError,
+    this.leaseToken,
+    this.clientTimestampMs,
     required this.createdAt,
     this.ackedAt,
   });
@@ -15378,11 +15456,20 @@ class SyncOutboxData extends DataClass implements Insertable<SyncOutboxData> {
     map['entity_id'] = Variable<String>(entityId);
     map['idempotency_key'] = Variable<String>(idempotencyKey);
     map['payload_json'] = Variable<String>(payloadJson);
+    if (!nullToAbsent || expectedVersionsJson != null) {
+      map['expected_versions_json'] = Variable<String>(expectedVersionsJson);
+    }
     map['status'] = Variable<String>(status);
     map['attempt_count'] = Variable<int>(attemptCount);
     map['next_retry_at'] = Variable<int>(nextRetryAt);
     if (!nullToAbsent || lastError != null) {
       map['last_error'] = Variable<String>(lastError);
+    }
+    if (!nullToAbsent || leaseToken != null) {
+      map['lease_token'] = Variable<String>(leaseToken);
+    }
+    if (!nullToAbsent || clientTimestampMs != null) {
+      map['client_timestamp_ms'] = Variable<int>(clientTimestampMs);
     }
     map['created_at'] = Variable<int>(createdAt);
     if (!nullToAbsent || ackedAt != null) {
@@ -15402,12 +15489,21 @@ class SyncOutboxData extends DataClass implements Insertable<SyncOutboxData> {
       entityId: Value(entityId),
       idempotencyKey: Value(idempotencyKey),
       payloadJson: Value(payloadJson),
+      expectedVersionsJson: expectedVersionsJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(expectedVersionsJson),
       status: Value(status),
       attemptCount: Value(attemptCount),
       nextRetryAt: Value(nextRetryAt),
       lastError: lastError == null && nullToAbsent
           ? const Value.absent()
           : Value(lastError),
+      leaseToken: leaseToken == null && nullToAbsent
+          ? const Value.absent()
+          : Value(leaseToken),
+      clientTimestampMs: clientTimestampMs == null && nullToAbsent
+          ? const Value.absent()
+          : Value(clientTimestampMs),
       createdAt: Value(createdAt),
       ackedAt: ackedAt == null && nullToAbsent
           ? const Value.absent()
@@ -15430,10 +15526,15 @@ class SyncOutboxData extends DataClass implements Insertable<SyncOutboxData> {
       entityId: serializer.fromJson<String>(json['entityId']),
       idempotencyKey: serializer.fromJson<String>(json['idempotencyKey']),
       payloadJson: serializer.fromJson<String>(json['payloadJson']),
+      expectedVersionsJson: serializer.fromJson<String?>(
+        json['expectedVersionsJson'],
+      ),
       status: serializer.fromJson<String>(json['status']),
       attemptCount: serializer.fromJson<int>(json['attemptCount']),
       nextRetryAt: serializer.fromJson<int>(json['nextRetryAt']),
       lastError: serializer.fromJson<String?>(json['lastError']),
+      leaseToken: serializer.fromJson<String?>(json['leaseToken']),
+      clientTimestampMs: serializer.fromJson<int?>(json['clientTimestampMs']),
       createdAt: serializer.fromJson<int>(json['createdAt']),
       ackedAt: serializer.fromJson<int?>(json['ackedAt']),
     );
@@ -15451,10 +15552,13 @@ class SyncOutboxData extends DataClass implements Insertable<SyncOutboxData> {
       'entityId': serializer.toJson<String>(entityId),
       'idempotencyKey': serializer.toJson<String>(idempotencyKey),
       'payloadJson': serializer.toJson<String>(payloadJson),
+      'expectedVersionsJson': serializer.toJson<String?>(expectedVersionsJson),
       'status': serializer.toJson<String>(status),
       'attemptCount': serializer.toJson<int>(attemptCount),
       'nextRetryAt': serializer.toJson<int>(nextRetryAt),
       'lastError': serializer.toJson<String?>(lastError),
+      'leaseToken': serializer.toJson<String?>(leaseToken),
+      'clientTimestampMs': serializer.toJson<int?>(clientTimestampMs),
       'createdAt': serializer.toJson<int>(createdAt),
       'ackedAt': serializer.toJson<int?>(ackedAt),
     };
@@ -15470,10 +15574,13 @@ class SyncOutboxData extends DataClass implements Insertable<SyncOutboxData> {
     String? entityId,
     String? idempotencyKey,
     String? payloadJson,
+    Value<String?> expectedVersionsJson = const Value.absent(),
     String? status,
     int? attemptCount,
     int? nextRetryAt,
     Value<String?> lastError = const Value.absent(),
+    Value<String?> leaseToken = const Value.absent(),
+    Value<int?> clientTimestampMs = const Value.absent(),
     int? createdAt,
     Value<int?> ackedAt = const Value.absent(),
   }) => SyncOutboxData(
@@ -15486,10 +15593,17 @@ class SyncOutboxData extends DataClass implements Insertable<SyncOutboxData> {
     entityId: entityId ?? this.entityId,
     idempotencyKey: idempotencyKey ?? this.idempotencyKey,
     payloadJson: payloadJson ?? this.payloadJson,
+    expectedVersionsJson: expectedVersionsJson.present
+        ? expectedVersionsJson.value
+        : this.expectedVersionsJson,
     status: status ?? this.status,
     attemptCount: attemptCount ?? this.attemptCount,
     nextRetryAt: nextRetryAt ?? this.nextRetryAt,
     lastError: lastError.present ? lastError.value : this.lastError,
+    leaseToken: leaseToken.present ? leaseToken.value : this.leaseToken,
+    clientTimestampMs: clientTimestampMs.present
+        ? clientTimestampMs.value
+        : this.clientTimestampMs,
     createdAt: createdAt ?? this.createdAt,
     ackedAt: ackedAt.present ? ackedAt.value : this.ackedAt,
   );
@@ -15514,6 +15628,9 @@ class SyncOutboxData extends DataClass implements Insertable<SyncOutboxData> {
       payloadJson: data.payloadJson.present
           ? data.payloadJson.value
           : this.payloadJson,
+      expectedVersionsJson: data.expectedVersionsJson.present
+          ? data.expectedVersionsJson.value
+          : this.expectedVersionsJson,
       status: data.status.present ? data.status.value : this.status,
       attemptCount: data.attemptCount.present
           ? data.attemptCount.value
@@ -15522,6 +15639,12 @@ class SyncOutboxData extends DataClass implements Insertable<SyncOutboxData> {
           ? data.nextRetryAt.value
           : this.nextRetryAt,
       lastError: data.lastError.present ? data.lastError.value : this.lastError,
+      leaseToken: data.leaseToken.present
+          ? data.leaseToken.value
+          : this.leaseToken,
+      clientTimestampMs: data.clientTimestampMs.present
+          ? data.clientTimestampMs.value
+          : this.clientTimestampMs,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       ackedAt: data.ackedAt.present ? data.ackedAt.value : this.ackedAt,
     );
@@ -15539,10 +15662,13 @@ class SyncOutboxData extends DataClass implements Insertable<SyncOutboxData> {
           ..write('entityId: $entityId, ')
           ..write('idempotencyKey: $idempotencyKey, ')
           ..write('payloadJson: $payloadJson, ')
+          ..write('expectedVersionsJson: $expectedVersionsJson, ')
           ..write('status: $status, ')
           ..write('attemptCount: $attemptCount, ')
           ..write('nextRetryAt: $nextRetryAt, ')
           ..write('lastError: $lastError, ')
+          ..write('leaseToken: $leaseToken, ')
+          ..write('clientTimestampMs: $clientTimestampMs, ')
           ..write('createdAt: $createdAt, ')
           ..write('ackedAt: $ackedAt')
           ..write(')'))
@@ -15560,10 +15686,13 @@ class SyncOutboxData extends DataClass implements Insertable<SyncOutboxData> {
     entityId,
     idempotencyKey,
     payloadJson,
+    expectedVersionsJson,
     status,
     attemptCount,
     nextRetryAt,
     lastError,
+    leaseToken,
+    clientTimestampMs,
     createdAt,
     ackedAt,
   );
@@ -15580,10 +15709,13 @@ class SyncOutboxData extends DataClass implements Insertable<SyncOutboxData> {
           other.entityId == this.entityId &&
           other.idempotencyKey == this.idempotencyKey &&
           other.payloadJson == this.payloadJson &&
+          other.expectedVersionsJson == this.expectedVersionsJson &&
           other.status == this.status &&
           other.attemptCount == this.attemptCount &&
           other.nextRetryAt == this.nextRetryAt &&
           other.lastError == this.lastError &&
+          other.leaseToken == this.leaseToken &&
+          other.clientTimestampMs == this.clientTimestampMs &&
           other.createdAt == this.createdAt &&
           other.ackedAt == this.ackedAt);
 }
@@ -15598,10 +15730,13 @@ class SyncOutboxCompanion extends UpdateCompanion<SyncOutboxData> {
   final Value<String> entityId;
   final Value<String> idempotencyKey;
   final Value<String> payloadJson;
+  final Value<String?> expectedVersionsJson;
   final Value<String> status;
   final Value<int> attemptCount;
   final Value<int> nextRetryAt;
   final Value<String?> lastError;
+  final Value<String?> leaseToken;
+  final Value<int?> clientTimestampMs;
   final Value<int> createdAt;
   final Value<int?> ackedAt;
   final Value<int> rowid;
@@ -15615,10 +15750,13 @@ class SyncOutboxCompanion extends UpdateCompanion<SyncOutboxData> {
     this.entityId = const Value.absent(),
     this.idempotencyKey = const Value.absent(),
     this.payloadJson = const Value.absent(),
+    this.expectedVersionsJson = const Value.absent(),
     this.status = const Value.absent(),
     this.attemptCount = const Value.absent(),
     this.nextRetryAt = const Value.absent(),
     this.lastError = const Value.absent(),
+    this.leaseToken = const Value.absent(),
+    this.clientTimestampMs = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.ackedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -15633,10 +15771,13 @@ class SyncOutboxCompanion extends UpdateCompanion<SyncOutboxData> {
     required String entityId,
     required String idempotencyKey,
     required String payloadJson,
+    this.expectedVersionsJson = const Value.absent(),
     this.status = const Value.absent(),
     this.attemptCount = const Value.absent(),
     this.nextRetryAt = const Value.absent(),
     this.lastError = const Value.absent(),
+    this.leaseToken = const Value.absent(),
+    this.clientTimestampMs = const Value.absent(),
     required int createdAt,
     this.ackedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -15660,10 +15801,13 @@ class SyncOutboxCompanion extends UpdateCompanion<SyncOutboxData> {
     Expression<String>? entityId,
     Expression<String>? idempotencyKey,
     Expression<String>? payloadJson,
+    Expression<String>? expectedVersionsJson,
     Expression<String>? status,
     Expression<int>? attemptCount,
     Expression<int>? nextRetryAt,
     Expression<String>? lastError,
+    Expression<String>? leaseToken,
+    Expression<int>? clientTimestampMs,
     Expression<int>? createdAt,
     Expression<int>? ackedAt,
     Expression<int>? rowid,
@@ -15678,10 +15822,14 @@ class SyncOutboxCompanion extends UpdateCompanion<SyncOutboxData> {
       if (entityId != null) 'entity_id': entityId,
       if (idempotencyKey != null) 'idempotency_key': idempotencyKey,
       if (payloadJson != null) 'payload_json': payloadJson,
+      if (expectedVersionsJson != null)
+        'expected_versions_json': expectedVersionsJson,
       if (status != null) 'status': status,
       if (attemptCount != null) 'attempt_count': attemptCount,
       if (nextRetryAt != null) 'next_retry_at': nextRetryAt,
       if (lastError != null) 'last_error': lastError,
+      if (leaseToken != null) 'lease_token': leaseToken,
+      if (clientTimestampMs != null) 'client_timestamp_ms': clientTimestampMs,
       if (createdAt != null) 'created_at': createdAt,
       if (ackedAt != null) 'acked_at': ackedAt,
       if (rowid != null) 'rowid': rowid,
@@ -15698,10 +15846,13 @@ class SyncOutboxCompanion extends UpdateCompanion<SyncOutboxData> {
     Value<String>? entityId,
     Value<String>? idempotencyKey,
     Value<String>? payloadJson,
+    Value<String?>? expectedVersionsJson,
     Value<String>? status,
     Value<int>? attemptCount,
     Value<int>? nextRetryAt,
     Value<String?>? lastError,
+    Value<String?>? leaseToken,
+    Value<int?>? clientTimestampMs,
     Value<int>? createdAt,
     Value<int?>? ackedAt,
     Value<int>? rowid,
@@ -15716,10 +15867,13 @@ class SyncOutboxCompanion extends UpdateCompanion<SyncOutboxData> {
       entityId: entityId ?? this.entityId,
       idempotencyKey: idempotencyKey ?? this.idempotencyKey,
       payloadJson: payloadJson ?? this.payloadJson,
+      expectedVersionsJson: expectedVersionsJson ?? this.expectedVersionsJson,
       status: status ?? this.status,
       attemptCount: attemptCount ?? this.attemptCount,
       nextRetryAt: nextRetryAt ?? this.nextRetryAt,
       lastError: lastError ?? this.lastError,
+      leaseToken: leaseToken ?? this.leaseToken,
+      clientTimestampMs: clientTimestampMs ?? this.clientTimestampMs,
       createdAt: createdAt ?? this.createdAt,
       ackedAt: ackedAt ?? this.ackedAt,
       rowid: rowid ?? this.rowid,
@@ -15756,6 +15910,11 @@ class SyncOutboxCompanion extends UpdateCompanion<SyncOutboxData> {
     if (payloadJson.present) {
       map['payload_json'] = Variable<String>(payloadJson.value);
     }
+    if (expectedVersionsJson.present) {
+      map['expected_versions_json'] = Variable<String>(
+        expectedVersionsJson.value,
+      );
+    }
     if (status.present) {
       map['status'] = Variable<String>(status.value);
     }
@@ -15767,6 +15926,12 @@ class SyncOutboxCompanion extends UpdateCompanion<SyncOutboxData> {
     }
     if (lastError.present) {
       map['last_error'] = Variable<String>(lastError.value);
+    }
+    if (leaseToken.present) {
+      map['lease_token'] = Variable<String>(leaseToken.value);
+    }
+    if (clientTimestampMs.present) {
+      map['client_timestamp_ms'] = Variable<int>(clientTimestampMs.value);
     }
     if (createdAt.present) {
       map['created_at'] = Variable<int>(createdAt.value);
@@ -15792,10 +15957,13 @@ class SyncOutboxCompanion extends UpdateCompanion<SyncOutboxData> {
           ..write('entityId: $entityId, ')
           ..write('idempotencyKey: $idempotencyKey, ')
           ..write('payloadJson: $payloadJson, ')
+          ..write('expectedVersionsJson: $expectedVersionsJson, ')
           ..write('status: $status, ')
           ..write('attemptCount: $attemptCount, ')
           ..write('nextRetryAt: $nextRetryAt, ')
           ..write('lastError: $lastError, ')
+          ..write('leaseToken: $leaseToken, ')
+          ..write('clientTimestampMs: $clientTimestampMs, ')
           ..write('createdAt: $createdAt, ')
           ..write('ackedAt: $ackedAt, ')
           ..write('rowid: $rowid')
@@ -15865,6 +16033,50 @@ class $SyncCheckpointsTable extends SyncCheckpoints
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _lastAttemptedSyncAtMeta =
+      const VerificationMeta('lastAttemptedSyncAt');
+  @override
+  late final GeneratedColumn<int> lastAttemptedSyncAt = GeneratedColumn<int>(
+    'last_attempted_sync_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _estimatedClockOffsetMsMeta =
+      const VerificationMeta('estimatedClockOffsetMs');
+  @override
+  late final GeneratedColumn<int> estimatedClockOffsetMs = GeneratedColumn<int>(
+    'estimated_clock_offset_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _lastSyncErrorMeta = const VerificationMeta(
+    'lastSyncError',
+  );
+  @override
+  late final GeneratedColumn<String> lastSyncError = GeneratedColumn<String>(
+    'last_sync_error',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _connectionModeMeta = const VerificationMeta(
+    'connectionMode',
+  );
+  @override
+  late final GeneratedColumn<String> connectionMode = GeneratedColumn<String>(
+    'connection_mode',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('auto'),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -15872,6 +16084,10 @@ class $SyncCheckpointsTable extends SyncCheckpoints
     streamName,
     lastPulledServerSeq,
     lastSuccessfulSyncAt,
+    lastAttemptedSyncAt,
+    estimatedClockOffsetMs,
+    lastSyncError,
+    connectionMode,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -15924,6 +16140,42 @@ class $SyncCheckpointsTable extends SyncCheckpoints
         ),
       );
     }
+    if (data.containsKey('last_attempted_sync_at')) {
+      context.handle(
+        _lastAttemptedSyncAtMeta,
+        lastAttemptedSyncAt.isAcceptableOrUnknown(
+          data['last_attempted_sync_at']!,
+          _lastAttemptedSyncAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('estimated_clock_offset_ms')) {
+      context.handle(
+        _estimatedClockOffsetMsMeta,
+        estimatedClockOffsetMs.isAcceptableOrUnknown(
+          data['estimated_clock_offset_ms']!,
+          _estimatedClockOffsetMsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_sync_error')) {
+      context.handle(
+        _lastSyncErrorMeta,
+        lastSyncError.isAcceptableOrUnknown(
+          data['last_sync_error']!,
+          _lastSyncErrorMeta,
+        ),
+      );
+    }
+    if (data.containsKey('connection_mode')) {
+      context.handle(
+        _connectionModeMeta,
+        connectionMode.isAcceptableOrUnknown(
+          data['connection_mode']!,
+          _connectionModeMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -15957,6 +16209,22 @@ class $SyncCheckpointsTable extends SyncCheckpoints
         DriftSqlType.int,
         data['${effectivePrefix}last_successful_sync_at'],
       ),
+      lastAttemptedSyncAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}last_attempted_sync_at'],
+      ),
+      estimatedClockOffsetMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}estimated_clock_offset_ms'],
+      )!,
+      lastSyncError: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}last_sync_error'],
+      ),
+      connectionMode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}connection_mode'],
+      )!,
     );
   }
 
@@ -15972,12 +16240,20 @@ class SyncCheckpoint extends DataClass implements Insertable<SyncCheckpoint> {
   final String streamName;
   final int lastPulledServerSeq;
   final int? lastSuccessfulSyncAt;
+  final int? lastAttemptedSyncAt;
+  final int estimatedClockOffsetMs;
+  final String? lastSyncError;
+  final String connectionMode;
   const SyncCheckpoint({
     required this.id,
     required this.businessId,
     required this.streamName,
     required this.lastPulledServerSeq,
     this.lastSuccessfulSyncAt,
+    this.lastAttemptedSyncAt,
+    required this.estimatedClockOffsetMs,
+    this.lastSyncError,
+    required this.connectionMode,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -15989,6 +16265,14 @@ class SyncCheckpoint extends DataClass implements Insertable<SyncCheckpoint> {
     if (!nullToAbsent || lastSuccessfulSyncAt != null) {
       map['last_successful_sync_at'] = Variable<int>(lastSuccessfulSyncAt);
     }
+    if (!nullToAbsent || lastAttemptedSyncAt != null) {
+      map['last_attempted_sync_at'] = Variable<int>(lastAttemptedSyncAt);
+    }
+    map['estimated_clock_offset_ms'] = Variable<int>(estimatedClockOffsetMs);
+    if (!nullToAbsent || lastSyncError != null) {
+      map['last_sync_error'] = Variable<String>(lastSyncError);
+    }
+    map['connection_mode'] = Variable<String>(connectionMode);
     return map;
   }
 
@@ -16001,6 +16285,14 @@ class SyncCheckpoint extends DataClass implements Insertable<SyncCheckpoint> {
       lastSuccessfulSyncAt: lastSuccessfulSyncAt == null && nullToAbsent
           ? const Value.absent()
           : Value(lastSuccessfulSyncAt),
+      lastAttemptedSyncAt: lastAttemptedSyncAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastAttemptedSyncAt),
+      estimatedClockOffsetMs: Value(estimatedClockOffsetMs),
+      lastSyncError: lastSyncError == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncError),
+      connectionMode: Value(connectionMode),
     );
   }
 
@@ -16019,6 +16311,14 @@ class SyncCheckpoint extends DataClass implements Insertable<SyncCheckpoint> {
       lastSuccessfulSyncAt: serializer.fromJson<int?>(
         json['lastSuccessfulSyncAt'],
       ),
+      lastAttemptedSyncAt: serializer.fromJson<int?>(
+        json['lastAttemptedSyncAt'],
+      ),
+      estimatedClockOffsetMs: serializer.fromJson<int>(
+        json['estimatedClockOffsetMs'],
+      ),
+      lastSyncError: serializer.fromJson<String?>(json['lastSyncError']),
+      connectionMode: serializer.fromJson<String>(json['connectionMode']),
     );
   }
   @override
@@ -16030,6 +16330,10 @@ class SyncCheckpoint extends DataClass implements Insertable<SyncCheckpoint> {
       'streamName': serializer.toJson<String>(streamName),
       'lastPulledServerSeq': serializer.toJson<int>(lastPulledServerSeq),
       'lastSuccessfulSyncAt': serializer.toJson<int?>(lastSuccessfulSyncAt),
+      'lastAttemptedSyncAt': serializer.toJson<int?>(lastAttemptedSyncAt),
+      'estimatedClockOffsetMs': serializer.toJson<int>(estimatedClockOffsetMs),
+      'lastSyncError': serializer.toJson<String?>(lastSyncError),
+      'connectionMode': serializer.toJson<String>(connectionMode),
     };
   }
 
@@ -16039,6 +16343,10 @@ class SyncCheckpoint extends DataClass implements Insertable<SyncCheckpoint> {
     String? streamName,
     int? lastPulledServerSeq,
     Value<int?> lastSuccessfulSyncAt = const Value.absent(),
+    Value<int?> lastAttemptedSyncAt = const Value.absent(),
+    int? estimatedClockOffsetMs,
+    Value<String?> lastSyncError = const Value.absent(),
+    String? connectionMode,
   }) => SyncCheckpoint(
     id: id ?? this.id,
     businessId: businessId ?? this.businessId,
@@ -16047,6 +16355,15 @@ class SyncCheckpoint extends DataClass implements Insertable<SyncCheckpoint> {
     lastSuccessfulSyncAt: lastSuccessfulSyncAt.present
         ? lastSuccessfulSyncAt.value
         : this.lastSuccessfulSyncAt,
+    lastAttemptedSyncAt: lastAttemptedSyncAt.present
+        ? lastAttemptedSyncAt.value
+        : this.lastAttemptedSyncAt,
+    estimatedClockOffsetMs:
+        estimatedClockOffsetMs ?? this.estimatedClockOffsetMs,
+    lastSyncError: lastSyncError.present
+        ? lastSyncError.value
+        : this.lastSyncError,
+    connectionMode: connectionMode ?? this.connectionMode,
   );
   SyncCheckpoint copyWithCompanion(SyncCheckpointsCompanion data) {
     return SyncCheckpoint(
@@ -16063,6 +16380,18 @@ class SyncCheckpoint extends DataClass implements Insertable<SyncCheckpoint> {
       lastSuccessfulSyncAt: data.lastSuccessfulSyncAt.present
           ? data.lastSuccessfulSyncAt.value
           : this.lastSuccessfulSyncAt,
+      lastAttemptedSyncAt: data.lastAttemptedSyncAt.present
+          ? data.lastAttemptedSyncAt.value
+          : this.lastAttemptedSyncAt,
+      estimatedClockOffsetMs: data.estimatedClockOffsetMs.present
+          ? data.estimatedClockOffsetMs.value
+          : this.estimatedClockOffsetMs,
+      lastSyncError: data.lastSyncError.present
+          ? data.lastSyncError.value
+          : this.lastSyncError,
+      connectionMode: data.connectionMode.present
+          ? data.connectionMode.value
+          : this.connectionMode,
     );
   }
 
@@ -16073,7 +16402,11 @@ class SyncCheckpoint extends DataClass implements Insertable<SyncCheckpoint> {
           ..write('businessId: $businessId, ')
           ..write('streamName: $streamName, ')
           ..write('lastPulledServerSeq: $lastPulledServerSeq, ')
-          ..write('lastSuccessfulSyncAt: $lastSuccessfulSyncAt')
+          ..write('lastSuccessfulSyncAt: $lastSuccessfulSyncAt, ')
+          ..write('lastAttemptedSyncAt: $lastAttemptedSyncAt, ')
+          ..write('estimatedClockOffsetMs: $estimatedClockOffsetMs, ')
+          ..write('lastSyncError: $lastSyncError, ')
+          ..write('connectionMode: $connectionMode')
           ..write(')'))
         .toString();
   }
@@ -16085,6 +16418,10 @@ class SyncCheckpoint extends DataClass implements Insertable<SyncCheckpoint> {
     streamName,
     lastPulledServerSeq,
     lastSuccessfulSyncAt,
+    lastAttemptedSyncAt,
+    estimatedClockOffsetMs,
+    lastSyncError,
+    connectionMode,
   );
   @override
   bool operator ==(Object other) =>
@@ -16094,7 +16431,11 @@ class SyncCheckpoint extends DataClass implements Insertable<SyncCheckpoint> {
           other.businessId == this.businessId &&
           other.streamName == this.streamName &&
           other.lastPulledServerSeq == this.lastPulledServerSeq &&
-          other.lastSuccessfulSyncAt == this.lastSuccessfulSyncAt);
+          other.lastSuccessfulSyncAt == this.lastSuccessfulSyncAt &&
+          other.lastAttemptedSyncAt == this.lastAttemptedSyncAt &&
+          other.estimatedClockOffsetMs == this.estimatedClockOffsetMs &&
+          other.lastSyncError == this.lastSyncError &&
+          other.connectionMode == this.connectionMode);
 }
 
 class SyncCheckpointsCompanion extends UpdateCompanion<SyncCheckpoint> {
@@ -16103,6 +16444,10 @@ class SyncCheckpointsCompanion extends UpdateCompanion<SyncCheckpoint> {
   final Value<String> streamName;
   final Value<int> lastPulledServerSeq;
   final Value<int?> lastSuccessfulSyncAt;
+  final Value<int?> lastAttemptedSyncAt;
+  final Value<int> estimatedClockOffsetMs;
+  final Value<String?> lastSyncError;
+  final Value<String> connectionMode;
   final Value<int> rowid;
   const SyncCheckpointsCompanion({
     this.id = const Value.absent(),
@@ -16110,6 +16455,10 @@ class SyncCheckpointsCompanion extends UpdateCompanion<SyncCheckpoint> {
     this.streamName = const Value.absent(),
     this.lastPulledServerSeq = const Value.absent(),
     this.lastSuccessfulSyncAt = const Value.absent(),
+    this.lastAttemptedSyncAt = const Value.absent(),
+    this.estimatedClockOffsetMs = const Value.absent(),
+    this.lastSyncError = const Value.absent(),
+    this.connectionMode = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   SyncCheckpointsCompanion.insert({
@@ -16118,6 +16467,10 @@ class SyncCheckpointsCompanion extends UpdateCompanion<SyncCheckpoint> {
     required String streamName,
     this.lastPulledServerSeq = const Value.absent(),
     this.lastSuccessfulSyncAt = const Value.absent(),
+    this.lastAttemptedSyncAt = const Value.absent(),
+    this.estimatedClockOffsetMs = const Value.absent(),
+    this.lastSyncError = const Value.absent(),
+    this.connectionMode = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        businessId = Value(businessId),
@@ -16128,6 +16481,10 @@ class SyncCheckpointsCompanion extends UpdateCompanion<SyncCheckpoint> {
     Expression<String>? streamName,
     Expression<int>? lastPulledServerSeq,
     Expression<int>? lastSuccessfulSyncAt,
+    Expression<int>? lastAttemptedSyncAt,
+    Expression<int>? estimatedClockOffsetMs,
+    Expression<String>? lastSyncError,
+    Expression<String>? connectionMode,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -16138,6 +16495,12 @@ class SyncCheckpointsCompanion extends UpdateCompanion<SyncCheckpoint> {
         'last_pulled_server_seq': lastPulledServerSeq,
       if (lastSuccessfulSyncAt != null)
         'last_successful_sync_at': lastSuccessfulSyncAt,
+      if (lastAttemptedSyncAt != null)
+        'last_attempted_sync_at': lastAttemptedSyncAt,
+      if (estimatedClockOffsetMs != null)
+        'estimated_clock_offset_ms': estimatedClockOffsetMs,
+      if (lastSyncError != null) 'last_sync_error': lastSyncError,
+      if (connectionMode != null) 'connection_mode': connectionMode,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -16148,6 +16511,10 @@ class SyncCheckpointsCompanion extends UpdateCompanion<SyncCheckpoint> {
     Value<String>? streamName,
     Value<int>? lastPulledServerSeq,
     Value<int?>? lastSuccessfulSyncAt,
+    Value<int?>? lastAttemptedSyncAt,
+    Value<int>? estimatedClockOffsetMs,
+    Value<String?>? lastSyncError,
+    Value<String>? connectionMode,
     Value<int>? rowid,
   }) {
     return SyncCheckpointsCompanion(
@@ -16156,6 +16523,11 @@ class SyncCheckpointsCompanion extends UpdateCompanion<SyncCheckpoint> {
       streamName: streamName ?? this.streamName,
       lastPulledServerSeq: lastPulledServerSeq ?? this.lastPulledServerSeq,
       lastSuccessfulSyncAt: lastSuccessfulSyncAt ?? this.lastSuccessfulSyncAt,
+      lastAttemptedSyncAt: lastAttemptedSyncAt ?? this.lastAttemptedSyncAt,
+      estimatedClockOffsetMs:
+          estimatedClockOffsetMs ?? this.estimatedClockOffsetMs,
+      lastSyncError: lastSyncError ?? this.lastSyncError,
+      connectionMode: connectionMode ?? this.connectionMode,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -16180,6 +16552,20 @@ class SyncCheckpointsCompanion extends UpdateCompanion<SyncCheckpoint> {
         lastSuccessfulSyncAt.value,
       );
     }
+    if (lastAttemptedSyncAt.present) {
+      map['last_attempted_sync_at'] = Variable<int>(lastAttemptedSyncAt.value);
+    }
+    if (estimatedClockOffsetMs.present) {
+      map['estimated_clock_offset_ms'] = Variable<int>(
+        estimatedClockOffsetMs.value,
+      );
+    }
+    if (lastSyncError.present) {
+      map['last_sync_error'] = Variable<String>(lastSyncError.value);
+    }
+    if (connectionMode.present) {
+      map['connection_mode'] = Variable<String>(connectionMode.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -16194,6 +16580,2451 @@ class SyncCheckpointsCompanion extends UpdateCompanion<SyncCheckpoint> {
           ..write('streamName: $streamName, ')
           ..write('lastPulledServerSeq: $lastPulledServerSeq, ')
           ..write('lastSuccessfulSyncAt: $lastSuccessfulSyncAt, ')
+          ..write('lastAttemptedSyncAt: $lastAttemptedSyncAt, ')
+          ..write('estimatedClockOffsetMs: $estimatedClockOffsetMs, ')
+          ..write('lastSyncError: $lastSyncError, ')
+          ..write('connectionMode: $connectionMode, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SyncConflictsTable extends SyncConflicts
+    with TableInfo<$SyncConflictsTable, SyncConflict> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncConflictsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _businessIdMeta = const VerificationMeta(
+    'businessId',
+  );
+  @override
+  late final GeneratedColumn<String> businessId = GeneratedColumn<String>(
+    'business_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES businesses (id)',
+    ),
+  );
+  static const VerificationMeta _storeIdMeta = const VerificationMeta(
+    'storeId',
+  );
+  @override
+  late final GeneratedColumn<String> storeId = GeneratedColumn<String>(
+    'store_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deviceIdMeta = const VerificationMeta(
+    'deviceId',
+  );
+  @override
+  late final GeneratedColumn<String> deviceId = GeneratedColumn<String>(
+    'device_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _outboxIdMeta = const VerificationMeta(
+    'outboxId',
+  );
+  @override
+  late final GeneratedColumn<String> outboxId = GeneratedColumn<String>(
+    'outbox_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _operationTypeMeta = const VerificationMeta(
+    'operationType',
+  );
+  @override
+  late final GeneratedColumn<String> operationType = GeneratedColumn<String>(
+    'operation_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _entityTypeMeta = const VerificationMeta(
+    'entityType',
+  );
+  @override
+  late final GeneratedColumn<String> entityType = GeneratedColumn<String>(
+    'entity_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _entityIdMeta = const VerificationMeta(
+    'entityId',
+  );
+  @override
+  late final GeneratedColumn<String> entityId = GeneratedColumn<String>(
+    'entity_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _idempotencyKeyMeta = const VerificationMeta(
+    'idempotencyKey',
+  );
+  @override
+  late final GeneratedColumn<String> idempotencyKey = GeneratedColumn<String>(
+    'idempotency_key',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _conflictTypeMeta = const VerificationMeta(
+    'conflictType',
+  );
+  @override
+  late final GeneratedColumn<String> conflictType = GeneratedColumn<String>(
+    'conflict_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _reasonMeta = const VerificationMeta('reason');
+  @override
+  late final GeneratedColumn<String> reason = GeneratedColumn<String>(
+    'reason',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _originalPayloadJsonMeta =
+      const VerificationMeta('originalPayloadJson');
+  @override
+  late final GeneratedColumn<String> originalPayloadJson =
+      GeneratedColumn<String>(
+        'original_payload_json',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _serverSnapshotJsonMeta =
+      const VerificationMeta('serverSnapshotJson');
+  @override
+  late final GeneratedColumn<String> serverSnapshotJson =
+      GeneratedColumn<String>(
+        'server_snapshot_json',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _resolutionStatusMeta = const VerificationMeta(
+    'resolutionStatus',
+  );
+  @override
+  late final GeneratedColumn<String> resolutionStatus = GeneratedColumn<String>(
+    'resolution_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('unresolved'),
+  );
+  static const VerificationMeta _resolvedByUserIdMeta = const VerificationMeta(
+    'resolvedByUserId',
+  );
+  @override
+  late final GeneratedColumn<String> resolvedByUserId = GeneratedColumn<String>(
+    'resolved_by_user_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _resolutionNoteMeta = const VerificationMeta(
+    'resolutionNote',
+  );
+  @override
+  late final GeneratedColumn<String> resolutionNote = GeneratedColumn<String>(
+    'resolution_note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _resolvedAtMeta = const VerificationMeta(
+    'resolvedAt',
+  );
+  @override
+  late final GeneratedColumn<int> resolvedAt = GeneratedColumn<int>(
+    'resolved_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    businessId,
+    storeId,
+    deviceId,
+    outboxId,
+    operationType,
+    entityType,
+    entityId,
+    idempotencyKey,
+    conflictType,
+    reason,
+    originalPayloadJson,
+    serverSnapshotJson,
+    resolutionStatus,
+    resolvedByUserId,
+    resolutionNote,
+    resolvedAt,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_conflicts';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SyncConflict> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('business_id')) {
+      context.handle(
+        _businessIdMeta,
+        businessId.isAcceptableOrUnknown(data['business_id']!, _businessIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_businessIdMeta);
+    }
+    if (data.containsKey('store_id')) {
+      context.handle(
+        _storeIdMeta,
+        storeId.isAcceptableOrUnknown(data['store_id']!, _storeIdMeta),
+      );
+    }
+    if (data.containsKey('device_id')) {
+      context.handle(
+        _deviceIdMeta,
+        deviceId.isAcceptableOrUnknown(data['device_id']!, _deviceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_deviceIdMeta);
+    }
+    if (data.containsKey('outbox_id')) {
+      context.handle(
+        _outboxIdMeta,
+        outboxId.isAcceptableOrUnknown(data['outbox_id']!, _outboxIdMeta),
+      );
+    }
+    if (data.containsKey('operation_type')) {
+      context.handle(
+        _operationTypeMeta,
+        operationType.isAcceptableOrUnknown(
+          data['operation_type']!,
+          _operationTypeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_operationTypeMeta);
+    }
+    if (data.containsKey('entity_type')) {
+      context.handle(
+        _entityTypeMeta,
+        entityType.isAcceptableOrUnknown(data['entity_type']!, _entityTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entityTypeMeta);
+    }
+    if (data.containsKey('entity_id')) {
+      context.handle(
+        _entityIdMeta,
+        entityId.isAcceptableOrUnknown(data['entity_id']!, _entityIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entityIdMeta);
+    }
+    if (data.containsKey('idempotency_key')) {
+      context.handle(
+        _idempotencyKeyMeta,
+        idempotencyKey.isAcceptableOrUnknown(
+          data['idempotency_key']!,
+          _idempotencyKeyMeta,
+        ),
+      );
+    }
+    if (data.containsKey('conflict_type')) {
+      context.handle(
+        _conflictTypeMeta,
+        conflictType.isAcceptableOrUnknown(
+          data['conflict_type']!,
+          _conflictTypeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_conflictTypeMeta);
+    }
+    if (data.containsKey('reason')) {
+      context.handle(
+        _reasonMeta,
+        reason.isAcceptableOrUnknown(data['reason']!, _reasonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_reasonMeta);
+    }
+    if (data.containsKey('original_payload_json')) {
+      context.handle(
+        _originalPayloadJsonMeta,
+        originalPayloadJson.isAcceptableOrUnknown(
+          data['original_payload_json']!,
+          _originalPayloadJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_originalPayloadJsonMeta);
+    }
+    if (data.containsKey('server_snapshot_json')) {
+      context.handle(
+        _serverSnapshotJsonMeta,
+        serverSnapshotJson.isAcceptableOrUnknown(
+          data['server_snapshot_json']!,
+          _serverSnapshotJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('resolution_status')) {
+      context.handle(
+        _resolutionStatusMeta,
+        resolutionStatus.isAcceptableOrUnknown(
+          data['resolution_status']!,
+          _resolutionStatusMeta,
+        ),
+      );
+    }
+    if (data.containsKey('resolved_by_user_id')) {
+      context.handle(
+        _resolvedByUserIdMeta,
+        resolvedByUserId.isAcceptableOrUnknown(
+          data['resolved_by_user_id']!,
+          _resolvedByUserIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('resolution_note')) {
+      context.handle(
+        _resolutionNoteMeta,
+        resolutionNote.isAcceptableOrUnknown(
+          data['resolution_note']!,
+          _resolutionNoteMeta,
+        ),
+      );
+    }
+    if (data.containsKey('resolved_at')) {
+      context.handle(
+        _resolvedAtMeta,
+        resolvedAt.isAcceptableOrUnknown(data['resolved_at']!, _resolvedAtMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SyncConflict map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncConflict(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      businessId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}business_id'],
+      )!,
+      storeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}store_id'],
+      ),
+      deviceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}device_id'],
+      )!,
+      outboxId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}outbox_id'],
+      ),
+      operationType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}operation_type'],
+      )!,
+      entityType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity_type'],
+      )!,
+      entityId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity_id'],
+      )!,
+      idempotencyKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}idempotency_key'],
+      ),
+      conflictType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}conflict_type'],
+      )!,
+      reason: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reason'],
+      )!,
+      originalPayloadJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}original_payload_json'],
+      )!,
+      serverSnapshotJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}server_snapshot_json'],
+      ),
+      resolutionStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}resolution_status'],
+      )!,
+      resolvedByUserId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}resolved_by_user_id'],
+      ),
+      resolutionNote: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}resolution_note'],
+      ),
+      resolvedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}resolved_at'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $SyncConflictsTable createAlias(String alias) {
+    return $SyncConflictsTable(attachedDatabase, alias);
+  }
+}
+
+class SyncConflict extends DataClass implements Insertable<SyncConflict> {
+  final String id;
+  final String businessId;
+  final String? storeId;
+  final String deviceId;
+  final String? outboxId;
+  final String operationType;
+  final String entityType;
+  final String entityId;
+  final String? idempotencyKey;
+  final String conflictType;
+  final String reason;
+  final String originalPayloadJson;
+  final String? serverSnapshotJson;
+  final String resolutionStatus;
+  final String? resolvedByUserId;
+  final String? resolutionNote;
+  final int? resolvedAt;
+  final int createdAt;
+  const SyncConflict({
+    required this.id,
+    required this.businessId,
+    this.storeId,
+    required this.deviceId,
+    this.outboxId,
+    required this.operationType,
+    required this.entityType,
+    required this.entityId,
+    this.idempotencyKey,
+    required this.conflictType,
+    required this.reason,
+    required this.originalPayloadJson,
+    this.serverSnapshotJson,
+    required this.resolutionStatus,
+    this.resolvedByUserId,
+    this.resolutionNote,
+    this.resolvedAt,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['business_id'] = Variable<String>(businessId);
+    if (!nullToAbsent || storeId != null) {
+      map['store_id'] = Variable<String>(storeId);
+    }
+    map['device_id'] = Variable<String>(deviceId);
+    if (!nullToAbsent || outboxId != null) {
+      map['outbox_id'] = Variable<String>(outboxId);
+    }
+    map['operation_type'] = Variable<String>(operationType);
+    map['entity_type'] = Variable<String>(entityType);
+    map['entity_id'] = Variable<String>(entityId);
+    if (!nullToAbsent || idempotencyKey != null) {
+      map['idempotency_key'] = Variable<String>(idempotencyKey);
+    }
+    map['conflict_type'] = Variable<String>(conflictType);
+    map['reason'] = Variable<String>(reason);
+    map['original_payload_json'] = Variable<String>(originalPayloadJson);
+    if (!nullToAbsent || serverSnapshotJson != null) {
+      map['server_snapshot_json'] = Variable<String>(serverSnapshotJson);
+    }
+    map['resolution_status'] = Variable<String>(resolutionStatus);
+    if (!nullToAbsent || resolvedByUserId != null) {
+      map['resolved_by_user_id'] = Variable<String>(resolvedByUserId);
+    }
+    if (!nullToAbsent || resolutionNote != null) {
+      map['resolution_note'] = Variable<String>(resolutionNote);
+    }
+    if (!nullToAbsent || resolvedAt != null) {
+      map['resolved_at'] = Variable<int>(resolvedAt);
+    }
+    map['created_at'] = Variable<int>(createdAt);
+    return map;
+  }
+
+  SyncConflictsCompanion toCompanion(bool nullToAbsent) {
+    return SyncConflictsCompanion(
+      id: Value(id),
+      businessId: Value(businessId),
+      storeId: storeId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(storeId),
+      deviceId: Value(deviceId),
+      outboxId: outboxId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(outboxId),
+      operationType: Value(operationType),
+      entityType: Value(entityType),
+      entityId: Value(entityId),
+      idempotencyKey: idempotencyKey == null && nullToAbsent
+          ? const Value.absent()
+          : Value(idempotencyKey),
+      conflictType: Value(conflictType),
+      reason: Value(reason),
+      originalPayloadJson: Value(originalPayloadJson),
+      serverSnapshotJson: serverSnapshotJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(serverSnapshotJson),
+      resolutionStatus: Value(resolutionStatus),
+      resolvedByUserId: resolvedByUserId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(resolvedByUserId),
+      resolutionNote: resolutionNote == null && nullToAbsent
+          ? const Value.absent()
+          : Value(resolutionNote),
+      resolvedAt: resolvedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(resolvedAt),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory SyncConflict.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncConflict(
+      id: serializer.fromJson<String>(json['id']),
+      businessId: serializer.fromJson<String>(json['businessId']),
+      storeId: serializer.fromJson<String?>(json['storeId']),
+      deviceId: serializer.fromJson<String>(json['deviceId']),
+      outboxId: serializer.fromJson<String?>(json['outboxId']),
+      operationType: serializer.fromJson<String>(json['operationType']),
+      entityType: serializer.fromJson<String>(json['entityType']),
+      entityId: serializer.fromJson<String>(json['entityId']),
+      idempotencyKey: serializer.fromJson<String?>(json['idempotencyKey']),
+      conflictType: serializer.fromJson<String>(json['conflictType']),
+      reason: serializer.fromJson<String>(json['reason']),
+      originalPayloadJson: serializer.fromJson<String>(
+        json['originalPayloadJson'],
+      ),
+      serverSnapshotJson: serializer.fromJson<String?>(
+        json['serverSnapshotJson'],
+      ),
+      resolutionStatus: serializer.fromJson<String>(json['resolutionStatus']),
+      resolvedByUserId: serializer.fromJson<String?>(json['resolvedByUserId']),
+      resolutionNote: serializer.fromJson<String?>(json['resolutionNote']),
+      resolvedAt: serializer.fromJson<int?>(json['resolvedAt']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'businessId': serializer.toJson<String>(businessId),
+      'storeId': serializer.toJson<String?>(storeId),
+      'deviceId': serializer.toJson<String>(deviceId),
+      'outboxId': serializer.toJson<String?>(outboxId),
+      'operationType': serializer.toJson<String>(operationType),
+      'entityType': serializer.toJson<String>(entityType),
+      'entityId': serializer.toJson<String>(entityId),
+      'idempotencyKey': serializer.toJson<String?>(idempotencyKey),
+      'conflictType': serializer.toJson<String>(conflictType),
+      'reason': serializer.toJson<String>(reason),
+      'originalPayloadJson': serializer.toJson<String>(originalPayloadJson),
+      'serverSnapshotJson': serializer.toJson<String?>(serverSnapshotJson),
+      'resolutionStatus': serializer.toJson<String>(resolutionStatus),
+      'resolvedByUserId': serializer.toJson<String?>(resolvedByUserId),
+      'resolutionNote': serializer.toJson<String?>(resolutionNote),
+      'resolvedAt': serializer.toJson<int?>(resolvedAt),
+      'createdAt': serializer.toJson<int>(createdAt),
+    };
+  }
+
+  SyncConflict copyWith({
+    String? id,
+    String? businessId,
+    Value<String?> storeId = const Value.absent(),
+    String? deviceId,
+    Value<String?> outboxId = const Value.absent(),
+    String? operationType,
+    String? entityType,
+    String? entityId,
+    Value<String?> idempotencyKey = const Value.absent(),
+    String? conflictType,
+    String? reason,
+    String? originalPayloadJson,
+    Value<String?> serverSnapshotJson = const Value.absent(),
+    String? resolutionStatus,
+    Value<String?> resolvedByUserId = const Value.absent(),
+    Value<String?> resolutionNote = const Value.absent(),
+    Value<int?> resolvedAt = const Value.absent(),
+    int? createdAt,
+  }) => SyncConflict(
+    id: id ?? this.id,
+    businessId: businessId ?? this.businessId,
+    storeId: storeId.present ? storeId.value : this.storeId,
+    deviceId: deviceId ?? this.deviceId,
+    outboxId: outboxId.present ? outboxId.value : this.outboxId,
+    operationType: operationType ?? this.operationType,
+    entityType: entityType ?? this.entityType,
+    entityId: entityId ?? this.entityId,
+    idempotencyKey: idempotencyKey.present
+        ? idempotencyKey.value
+        : this.idempotencyKey,
+    conflictType: conflictType ?? this.conflictType,
+    reason: reason ?? this.reason,
+    originalPayloadJson: originalPayloadJson ?? this.originalPayloadJson,
+    serverSnapshotJson: serverSnapshotJson.present
+        ? serverSnapshotJson.value
+        : this.serverSnapshotJson,
+    resolutionStatus: resolutionStatus ?? this.resolutionStatus,
+    resolvedByUserId: resolvedByUserId.present
+        ? resolvedByUserId.value
+        : this.resolvedByUserId,
+    resolutionNote: resolutionNote.present
+        ? resolutionNote.value
+        : this.resolutionNote,
+    resolvedAt: resolvedAt.present ? resolvedAt.value : this.resolvedAt,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  SyncConflict copyWithCompanion(SyncConflictsCompanion data) {
+    return SyncConflict(
+      id: data.id.present ? data.id.value : this.id,
+      businessId: data.businessId.present
+          ? data.businessId.value
+          : this.businessId,
+      storeId: data.storeId.present ? data.storeId.value : this.storeId,
+      deviceId: data.deviceId.present ? data.deviceId.value : this.deviceId,
+      outboxId: data.outboxId.present ? data.outboxId.value : this.outboxId,
+      operationType: data.operationType.present
+          ? data.operationType.value
+          : this.operationType,
+      entityType: data.entityType.present
+          ? data.entityType.value
+          : this.entityType,
+      entityId: data.entityId.present ? data.entityId.value : this.entityId,
+      idempotencyKey: data.idempotencyKey.present
+          ? data.idempotencyKey.value
+          : this.idempotencyKey,
+      conflictType: data.conflictType.present
+          ? data.conflictType.value
+          : this.conflictType,
+      reason: data.reason.present ? data.reason.value : this.reason,
+      originalPayloadJson: data.originalPayloadJson.present
+          ? data.originalPayloadJson.value
+          : this.originalPayloadJson,
+      serverSnapshotJson: data.serverSnapshotJson.present
+          ? data.serverSnapshotJson.value
+          : this.serverSnapshotJson,
+      resolutionStatus: data.resolutionStatus.present
+          ? data.resolutionStatus.value
+          : this.resolutionStatus,
+      resolvedByUserId: data.resolvedByUserId.present
+          ? data.resolvedByUserId.value
+          : this.resolvedByUserId,
+      resolutionNote: data.resolutionNote.present
+          ? data.resolutionNote.value
+          : this.resolutionNote,
+      resolvedAt: data.resolvedAt.present
+          ? data.resolvedAt.value
+          : this.resolvedAt,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncConflict(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('storeId: $storeId, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('outboxId: $outboxId, ')
+          ..write('operationType: $operationType, ')
+          ..write('entityType: $entityType, ')
+          ..write('entityId: $entityId, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('conflictType: $conflictType, ')
+          ..write('reason: $reason, ')
+          ..write('originalPayloadJson: $originalPayloadJson, ')
+          ..write('serverSnapshotJson: $serverSnapshotJson, ')
+          ..write('resolutionStatus: $resolutionStatus, ')
+          ..write('resolvedByUserId: $resolvedByUserId, ')
+          ..write('resolutionNote: $resolutionNote, ')
+          ..write('resolvedAt: $resolvedAt, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    businessId,
+    storeId,
+    deviceId,
+    outboxId,
+    operationType,
+    entityType,
+    entityId,
+    idempotencyKey,
+    conflictType,
+    reason,
+    originalPayloadJson,
+    serverSnapshotJson,
+    resolutionStatus,
+    resolvedByUserId,
+    resolutionNote,
+    resolvedAt,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncConflict &&
+          other.id == this.id &&
+          other.businessId == this.businessId &&
+          other.storeId == this.storeId &&
+          other.deviceId == this.deviceId &&
+          other.outboxId == this.outboxId &&
+          other.operationType == this.operationType &&
+          other.entityType == this.entityType &&
+          other.entityId == this.entityId &&
+          other.idempotencyKey == this.idempotencyKey &&
+          other.conflictType == this.conflictType &&
+          other.reason == this.reason &&
+          other.originalPayloadJson == this.originalPayloadJson &&
+          other.serverSnapshotJson == this.serverSnapshotJson &&
+          other.resolutionStatus == this.resolutionStatus &&
+          other.resolvedByUserId == this.resolvedByUserId &&
+          other.resolutionNote == this.resolutionNote &&
+          other.resolvedAt == this.resolvedAt &&
+          other.createdAt == this.createdAt);
+}
+
+class SyncConflictsCompanion extends UpdateCompanion<SyncConflict> {
+  final Value<String> id;
+  final Value<String> businessId;
+  final Value<String?> storeId;
+  final Value<String> deviceId;
+  final Value<String?> outboxId;
+  final Value<String> operationType;
+  final Value<String> entityType;
+  final Value<String> entityId;
+  final Value<String?> idempotencyKey;
+  final Value<String> conflictType;
+  final Value<String> reason;
+  final Value<String> originalPayloadJson;
+  final Value<String?> serverSnapshotJson;
+  final Value<String> resolutionStatus;
+  final Value<String?> resolvedByUserId;
+  final Value<String?> resolutionNote;
+  final Value<int?> resolvedAt;
+  final Value<int> createdAt;
+  final Value<int> rowid;
+  const SyncConflictsCompanion({
+    this.id = const Value.absent(),
+    this.businessId = const Value.absent(),
+    this.storeId = const Value.absent(),
+    this.deviceId = const Value.absent(),
+    this.outboxId = const Value.absent(),
+    this.operationType = const Value.absent(),
+    this.entityType = const Value.absent(),
+    this.entityId = const Value.absent(),
+    this.idempotencyKey = const Value.absent(),
+    this.conflictType = const Value.absent(),
+    this.reason = const Value.absent(),
+    this.originalPayloadJson = const Value.absent(),
+    this.serverSnapshotJson = const Value.absent(),
+    this.resolutionStatus = const Value.absent(),
+    this.resolvedByUserId = const Value.absent(),
+    this.resolutionNote = const Value.absent(),
+    this.resolvedAt = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SyncConflictsCompanion.insert({
+    required String id,
+    required String businessId,
+    this.storeId = const Value.absent(),
+    required String deviceId,
+    this.outboxId = const Value.absent(),
+    required String operationType,
+    required String entityType,
+    required String entityId,
+    this.idempotencyKey = const Value.absent(),
+    required String conflictType,
+    required String reason,
+    required String originalPayloadJson,
+    this.serverSnapshotJson = const Value.absent(),
+    this.resolutionStatus = const Value.absent(),
+    this.resolvedByUserId = const Value.absent(),
+    this.resolutionNote = const Value.absent(),
+    this.resolvedAt = const Value.absent(),
+    required int createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       businessId = Value(businessId),
+       deviceId = Value(deviceId),
+       operationType = Value(operationType),
+       entityType = Value(entityType),
+       entityId = Value(entityId),
+       conflictType = Value(conflictType),
+       reason = Value(reason),
+       originalPayloadJson = Value(originalPayloadJson),
+       createdAt = Value(createdAt);
+  static Insertable<SyncConflict> custom({
+    Expression<String>? id,
+    Expression<String>? businessId,
+    Expression<String>? storeId,
+    Expression<String>? deviceId,
+    Expression<String>? outboxId,
+    Expression<String>? operationType,
+    Expression<String>? entityType,
+    Expression<String>? entityId,
+    Expression<String>? idempotencyKey,
+    Expression<String>? conflictType,
+    Expression<String>? reason,
+    Expression<String>? originalPayloadJson,
+    Expression<String>? serverSnapshotJson,
+    Expression<String>? resolutionStatus,
+    Expression<String>? resolvedByUserId,
+    Expression<String>? resolutionNote,
+    Expression<int>? resolvedAt,
+    Expression<int>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (businessId != null) 'business_id': businessId,
+      if (storeId != null) 'store_id': storeId,
+      if (deviceId != null) 'device_id': deviceId,
+      if (outboxId != null) 'outbox_id': outboxId,
+      if (operationType != null) 'operation_type': operationType,
+      if (entityType != null) 'entity_type': entityType,
+      if (entityId != null) 'entity_id': entityId,
+      if (idempotencyKey != null) 'idempotency_key': idempotencyKey,
+      if (conflictType != null) 'conflict_type': conflictType,
+      if (reason != null) 'reason': reason,
+      if (originalPayloadJson != null)
+        'original_payload_json': originalPayloadJson,
+      if (serverSnapshotJson != null)
+        'server_snapshot_json': serverSnapshotJson,
+      if (resolutionStatus != null) 'resolution_status': resolutionStatus,
+      if (resolvedByUserId != null) 'resolved_by_user_id': resolvedByUserId,
+      if (resolutionNote != null) 'resolution_note': resolutionNote,
+      if (resolvedAt != null) 'resolved_at': resolvedAt,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SyncConflictsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? businessId,
+    Value<String?>? storeId,
+    Value<String>? deviceId,
+    Value<String?>? outboxId,
+    Value<String>? operationType,
+    Value<String>? entityType,
+    Value<String>? entityId,
+    Value<String?>? idempotencyKey,
+    Value<String>? conflictType,
+    Value<String>? reason,
+    Value<String>? originalPayloadJson,
+    Value<String?>? serverSnapshotJson,
+    Value<String>? resolutionStatus,
+    Value<String?>? resolvedByUserId,
+    Value<String?>? resolutionNote,
+    Value<int?>? resolvedAt,
+    Value<int>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return SyncConflictsCompanion(
+      id: id ?? this.id,
+      businessId: businessId ?? this.businessId,
+      storeId: storeId ?? this.storeId,
+      deviceId: deviceId ?? this.deviceId,
+      outboxId: outboxId ?? this.outboxId,
+      operationType: operationType ?? this.operationType,
+      entityType: entityType ?? this.entityType,
+      entityId: entityId ?? this.entityId,
+      idempotencyKey: idempotencyKey ?? this.idempotencyKey,
+      conflictType: conflictType ?? this.conflictType,
+      reason: reason ?? this.reason,
+      originalPayloadJson: originalPayloadJson ?? this.originalPayloadJson,
+      serverSnapshotJson: serverSnapshotJson ?? this.serverSnapshotJson,
+      resolutionStatus: resolutionStatus ?? this.resolutionStatus,
+      resolvedByUserId: resolvedByUserId ?? this.resolvedByUserId,
+      resolutionNote: resolutionNote ?? this.resolutionNote,
+      resolvedAt: resolvedAt ?? this.resolvedAt,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (businessId.present) {
+      map['business_id'] = Variable<String>(businessId.value);
+    }
+    if (storeId.present) {
+      map['store_id'] = Variable<String>(storeId.value);
+    }
+    if (deviceId.present) {
+      map['device_id'] = Variable<String>(deviceId.value);
+    }
+    if (outboxId.present) {
+      map['outbox_id'] = Variable<String>(outboxId.value);
+    }
+    if (operationType.present) {
+      map['operation_type'] = Variable<String>(operationType.value);
+    }
+    if (entityType.present) {
+      map['entity_type'] = Variable<String>(entityType.value);
+    }
+    if (entityId.present) {
+      map['entity_id'] = Variable<String>(entityId.value);
+    }
+    if (idempotencyKey.present) {
+      map['idempotency_key'] = Variable<String>(idempotencyKey.value);
+    }
+    if (conflictType.present) {
+      map['conflict_type'] = Variable<String>(conflictType.value);
+    }
+    if (reason.present) {
+      map['reason'] = Variable<String>(reason.value);
+    }
+    if (originalPayloadJson.present) {
+      map['original_payload_json'] = Variable<String>(
+        originalPayloadJson.value,
+      );
+    }
+    if (serverSnapshotJson.present) {
+      map['server_snapshot_json'] = Variable<String>(serverSnapshotJson.value);
+    }
+    if (resolutionStatus.present) {
+      map['resolution_status'] = Variable<String>(resolutionStatus.value);
+    }
+    if (resolvedByUserId.present) {
+      map['resolved_by_user_id'] = Variable<String>(resolvedByUserId.value);
+    }
+    if (resolutionNote.present) {
+      map['resolution_note'] = Variable<String>(resolutionNote.value);
+    }
+    if (resolvedAt.present) {
+      map['resolved_at'] = Variable<int>(resolvedAt.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncConflictsCompanion(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('storeId: $storeId, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('outboxId: $outboxId, ')
+          ..write('operationType: $operationType, ')
+          ..write('entityType: $entityType, ')
+          ..write('entityId: $entityId, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('conflictType: $conflictType, ')
+          ..write('reason: $reason, ')
+          ..write('originalPayloadJson: $originalPayloadJson, ')
+          ..write('serverSnapshotJson: $serverSnapshotJson, ')
+          ..write('resolutionStatus: $resolutionStatus, ')
+          ..write('resolvedByUserId: $resolvedByUserId, ')
+          ..write('resolutionNote: $resolutionNote, ')
+          ..write('resolvedAt: $resolvedAt, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ServerIdempotencyLogTable extends ServerIdempotencyLog
+    with TableInfo<$ServerIdempotencyLogTable, ServerIdempotencyLogData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ServerIdempotencyLogTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _businessIdMeta = const VerificationMeta(
+    'businessId',
+  );
+  @override
+  late final GeneratedColumn<String> businessId = GeneratedColumn<String>(
+    'business_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES businesses (id)',
+    ),
+  );
+  static const VerificationMeta _deviceIdMeta = const VerificationMeta(
+    'deviceId',
+  );
+  @override
+  late final GeneratedColumn<String> deviceId = GeneratedColumn<String>(
+    'device_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _idempotencyKeyMeta = const VerificationMeta(
+    'idempotencyKey',
+  );
+  @override
+  late final GeneratedColumn<String> idempotencyKey = GeneratedColumn<String>(
+    'idempotency_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _operationTypeMeta = const VerificationMeta(
+    'operationType',
+  );
+  @override
+  late final GeneratedColumn<String> operationType = GeneratedColumn<String>(
+    'operation_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _entityTypeMeta = const VerificationMeta(
+    'entityType',
+  );
+  @override
+  late final GeneratedColumn<String> entityType = GeneratedColumn<String>(
+    'entity_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _entityIdMeta = const VerificationMeta(
+    'entityId',
+  );
+  @override
+  late final GeneratedColumn<String> entityId = GeneratedColumn<String>(
+    'entity_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _serverSeqMeta = const VerificationMeta(
+    'serverSeq',
+  );
+  @override
+  late final GeneratedColumn<int> serverSeq = GeneratedColumn<int>(
+    'server_seq',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _responseJsonMeta = const VerificationMeta(
+    'responseJson',
+  );
+  @override
+  late final GeneratedColumn<String> responseJson = GeneratedColumn<String>(
+    'response_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    businessId,
+    deviceId,
+    idempotencyKey,
+    operationType,
+    entityType,
+    entityId,
+    serverSeq,
+    status,
+    responseJson,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'server_idempotency_log';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ServerIdempotencyLogData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('business_id')) {
+      context.handle(
+        _businessIdMeta,
+        businessId.isAcceptableOrUnknown(data['business_id']!, _businessIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_businessIdMeta);
+    }
+    if (data.containsKey('device_id')) {
+      context.handle(
+        _deviceIdMeta,
+        deviceId.isAcceptableOrUnknown(data['device_id']!, _deviceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_deviceIdMeta);
+    }
+    if (data.containsKey('idempotency_key')) {
+      context.handle(
+        _idempotencyKeyMeta,
+        idempotencyKey.isAcceptableOrUnknown(
+          data['idempotency_key']!,
+          _idempotencyKeyMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_idempotencyKeyMeta);
+    }
+    if (data.containsKey('operation_type')) {
+      context.handle(
+        _operationTypeMeta,
+        operationType.isAcceptableOrUnknown(
+          data['operation_type']!,
+          _operationTypeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_operationTypeMeta);
+    }
+    if (data.containsKey('entity_type')) {
+      context.handle(
+        _entityTypeMeta,
+        entityType.isAcceptableOrUnknown(data['entity_type']!, _entityTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entityTypeMeta);
+    }
+    if (data.containsKey('entity_id')) {
+      context.handle(
+        _entityIdMeta,
+        entityId.isAcceptableOrUnknown(data['entity_id']!, _entityIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entityIdMeta);
+    }
+    if (data.containsKey('server_seq')) {
+      context.handle(
+        _serverSeqMeta,
+        serverSeq.isAcceptableOrUnknown(data['server_seq']!, _serverSeqMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_serverSeqMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('response_json')) {
+      context.handle(
+        _responseJsonMeta,
+        responseJson.isAcceptableOrUnknown(
+          data['response_json']!,
+          _responseJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_responseJsonMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {businessId, idempotencyKey},
+  ];
+  @override
+  ServerIdempotencyLogData map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ServerIdempotencyLogData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      businessId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}business_id'],
+      )!,
+      deviceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}device_id'],
+      )!,
+      idempotencyKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}idempotency_key'],
+      )!,
+      operationType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}operation_type'],
+      )!,
+      entityType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity_type'],
+      )!,
+      entityId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity_id'],
+      )!,
+      serverSeq: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}server_seq'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      responseJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}response_json'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $ServerIdempotencyLogTable createAlias(String alias) {
+    return $ServerIdempotencyLogTable(attachedDatabase, alias);
+  }
+}
+
+class ServerIdempotencyLogData extends DataClass
+    implements Insertable<ServerIdempotencyLogData> {
+  final String id;
+  final String businessId;
+  final String deviceId;
+  final String idempotencyKey;
+  final String operationType;
+  final String entityType;
+  final String entityId;
+  final int serverSeq;
+  final String status;
+  final String responseJson;
+  final int createdAt;
+  const ServerIdempotencyLogData({
+    required this.id,
+    required this.businessId,
+    required this.deviceId,
+    required this.idempotencyKey,
+    required this.operationType,
+    required this.entityType,
+    required this.entityId,
+    required this.serverSeq,
+    required this.status,
+    required this.responseJson,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['business_id'] = Variable<String>(businessId);
+    map['device_id'] = Variable<String>(deviceId);
+    map['idempotency_key'] = Variable<String>(idempotencyKey);
+    map['operation_type'] = Variable<String>(operationType);
+    map['entity_type'] = Variable<String>(entityType);
+    map['entity_id'] = Variable<String>(entityId);
+    map['server_seq'] = Variable<int>(serverSeq);
+    map['status'] = Variable<String>(status);
+    map['response_json'] = Variable<String>(responseJson);
+    map['created_at'] = Variable<int>(createdAt);
+    return map;
+  }
+
+  ServerIdempotencyLogCompanion toCompanion(bool nullToAbsent) {
+    return ServerIdempotencyLogCompanion(
+      id: Value(id),
+      businessId: Value(businessId),
+      deviceId: Value(deviceId),
+      idempotencyKey: Value(idempotencyKey),
+      operationType: Value(operationType),
+      entityType: Value(entityType),
+      entityId: Value(entityId),
+      serverSeq: Value(serverSeq),
+      status: Value(status),
+      responseJson: Value(responseJson),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory ServerIdempotencyLogData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ServerIdempotencyLogData(
+      id: serializer.fromJson<String>(json['id']),
+      businessId: serializer.fromJson<String>(json['businessId']),
+      deviceId: serializer.fromJson<String>(json['deviceId']),
+      idempotencyKey: serializer.fromJson<String>(json['idempotencyKey']),
+      operationType: serializer.fromJson<String>(json['operationType']),
+      entityType: serializer.fromJson<String>(json['entityType']),
+      entityId: serializer.fromJson<String>(json['entityId']),
+      serverSeq: serializer.fromJson<int>(json['serverSeq']),
+      status: serializer.fromJson<String>(json['status']),
+      responseJson: serializer.fromJson<String>(json['responseJson']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'businessId': serializer.toJson<String>(businessId),
+      'deviceId': serializer.toJson<String>(deviceId),
+      'idempotencyKey': serializer.toJson<String>(idempotencyKey),
+      'operationType': serializer.toJson<String>(operationType),
+      'entityType': serializer.toJson<String>(entityType),
+      'entityId': serializer.toJson<String>(entityId),
+      'serverSeq': serializer.toJson<int>(serverSeq),
+      'status': serializer.toJson<String>(status),
+      'responseJson': serializer.toJson<String>(responseJson),
+      'createdAt': serializer.toJson<int>(createdAt),
+    };
+  }
+
+  ServerIdempotencyLogData copyWith({
+    String? id,
+    String? businessId,
+    String? deviceId,
+    String? idempotencyKey,
+    String? operationType,
+    String? entityType,
+    String? entityId,
+    int? serverSeq,
+    String? status,
+    String? responseJson,
+    int? createdAt,
+  }) => ServerIdempotencyLogData(
+    id: id ?? this.id,
+    businessId: businessId ?? this.businessId,
+    deviceId: deviceId ?? this.deviceId,
+    idempotencyKey: idempotencyKey ?? this.idempotencyKey,
+    operationType: operationType ?? this.operationType,
+    entityType: entityType ?? this.entityType,
+    entityId: entityId ?? this.entityId,
+    serverSeq: serverSeq ?? this.serverSeq,
+    status: status ?? this.status,
+    responseJson: responseJson ?? this.responseJson,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  ServerIdempotencyLogData copyWithCompanion(
+    ServerIdempotencyLogCompanion data,
+  ) {
+    return ServerIdempotencyLogData(
+      id: data.id.present ? data.id.value : this.id,
+      businessId: data.businessId.present
+          ? data.businessId.value
+          : this.businessId,
+      deviceId: data.deviceId.present ? data.deviceId.value : this.deviceId,
+      idempotencyKey: data.idempotencyKey.present
+          ? data.idempotencyKey.value
+          : this.idempotencyKey,
+      operationType: data.operationType.present
+          ? data.operationType.value
+          : this.operationType,
+      entityType: data.entityType.present
+          ? data.entityType.value
+          : this.entityType,
+      entityId: data.entityId.present ? data.entityId.value : this.entityId,
+      serverSeq: data.serverSeq.present ? data.serverSeq.value : this.serverSeq,
+      status: data.status.present ? data.status.value : this.status,
+      responseJson: data.responseJson.present
+          ? data.responseJson.value
+          : this.responseJson,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ServerIdempotencyLogData(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('operationType: $operationType, ')
+          ..write('entityType: $entityType, ')
+          ..write('entityId: $entityId, ')
+          ..write('serverSeq: $serverSeq, ')
+          ..write('status: $status, ')
+          ..write('responseJson: $responseJson, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    businessId,
+    deviceId,
+    idempotencyKey,
+    operationType,
+    entityType,
+    entityId,
+    serverSeq,
+    status,
+    responseJson,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ServerIdempotencyLogData &&
+          other.id == this.id &&
+          other.businessId == this.businessId &&
+          other.deviceId == this.deviceId &&
+          other.idempotencyKey == this.idempotencyKey &&
+          other.operationType == this.operationType &&
+          other.entityType == this.entityType &&
+          other.entityId == this.entityId &&
+          other.serverSeq == this.serverSeq &&
+          other.status == this.status &&
+          other.responseJson == this.responseJson &&
+          other.createdAt == this.createdAt);
+}
+
+class ServerIdempotencyLogCompanion
+    extends UpdateCompanion<ServerIdempotencyLogData> {
+  final Value<String> id;
+  final Value<String> businessId;
+  final Value<String> deviceId;
+  final Value<String> idempotencyKey;
+  final Value<String> operationType;
+  final Value<String> entityType;
+  final Value<String> entityId;
+  final Value<int> serverSeq;
+  final Value<String> status;
+  final Value<String> responseJson;
+  final Value<int> createdAt;
+  final Value<int> rowid;
+  const ServerIdempotencyLogCompanion({
+    this.id = const Value.absent(),
+    this.businessId = const Value.absent(),
+    this.deviceId = const Value.absent(),
+    this.idempotencyKey = const Value.absent(),
+    this.operationType = const Value.absent(),
+    this.entityType = const Value.absent(),
+    this.entityId = const Value.absent(),
+    this.serverSeq = const Value.absent(),
+    this.status = const Value.absent(),
+    this.responseJson = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ServerIdempotencyLogCompanion.insert({
+    required String id,
+    required String businessId,
+    required String deviceId,
+    required String idempotencyKey,
+    required String operationType,
+    required String entityType,
+    required String entityId,
+    required int serverSeq,
+    required String status,
+    required String responseJson,
+    required int createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       businessId = Value(businessId),
+       deviceId = Value(deviceId),
+       idempotencyKey = Value(idempotencyKey),
+       operationType = Value(operationType),
+       entityType = Value(entityType),
+       entityId = Value(entityId),
+       serverSeq = Value(serverSeq),
+       status = Value(status),
+       responseJson = Value(responseJson),
+       createdAt = Value(createdAt);
+  static Insertable<ServerIdempotencyLogData> custom({
+    Expression<String>? id,
+    Expression<String>? businessId,
+    Expression<String>? deviceId,
+    Expression<String>? idempotencyKey,
+    Expression<String>? operationType,
+    Expression<String>? entityType,
+    Expression<String>? entityId,
+    Expression<int>? serverSeq,
+    Expression<String>? status,
+    Expression<String>? responseJson,
+    Expression<int>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (businessId != null) 'business_id': businessId,
+      if (deviceId != null) 'device_id': deviceId,
+      if (idempotencyKey != null) 'idempotency_key': idempotencyKey,
+      if (operationType != null) 'operation_type': operationType,
+      if (entityType != null) 'entity_type': entityType,
+      if (entityId != null) 'entity_id': entityId,
+      if (serverSeq != null) 'server_seq': serverSeq,
+      if (status != null) 'status': status,
+      if (responseJson != null) 'response_json': responseJson,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ServerIdempotencyLogCompanion copyWith({
+    Value<String>? id,
+    Value<String>? businessId,
+    Value<String>? deviceId,
+    Value<String>? idempotencyKey,
+    Value<String>? operationType,
+    Value<String>? entityType,
+    Value<String>? entityId,
+    Value<int>? serverSeq,
+    Value<String>? status,
+    Value<String>? responseJson,
+    Value<int>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return ServerIdempotencyLogCompanion(
+      id: id ?? this.id,
+      businessId: businessId ?? this.businessId,
+      deviceId: deviceId ?? this.deviceId,
+      idempotencyKey: idempotencyKey ?? this.idempotencyKey,
+      operationType: operationType ?? this.operationType,
+      entityType: entityType ?? this.entityType,
+      entityId: entityId ?? this.entityId,
+      serverSeq: serverSeq ?? this.serverSeq,
+      status: status ?? this.status,
+      responseJson: responseJson ?? this.responseJson,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (businessId.present) {
+      map['business_id'] = Variable<String>(businessId.value);
+    }
+    if (deviceId.present) {
+      map['device_id'] = Variable<String>(deviceId.value);
+    }
+    if (idempotencyKey.present) {
+      map['idempotency_key'] = Variable<String>(idempotencyKey.value);
+    }
+    if (operationType.present) {
+      map['operation_type'] = Variable<String>(operationType.value);
+    }
+    if (entityType.present) {
+      map['entity_type'] = Variable<String>(entityType.value);
+    }
+    if (entityId.present) {
+      map['entity_id'] = Variable<String>(entityId.value);
+    }
+    if (serverSeq.present) {
+      map['server_seq'] = Variable<int>(serverSeq.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (responseJson.present) {
+      map['response_json'] = Variable<String>(responseJson.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ServerIdempotencyLogCompanion(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('operationType: $operationType, ')
+          ..write('entityType: $entityType, ')
+          ..write('entityId: $entityId, ')
+          ..write('serverSeq: $serverSeq, ')
+          ..write('status: $status, ')
+          ..write('responseJson: $responseJson, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ServerEventLogTable extends ServerEventLog
+    with TableInfo<$ServerEventLogTable, ServerEventLogData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ServerEventLogTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _businessIdMeta = const VerificationMeta(
+    'businessId',
+  );
+  @override
+  late final GeneratedColumn<String> businessId = GeneratedColumn<String>(
+    'business_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES businesses (id)',
+    ),
+  );
+  static const VerificationMeta _serverSeqMeta = const VerificationMeta(
+    'serverSeq',
+  );
+  @override
+  late final GeneratedColumn<int> serverSeq = GeneratedColumn<int>(
+    'server_seq',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _storeIdMeta = const VerificationMeta(
+    'storeId',
+  );
+  @override
+  late final GeneratedColumn<String> storeId = GeneratedColumn<String>(
+    'store_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sourceDeviceIdMeta = const VerificationMeta(
+    'sourceDeviceId',
+  );
+  @override
+  late final GeneratedColumn<String> sourceDeviceId = GeneratedColumn<String>(
+    'source_device_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _operationTypeMeta = const VerificationMeta(
+    'operationType',
+  );
+  @override
+  late final GeneratedColumn<String> operationType = GeneratedColumn<String>(
+    'operation_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _entityTypeMeta = const VerificationMeta(
+    'entityType',
+  );
+  @override
+  late final GeneratedColumn<String> entityType = GeneratedColumn<String>(
+    'entity_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _entityIdMeta = const VerificationMeta(
+    'entityId',
+  );
+  @override
+  late final GeneratedColumn<String> entityId = GeneratedColumn<String>(
+    'entity_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _idempotencyKeyMeta = const VerificationMeta(
+    'idempotencyKey',
+  );
+  @override
+  late final GeneratedColumn<String> idempotencyKey = GeneratedColumn<String>(
+    'idempotency_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _payloadJsonMeta = const VerificationMeta(
+    'payloadJson',
+  );
+  @override
+  late final GeneratedColumn<String> payloadJson = GeneratedColumn<String>(
+    'payload_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _serverCreatedAtMeta = const VerificationMeta(
+    'serverCreatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> serverCreatedAt = GeneratedColumn<int>(
+    'server_created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    businessId,
+    serverSeq,
+    storeId,
+    sourceDeviceId,
+    operationType,
+    entityType,
+    entityId,
+    idempotencyKey,
+    payloadJson,
+    serverCreatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'server_event_log';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ServerEventLogData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('business_id')) {
+      context.handle(
+        _businessIdMeta,
+        businessId.isAcceptableOrUnknown(data['business_id']!, _businessIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_businessIdMeta);
+    }
+    if (data.containsKey('server_seq')) {
+      context.handle(
+        _serverSeqMeta,
+        serverSeq.isAcceptableOrUnknown(data['server_seq']!, _serverSeqMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_serverSeqMeta);
+    }
+    if (data.containsKey('store_id')) {
+      context.handle(
+        _storeIdMeta,
+        storeId.isAcceptableOrUnknown(data['store_id']!, _storeIdMeta),
+      );
+    }
+    if (data.containsKey('source_device_id')) {
+      context.handle(
+        _sourceDeviceIdMeta,
+        sourceDeviceId.isAcceptableOrUnknown(
+          data['source_device_id']!,
+          _sourceDeviceIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_sourceDeviceIdMeta);
+    }
+    if (data.containsKey('operation_type')) {
+      context.handle(
+        _operationTypeMeta,
+        operationType.isAcceptableOrUnknown(
+          data['operation_type']!,
+          _operationTypeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_operationTypeMeta);
+    }
+    if (data.containsKey('entity_type')) {
+      context.handle(
+        _entityTypeMeta,
+        entityType.isAcceptableOrUnknown(data['entity_type']!, _entityTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entityTypeMeta);
+    }
+    if (data.containsKey('entity_id')) {
+      context.handle(
+        _entityIdMeta,
+        entityId.isAcceptableOrUnknown(data['entity_id']!, _entityIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entityIdMeta);
+    }
+    if (data.containsKey('idempotency_key')) {
+      context.handle(
+        _idempotencyKeyMeta,
+        idempotencyKey.isAcceptableOrUnknown(
+          data['idempotency_key']!,
+          _idempotencyKeyMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_idempotencyKeyMeta);
+    }
+    if (data.containsKey('payload_json')) {
+      context.handle(
+        _payloadJsonMeta,
+        payloadJson.isAcceptableOrUnknown(
+          data['payload_json']!,
+          _payloadJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadJsonMeta);
+    }
+    if (data.containsKey('server_created_at')) {
+      context.handle(
+        _serverCreatedAtMeta,
+        serverCreatedAt.isAcceptableOrUnknown(
+          data['server_created_at']!,
+          _serverCreatedAtMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_serverCreatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {businessId, serverSeq},
+  ];
+  @override
+  ServerEventLogData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ServerEventLogData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      businessId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}business_id'],
+      )!,
+      serverSeq: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}server_seq'],
+      )!,
+      storeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}store_id'],
+      ),
+      sourceDeviceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_device_id'],
+      )!,
+      operationType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}operation_type'],
+      )!,
+      entityType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity_type'],
+      )!,
+      entityId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity_id'],
+      )!,
+      idempotencyKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}idempotency_key'],
+      )!,
+      payloadJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload_json'],
+      )!,
+      serverCreatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}server_created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $ServerEventLogTable createAlias(String alias) {
+    return $ServerEventLogTable(attachedDatabase, alias);
+  }
+}
+
+class ServerEventLogData extends DataClass
+    implements Insertable<ServerEventLogData> {
+  final String id;
+  final String businessId;
+  final int serverSeq;
+  final String? storeId;
+  final String sourceDeviceId;
+  final String operationType;
+  final String entityType;
+  final String entityId;
+  final String idempotencyKey;
+  final String payloadJson;
+  final int serverCreatedAt;
+  const ServerEventLogData({
+    required this.id,
+    required this.businessId,
+    required this.serverSeq,
+    this.storeId,
+    required this.sourceDeviceId,
+    required this.operationType,
+    required this.entityType,
+    required this.entityId,
+    required this.idempotencyKey,
+    required this.payloadJson,
+    required this.serverCreatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['business_id'] = Variable<String>(businessId);
+    map['server_seq'] = Variable<int>(serverSeq);
+    if (!nullToAbsent || storeId != null) {
+      map['store_id'] = Variable<String>(storeId);
+    }
+    map['source_device_id'] = Variable<String>(sourceDeviceId);
+    map['operation_type'] = Variable<String>(operationType);
+    map['entity_type'] = Variable<String>(entityType);
+    map['entity_id'] = Variable<String>(entityId);
+    map['idempotency_key'] = Variable<String>(idempotencyKey);
+    map['payload_json'] = Variable<String>(payloadJson);
+    map['server_created_at'] = Variable<int>(serverCreatedAt);
+    return map;
+  }
+
+  ServerEventLogCompanion toCompanion(bool nullToAbsent) {
+    return ServerEventLogCompanion(
+      id: Value(id),
+      businessId: Value(businessId),
+      serverSeq: Value(serverSeq),
+      storeId: storeId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(storeId),
+      sourceDeviceId: Value(sourceDeviceId),
+      operationType: Value(operationType),
+      entityType: Value(entityType),
+      entityId: Value(entityId),
+      idempotencyKey: Value(idempotencyKey),
+      payloadJson: Value(payloadJson),
+      serverCreatedAt: Value(serverCreatedAt),
+    );
+  }
+
+  factory ServerEventLogData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ServerEventLogData(
+      id: serializer.fromJson<String>(json['id']),
+      businessId: serializer.fromJson<String>(json['businessId']),
+      serverSeq: serializer.fromJson<int>(json['serverSeq']),
+      storeId: serializer.fromJson<String?>(json['storeId']),
+      sourceDeviceId: serializer.fromJson<String>(json['sourceDeviceId']),
+      operationType: serializer.fromJson<String>(json['operationType']),
+      entityType: serializer.fromJson<String>(json['entityType']),
+      entityId: serializer.fromJson<String>(json['entityId']),
+      idempotencyKey: serializer.fromJson<String>(json['idempotencyKey']),
+      payloadJson: serializer.fromJson<String>(json['payloadJson']),
+      serverCreatedAt: serializer.fromJson<int>(json['serverCreatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'businessId': serializer.toJson<String>(businessId),
+      'serverSeq': serializer.toJson<int>(serverSeq),
+      'storeId': serializer.toJson<String?>(storeId),
+      'sourceDeviceId': serializer.toJson<String>(sourceDeviceId),
+      'operationType': serializer.toJson<String>(operationType),
+      'entityType': serializer.toJson<String>(entityType),
+      'entityId': serializer.toJson<String>(entityId),
+      'idempotencyKey': serializer.toJson<String>(idempotencyKey),
+      'payloadJson': serializer.toJson<String>(payloadJson),
+      'serverCreatedAt': serializer.toJson<int>(serverCreatedAt),
+    };
+  }
+
+  ServerEventLogData copyWith({
+    String? id,
+    String? businessId,
+    int? serverSeq,
+    Value<String?> storeId = const Value.absent(),
+    String? sourceDeviceId,
+    String? operationType,
+    String? entityType,
+    String? entityId,
+    String? idempotencyKey,
+    String? payloadJson,
+    int? serverCreatedAt,
+  }) => ServerEventLogData(
+    id: id ?? this.id,
+    businessId: businessId ?? this.businessId,
+    serverSeq: serverSeq ?? this.serverSeq,
+    storeId: storeId.present ? storeId.value : this.storeId,
+    sourceDeviceId: sourceDeviceId ?? this.sourceDeviceId,
+    operationType: operationType ?? this.operationType,
+    entityType: entityType ?? this.entityType,
+    entityId: entityId ?? this.entityId,
+    idempotencyKey: idempotencyKey ?? this.idempotencyKey,
+    payloadJson: payloadJson ?? this.payloadJson,
+    serverCreatedAt: serverCreatedAt ?? this.serverCreatedAt,
+  );
+  ServerEventLogData copyWithCompanion(ServerEventLogCompanion data) {
+    return ServerEventLogData(
+      id: data.id.present ? data.id.value : this.id,
+      businessId: data.businessId.present
+          ? data.businessId.value
+          : this.businessId,
+      serverSeq: data.serverSeq.present ? data.serverSeq.value : this.serverSeq,
+      storeId: data.storeId.present ? data.storeId.value : this.storeId,
+      sourceDeviceId: data.sourceDeviceId.present
+          ? data.sourceDeviceId.value
+          : this.sourceDeviceId,
+      operationType: data.operationType.present
+          ? data.operationType.value
+          : this.operationType,
+      entityType: data.entityType.present
+          ? data.entityType.value
+          : this.entityType,
+      entityId: data.entityId.present ? data.entityId.value : this.entityId,
+      idempotencyKey: data.idempotencyKey.present
+          ? data.idempotencyKey.value
+          : this.idempotencyKey,
+      payloadJson: data.payloadJson.present
+          ? data.payloadJson.value
+          : this.payloadJson,
+      serverCreatedAt: data.serverCreatedAt.present
+          ? data.serverCreatedAt.value
+          : this.serverCreatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ServerEventLogData(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('serverSeq: $serverSeq, ')
+          ..write('storeId: $storeId, ')
+          ..write('sourceDeviceId: $sourceDeviceId, ')
+          ..write('operationType: $operationType, ')
+          ..write('entityType: $entityType, ')
+          ..write('entityId: $entityId, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('payloadJson: $payloadJson, ')
+          ..write('serverCreatedAt: $serverCreatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    businessId,
+    serverSeq,
+    storeId,
+    sourceDeviceId,
+    operationType,
+    entityType,
+    entityId,
+    idempotencyKey,
+    payloadJson,
+    serverCreatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ServerEventLogData &&
+          other.id == this.id &&
+          other.businessId == this.businessId &&
+          other.serverSeq == this.serverSeq &&
+          other.storeId == this.storeId &&
+          other.sourceDeviceId == this.sourceDeviceId &&
+          other.operationType == this.operationType &&
+          other.entityType == this.entityType &&
+          other.entityId == this.entityId &&
+          other.idempotencyKey == this.idempotencyKey &&
+          other.payloadJson == this.payloadJson &&
+          other.serverCreatedAt == this.serverCreatedAt);
+}
+
+class ServerEventLogCompanion extends UpdateCompanion<ServerEventLogData> {
+  final Value<String> id;
+  final Value<String> businessId;
+  final Value<int> serverSeq;
+  final Value<String?> storeId;
+  final Value<String> sourceDeviceId;
+  final Value<String> operationType;
+  final Value<String> entityType;
+  final Value<String> entityId;
+  final Value<String> idempotencyKey;
+  final Value<String> payloadJson;
+  final Value<int> serverCreatedAt;
+  final Value<int> rowid;
+  const ServerEventLogCompanion({
+    this.id = const Value.absent(),
+    this.businessId = const Value.absent(),
+    this.serverSeq = const Value.absent(),
+    this.storeId = const Value.absent(),
+    this.sourceDeviceId = const Value.absent(),
+    this.operationType = const Value.absent(),
+    this.entityType = const Value.absent(),
+    this.entityId = const Value.absent(),
+    this.idempotencyKey = const Value.absent(),
+    this.payloadJson = const Value.absent(),
+    this.serverCreatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ServerEventLogCompanion.insert({
+    required String id,
+    required String businessId,
+    required int serverSeq,
+    this.storeId = const Value.absent(),
+    required String sourceDeviceId,
+    required String operationType,
+    required String entityType,
+    required String entityId,
+    required String idempotencyKey,
+    required String payloadJson,
+    required int serverCreatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       businessId = Value(businessId),
+       serverSeq = Value(serverSeq),
+       sourceDeviceId = Value(sourceDeviceId),
+       operationType = Value(operationType),
+       entityType = Value(entityType),
+       entityId = Value(entityId),
+       idempotencyKey = Value(idempotencyKey),
+       payloadJson = Value(payloadJson),
+       serverCreatedAt = Value(serverCreatedAt);
+  static Insertable<ServerEventLogData> custom({
+    Expression<String>? id,
+    Expression<String>? businessId,
+    Expression<int>? serverSeq,
+    Expression<String>? storeId,
+    Expression<String>? sourceDeviceId,
+    Expression<String>? operationType,
+    Expression<String>? entityType,
+    Expression<String>? entityId,
+    Expression<String>? idempotencyKey,
+    Expression<String>? payloadJson,
+    Expression<int>? serverCreatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (businessId != null) 'business_id': businessId,
+      if (serverSeq != null) 'server_seq': serverSeq,
+      if (storeId != null) 'store_id': storeId,
+      if (sourceDeviceId != null) 'source_device_id': sourceDeviceId,
+      if (operationType != null) 'operation_type': operationType,
+      if (entityType != null) 'entity_type': entityType,
+      if (entityId != null) 'entity_id': entityId,
+      if (idempotencyKey != null) 'idempotency_key': idempotencyKey,
+      if (payloadJson != null) 'payload_json': payloadJson,
+      if (serverCreatedAt != null) 'server_created_at': serverCreatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ServerEventLogCompanion copyWith({
+    Value<String>? id,
+    Value<String>? businessId,
+    Value<int>? serverSeq,
+    Value<String?>? storeId,
+    Value<String>? sourceDeviceId,
+    Value<String>? operationType,
+    Value<String>? entityType,
+    Value<String>? entityId,
+    Value<String>? idempotencyKey,
+    Value<String>? payloadJson,
+    Value<int>? serverCreatedAt,
+    Value<int>? rowid,
+  }) {
+    return ServerEventLogCompanion(
+      id: id ?? this.id,
+      businessId: businessId ?? this.businessId,
+      serverSeq: serverSeq ?? this.serverSeq,
+      storeId: storeId ?? this.storeId,
+      sourceDeviceId: sourceDeviceId ?? this.sourceDeviceId,
+      operationType: operationType ?? this.operationType,
+      entityType: entityType ?? this.entityType,
+      entityId: entityId ?? this.entityId,
+      idempotencyKey: idempotencyKey ?? this.idempotencyKey,
+      payloadJson: payloadJson ?? this.payloadJson,
+      serverCreatedAt: serverCreatedAt ?? this.serverCreatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (businessId.present) {
+      map['business_id'] = Variable<String>(businessId.value);
+    }
+    if (serverSeq.present) {
+      map['server_seq'] = Variable<int>(serverSeq.value);
+    }
+    if (storeId.present) {
+      map['store_id'] = Variable<String>(storeId.value);
+    }
+    if (sourceDeviceId.present) {
+      map['source_device_id'] = Variable<String>(sourceDeviceId.value);
+    }
+    if (operationType.present) {
+      map['operation_type'] = Variable<String>(operationType.value);
+    }
+    if (entityType.present) {
+      map['entity_type'] = Variable<String>(entityType.value);
+    }
+    if (entityId.present) {
+      map['entity_id'] = Variable<String>(entityId.value);
+    }
+    if (idempotencyKey.present) {
+      map['idempotency_key'] = Variable<String>(idempotencyKey.value);
+    }
+    if (payloadJson.present) {
+      map['payload_json'] = Variable<String>(payloadJson.value);
+    }
+    if (serverCreatedAt.present) {
+      map['server_created_at'] = Variable<int>(serverCreatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ServerEventLogCompanion(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('serverSeq: $serverSeq, ')
+          ..write('storeId: $storeId, ')
+          ..write('sourceDeviceId: $sourceDeviceId, ')
+          ..write('operationType: $operationType, ')
+          ..write('entityType: $entityType, ')
+          ..write('entityId: $entityId, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('payloadJson: $payloadJson, ')
+          ..write('serverCreatedAt: $serverCreatedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -34895,6 +37726,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $SyncCheckpointsTable syncCheckpoints = $SyncCheckpointsTable(
     this,
   );
+  late final $SyncConflictsTable syncConflicts = $SyncConflictsTable(this);
+  late final $ServerIdempotencyLogTable serverIdempotencyLog =
+      $ServerIdempotencyLogTable(this);
+  late final $ServerEventLogTable serverEventLog = $ServerEventLogTable(this);
   late final $OfflineStockAllocationsTable offlineStockAllocations =
       $OfflineStockAllocationsTable(this);
   late final $CustomersTable customers = $CustomersTable(this);
@@ -34959,6 +37794,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     auditLogs,
     syncOutbox,
     syncCheckpoints,
+    syncConflicts,
+    serverIdempotencyLog,
+    serverEventLog,
     offlineStockAllocations,
     customers,
     customerLedgerEntries,
@@ -35486,6 +38324,67 @@ final class $$BusinessesTableReferences
     final cache = $_typedResult.readTableOrNull(
       _syncCheckpointsRefsTable($_db),
     );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$SyncConflictsTable, List<SyncConflict>>
+  _syncConflictsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.syncConflicts,
+    aliasName: 'businesses__id__sync_conflicts__business_id',
+  );
+
+  $$SyncConflictsTableProcessedTableManager get syncConflictsRefs {
+    final manager = $$SyncConflictsTableTableManager(
+      $_db,
+      $_db.syncConflicts,
+    ).filter((f) => f.businessId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_syncConflictsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $ServerIdempotencyLogTable,
+    List<ServerIdempotencyLogData>
+  >
+  _serverIdempotencyLogRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.serverIdempotencyLog,
+        aliasName: 'businesses__id__server_idempotency_log__business_id',
+      );
+
+  $$ServerIdempotencyLogTableProcessedTableManager
+  get serverIdempotencyLogRefs {
+    final manager = $$ServerIdempotencyLogTableTableManager(
+      $_db,
+      $_db.serverIdempotencyLog,
+    ).filter((f) => f.businessId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _serverIdempotencyLogRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$ServerEventLogTable, List<ServerEventLogData>>
+  _serverEventLogRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.serverEventLog,
+    aliasName: 'businesses__id__server_event_log__business_id',
+  );
+
+  $$ServerEventLogTableProcessedTableManager get serverEventLogRefs {
+    final manager = $$ServerEventLogTableTableManager(
+      $_db,
+      $_db.serverEventLog,
+    ).filter((f) => f.businessId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_serverEventLogRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -36579,6 +39478,81 @@ class $$BusinessesTableFilterComposer
           }) => $$SyncCheckpointsTableFilterComposer(
             $db: $db,
             $table: $db.syncCheckpoints,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> syncConflictsRefs(
+    Expression<bool> Function($$SyncConflictsTableFilterComposer f) f,
+  ) {
+    final $$SyncConflictsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.syncConflicts,
+      getReferencedColumn: (t) => t.businessId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SyncConflictsTableFilterComposer(
+            $db: $db,
+            $table: $db.syncConflicts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> serverIdempotencyLogRefs(
+    Expression<bool> Function($$ServerIdempotencyLogTableFilterComposer f) f,
+  ) {
+    final $$ServerIdempotencyLogTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.serverIdempotencyLog,
+      getReferencedColumn: (t) => t.businessId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ServerIdempotencyLogTableFilterComposer(
+            $db: $db,
+            $table: $db.serverIdempotencyLog,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> serverEventLogRefs(
+    Expression<bool> Function($$ServerEventLogTableFilterComposer f) f,
+  ) {
+    final $$ServerEventLogTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.serverEventLog,
+      getReferencedColumn: (t) => t.businessId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ServerEventLogTableFilterComposer(
+            $db: $db,
+            $table: $db.serverEventLog,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -37872,6 +40846,82 @@ class $$BusinessesTableAnnotationComposer
     return f(composer);
   }
 
+  Expression<T> syncConflictsRefs<T extends Object>(
+    Expression<T> Function($$SyncConflictsTableAnnotationComposer a) f,
+  ) {
+    final $$SyncConflictsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.syncConflicts,
+      getReferencedColumn: (t) => t.businessId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SyncConflictsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.syncConflicts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> serverIdempotencyLogRefs<T extends Object>(
+    Expression<T> Function($$ServerIdempotencyLogTableAnnotationComposer a) f,
+  ) {
+    final $$ServerIdempotencyLogTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.serverIdempotencyLog,
+          getReferencedColumn: (t) => t.businessId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$ServerIdempotencyLogTableAnnotationComposer(
+                $db: $db,
+                $table: $db.serverIdempotencyLog,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<T> serverEventLogRefs<T extends Object>(
+    Expression<T> Function($$ServerEventLogTableAnnotationComposer a) f,
+  ) {
+    final $$ServerEventLogTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.serverEventLog,
+      getReferencedColumn: (t) => t.businessId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ServerEventLogTableAnnotationComposer(
+            $db: $db,
+            $table: $db.serverEventLog,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
   Expression<T> offlineStockAllocationsRefs<T extends Object>(
     Expression<T> Function($$OfflineStockAllocationsTableAnnotationComposer a)
     f,
@@ -38442,6 +41492,9 @@ class $$BusinessesTableTableManager
             bool auditLogsRefs,
             bool syncOutboxRefs,
             bool syncCheckpointsRefs,
+            bool syncConflictsRefs,
+            bool serverIdempotencyLogRefs,
+            bool serverEventLogRefs,
             bool offlineStockAllocationsRefs,
             bool customersRefs,
             bool customerLedgerEntriesRefs,
@@ -38589,6 +41642,9 @@ class $$BusinessesTableTableManager
                 auditLogsRefs = false,
                 syncOutboxRefs = false,
                 syncCheckpointsRefs = false,
+                syncConflictsRefs = false,
+                serverIdempotencyLogRefs = false,
+                serverEventLogRefs = false,
                 offlineStockAllocationsRefs = false,
                 customersRefs = false,
                 customerLedgerEntriesRefs = false,
@@ -38637,6 +41693,9 @@ class $$BusinessesTableTableManager
                     if (auditLogsRefs) db.auditLogs,
                     if (syncOutboxRefs) db.syncOutbox,
                     if (syncCheckpointsRefs) db.syncCheckpoints,
+                    if (syncConflictsRefs) db.syncConflicts,
+                    if (serverIdempotencyLogRefs) db.serverIdempotencyLog,
+                    if (serverEventLogRefs) db.serverEventLog,
                     if (offlineStockAllocationsRefs) db.offlineStockAllocations,
                     if (customersRefs) db.customers,
                     if (customerLedgerEntriesRefs) db.customerLedgerEntries,
@@ -39122,6 +42181,66 @@ class $$BusinessesTableTableManager
                           referencedColumn: 'business_id',
                           typedResults: items,
                         ),
+                      if (syncConflictsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          BusinessesData,
+                          $BusinessesTable,
+                          SyncConflict,
+                          $SyncConflictsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$BusinessesTableReferences
+                              ._syncConflictsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$BusinessesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).syncConflictsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'business_id',
+                          typedResults: items,
+                        ),
+                      if (serverIdempotencyLogRefs)
+                        await $_getPrefetchedDataByColumns<
+                          BusinessesData,
+                          $BusinessesTable,
+                          ServerIdempotencyLogData,
+                          $ServerIdempotencyLogTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$BusinessesTableReferences
+                              ._serverIdempotencyLogRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$BusinessesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).serverIdempotencyLogRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'business_id',
+                          typedResults: items,
+                        ),
+                      if (serverEventLogRefs)
+                        await $_getPrefetchedDataByColumns<
+                          BusinessesData,
+                          $BusinessesTable,
+                          ServerEventLogData,
+                          $ServerEventLogTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$BusinessesTableReferences
+                              ._serverEventLogRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$BusinessesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).serverEventLogRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'business_id',
+                          typedResults: items,
+                        ),
                       if (offlineStockAllocationsRefs)
                         await $_getPrefetchedDataByColumns<
                           BusinessesData,
@@ -39586,6 +42705,9 @@ typedef $$BusinessesTableProcessedTableManager =
         bool auditLogsRefs,
         bool syncOutboxRefs,
         bool syncCheckpointsRefs,
+        bool syncConflictsRefs,
+        bool serverIdempotencyLogRefs,
+        bool serverEventLogRefs,
         bool offlineStockAllocationsRefs,
         bool customersRefs,
         bool customerLedgerEntriesRefs,
@@ -55457,10 +58579,13 @@ typedef $$SyncOutboxTableCreateCompanionBuilder = SyncOutboxCompanion Function({
   required String entityId,
   required String idempotencyKey,
   required String payloadJson,
+  Value<String?> expectedVersionsJson,
   Value<String> status,
   Value<int> attemptCount,
   Value<int> nextRetryAt,
   Value<String?> lastError,
+  Value<String?> leaseToken,
+  Value<int?> clientTimestampMs,
   required int createdAt,
   Value<int?> ackedAt,
   Value<int> rowid,
@@ -55475,10 +58600,13 @@ typedef $$SyncOutboxTableUpdateCompanionBuilder = SyncOutboxCompanion Function({
   Value<String> entityId,
   Value<String> idempotencyKey,
   Value<String> payloadJson,
+  Value<String?> expectedVersionsJson,
   Value<String> status,
   Value<int> attemptCount,
   Value<int> nextRetryAt,
   Value<String?> lastError,
+  Value<String?> leaseToken,
+  Value<int?> clientTimestampMs,
   Value<int> createdAt,
   Value<int?> ackedAt,
   Value<int> rowid,
@@ -55555,6 +58683,11 @@ class $$SyncOutboxTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<String> get expectedVersionsJson => $composableBuilder(
+    column: $table.expectedVersionsJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get status => $composableBuilder(
     column: $table.status,
     builder: (column) => ColumnFilters(column),
@@ -55572,6 +58705,16 @@ class $$SyncOutboxTableFilterComposer
 
   ColumnFilters<String> get lastError => $composableBuilder(
     column: $table.lastError,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get leaseToken => $composableBuilder(
+    column: $table.leaseToken,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get clientTimestampMs => $composableBuilder(
+    column: $table.clientTimestampMs,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -55658,6 +58801,11 @@ class $$SyncOutboxTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get expectedVersionsJson => $composableBuilder(
+    column: $table.expectedVersionsJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get status => $composableBuilder(
     column: $table.status,
     builder: (column) => ColumnOrderings(column),
@@ -55675,6 +58823,16 @@ class $$SyncOutboxTableOrderingComposer
 
   ColumnOrderings<String> get lastError => $composableBuilder(
     column: $table.lastError,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get leaseToken => $composableBuilder(
+    column: $table.leaseToken,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get clientTimestampMs => $composableBuilder(
+    column: $table.clientTimestampMs,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -55753,6 +58911,11 @@ class $$SyncOutboxTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<String> get expectedVersionsJson => $composableBuilder(
+    column: $table.expectedVersionsJson,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get status =>
       $composableBuilder(column: $table.status, builder: (column) => column);
 
@@ -55768,6 +58931,16 @@ class $$SyncOutboxTableAnnotationComposer
 
   GeneratedColumn<String> get lastError =>
       $composableBuilder(column: $table.lastError, builder: (column) => column);
+
+  GeneratedColumn<String> get leaseToken => $composableBuilder(
+    column: $table.leaseToken,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get clientTimestampMs => $composableBuilder(
+    column: $table.clientTimestampMs,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<int> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
@@ -55836,10 +59009,13 @@ class $$SyncOutboxTableTableManager
                 Value<String> entityId = const Value.absent(),
                 Value<String> idempotencyKey = const Value.absent(),
                 Value<String> payloadJson = const Value.absent(),
+                Value<String?> expectedVersionsJson = const Value.absent(),
                 Value<String> status = const Value.absent(),
                 Value<int> attemptCount = const Value.absent(),
                 Value<int> nextRetryAt = const Value.absent(),
                 Value<String?> lastError = const Value.absent(),
+                Value<String?> leaseToken = const Value.absent(),
+                Value<int?> clientTimestampMs = const Value.absent(),
                 Value<int> createdAt = const Value.absent(),
                 Value<int?> ackedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -55853,10 +59029,13 @@ class $$SyncOutboxTableTableManager
                 entityId: entityId,
                 idempotencyKey: idempotencyKey,
                 payloadJson: payloadJson,
+                expectedVersionsJson: expectedVersionsJson,
                 status: status,
                 attemptCount: attemptCount,
                 nextRetryAt: nextRetryAt,
                 lastError: lastError,
+                leaseToken: leaseToken,
+                clientTimestampMs: clientTimestampMs,
                 createdAt: createdAt,
                 ackedAt: ackedAt,
                 rowid: rowid,
@@ -55872,10 +59051,13 @@ class $$SyncOutboxTableTableManager
                 required String entityId,
                 required String idempotencyKey,
                 required String payloadJson,
+                Value<String?> expectedVersionsJson = const Value.absent(),
                 Value<String> status = const Value.absent(),
                 Value<int> attemptCount = const Value.absent(),
                 Value<int> nextRetryAt = const Value.absent(),
                 Value<String?> lastError = const Value.absent(),
+                Value<String?> leaseToken = const Value.absent(),
+                Value<int?> clientTimestampMs = const Value.absent(),
                 required int createdAt,
                 Value<int?> ackedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -55889,10 +59071,13 @@ class $$SyncOutboxTableTableManager
                 entityId: entityId,
                 idempotencyKey: idempotencyKey,
                 payloadJson: payloadJson,
+                expectedVersionsJson: expectedVersionsJson,
                 status: status,
                 attemptCount: attemptCount,
                 nextRetryAt: nextRetryAt,
                 lastError: lastError,
+                leaseToken: leaseToken,
+                clientTimestampMs: clientTimestampMs,
                 createdAt: createdAt,
                 ackedAt: ackedAt,
                 rowid: rowid,
@@ -55969,6 +59154,10 @@ typedef $$SyncCheckpointsTableCreateCompanionBuilder =
       required String streamName,
       Value<int> lastPulledServerSeq,
       Value<int?> lastSuccessfulSyncAt,
+      Value<int?> lastAttemptedSyncAt,
+      Value<int> estimatedClockOffsetMs,
+      Value<String?> lastSyncError,
+      Value<String> connectionMode,
       Value<int> rowid,
     });
 typedef $$SyncCheckpointsTableUpdateCompanionBuilder =
@@ -55978,6 +59167,10 @@ typedef $$SyncCheckpointsTableUpdateCompanionBuilder =
       Value<String> streamName,
       Value<int> lastPulledServerSeq,
       Value<int?> lastSuccessfulSyncAt,
+      Value<int?> lastAttemptedSyncAt,
+      Value<int> estimatedClockOffsetMs,
+      Value<String?> lastSyncError,
+      Value<String> connectionMode,
       Value<int> rowid,
     });
 
@@ -56037,6 +59230,26 @@ class $$SyncCheckpointsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<int> get lastAttemptedSyncAt => $composableBuilder(
+    column: $table.lastAttemptedSyncAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get estimatedClockOffsetMs => $composableBuilder(
+    column: $table.estimatedClockOffsetMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lastSyncError => $composableBuilder(
+    column: $table.lastSyncError,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get connectionMode => $composableBuilder(
+    column: $table.connectionMode,
+    builder: (column) => ColumnFilters(column),
+  );
+
   $$BusinessesTableFilterComposer get businessId {
     final $$BusinessesTableFilterComposer composer = $composerBuilder(
       composer: this,
@@ -56090,6 +59303,26 @@ class $$SyncCheckpointsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get lastAttemptedSyncAt => $composableBuilder(
+    column: $table.lastAttemptedSyncAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get estimatedClockOffsetMs => $composableBuilder(
+    column: $table.estimatedClockOffsetMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lastSyncError => $composableBuilder(
+    column: $table.lastSyncError,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get connectionMode => $composableBuilder(
+    column: $table.connectionMode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$BusinessesTableOrderingComposer get businessId {
     final $$BusinessesTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -56138,6 +59371,26 @@ class $$SyncCheckpointsTableAnnotationComposer
 
   GeneratedColumn<int> get lastSuccessfulSyncAt => $composableBuilder(
     column: $table.lastSuccessfulSyncAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get lastAttemptedSyncAt => $composableBuilder(
+    column: $table.lastAttemptedSyncAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get estimatedClockOffsetMs => $composableBuilder(
+    column: $table.estimatedClockOffsetMs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get lastSyncError => $composableBuilder(
+    column: $table.lastSyncError,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get connectionMode => $composableBuilder(
+    column: $table.connectionMode,
     builder: (column) => column,
   );
 
@@ -56200,6 +59453,10 @@ class $$SyncCheckpointsTableTableManager
                 Value<String> streamName = const Value.absent(),
                 Value<int> lastPulledServerSeq = const Value.absent(),
                 Value<int?> lastSuccessfulSyncAt = const Value.absent(),
+                Value<int?> lastAttemptedSyncAt = const Value.absent(),
+                Value<int> estimatedClockOffsetMs = const Value.absent(),
+                Value<String?> lastSyncError = const Value.absent(),
+                Value<String> connectionMode = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SyncCheckpointsCompanion(
                 id: id,
@@ -56207,6 +59464,10 @@ class $$SyncCheckpointsTableTableManager
                 streamName: streamName,
                 lastPulledServerSeq: lastPulledServerSeq,
                 lastSuccessfulSyncAt: lastSuccessfulSyncAt,
+                lastAttemptedSyncAt: lastAttemptedSyncAt,
+                estimatedClockOffsetMs: estimatedClockOffsetMs,
+                lastSyncError: lastSyncError,
+                connectionMode: connectionMode,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -56216,6 +59477,10 @@ class $$SyncCheckpointsTableTableManager
                 required String streamName,
                 Value<int> lastPulledServerSeq = const Value.absent(),
                 Value<int?> lastSuccessfulSyncAt = const Value.absent(),
+                Value<int?> lastAttemptedSyncAt = const Value.absent(),
+                Value<int> estimatedClockOffsetMs = const Value.absent(),
+                Value<String?> lastSyncError = const Value.absent(),
+                Value<String> connectionMode = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SyncCheckpointsCompanion.insert(
                 id: id,
@@ -56223,6 +59488,10 @@ class $$SyncCheckpointsTableTableManager
                 streamName: streamName,
                 lastPulledServerSeq: lastPulledServerSeq,
                 lastSuccessfulSyncAt: lastSuccessfulSyncAt,
+                lastAttemptedSyncAt: lastAttemptedSyncAt,
+                estimatedClockOffsetMs: estimatedClockOffsetMs,
+                lastSyncError: lastSyncError,
+                connectionMode: connectionMode,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -56288,6 +59557,1501 @@ typedef $$SyncCheckpointsTableProcessedTableManager =
       $$SyncCheckpointsTableUpdateCompanionBuilder,
       (SyncCheckpoint, $$SyncCheckpointsTableReferences),
       SyncCheckpoint,
+      PrefetchHooks Function({bool businessId})
+    >;
+typedef $$SyncConflictsTableCreateCompanionBuilder =
+    SyncConflictsCompanion Function({
+      required String id,
+      required String businessId,
+      Value<String?> storeId,
+      required String deviceId,
+      Value<String?> outboxId,
+      required String operationType,
+      required String entityType,
+      required String entityId,
+      Value<String?> idempotencyKey,
+      required String conflictType,
+      required String reason,
+      required String originalPayloadJson,
+      Value<String?> serverSnapshotJson,
+      Value<String> resolutionStatus,
+      Value<String?> resolvedByUserId,
+      Value<String?> resolutionNote,
+      Value<int?> resolvedAt,
+      required int createdAt,
+      Value<int> rowid,
+    });
+typedef $$SyncConflictsTableUpdateCompanionBuilder =
+    SyncConflictsCompanion Function({
+      Value<String> id,
+      Value<String> businessId,
+      Value<String?> storeId,
+      Value<String> deviceId,
+      Value<String?> outboxId,
+      Value<String> operationType,
+      Value<String> entityType,
+      Value<String> entityId,
+      Value<String?> idempotencyKey,
+      Value<String> conflictType,
+      Value<String> reason,
+      Value<String> originalPayloadJson,
+      Value<String?> serverSnapshotJson,
+      Value<String> resolutionStatus,
+      Value<String?> resolvedByUserId,
+      Value<String?> resolutionNote,
+      Value<int?> resolvedAt,
+      Value<int> createdAt,
+      Value<int> rowid,
+    });
+
+final class $$SyncConflictsTableReferences
+    extends BaseReferences<_$AppDatabase, $SyncConflictsTable, SyncConflict> {
+  $$SyncConflictsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $BusinessesTable _businessIdTable(_$AppDatabase db) =>
+      db.businesses.createAlias('sync_conflicts__business_id__businesses__id');
+
+  $$BusinessesTableProcessedTableManager get businessId {
+    final $_column = $_itemColumn<String>('business_id')!;
+
+    final manager = $$BusinessesTableTableManager(
+      $_db,
+      $_db.businesses,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_businessIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$SyncConflictsTableFilterComposer
+    extends Composer<_$AppDatabase, $SyncConflictsTable> {
+  $$SyncConflictsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get storeId => $composableBuilder(
+    column: $table.storeId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get outboxId => $composableBuilder(
+    column: $table.outboxId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get operationType => $composableBuilder(
+    column: $table.operationType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entityType => $composableBuilder(
+    column: $table.entityType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entityId => $composableBuilder(
+    column: $table.entityId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get conflictType => $composableBuilder(
+    column: $table.conflictType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get originalPayloadJson => $composableBuilder(
+    column: $table.originalPayloadJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get serverSnapshotJson => $composableBuilder(
+    column: $table.serverSnapshotJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get resolutionStatus => $composableBuilder(
+    column: $table.resolutionStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get resolvedByUserId => $composableBuilder(
+    column: $table.resolvedByUserId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get resolutionNote => $composableBuilder(
+    column: $table.resolutionNote,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get resolvedAt => $composableBuilder(
+    column: $table.resolvedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$BusinessesTableFilterComposer get businessId {
+    final $$BusinessesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableFilterComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SyncConflictsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SyncConflictsTable> {
+  $$SyncConflictsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get storeId => $composableBuilder(
+    column: $table.storeId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get outboxId => $composableBuilder(
+    column: $table.outboxId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get operationType => $composableBuilder(
+    column: $table.operationType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entityType => $composableBuilder(
+    column: $table.entityType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entityId => $composableBuilder(
+    column: $table.entityId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get conflictType => $composableBuilder(
+    column: $table.conflictType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get originalPayloadJson => $composableBuilder(
+    column: $table.originalPayloadJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get serverSnapshotJson => $composableBuilder(
+    column: $table.serverSnapshotJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get resolutionStatus => $composableBuilder(
+    column: $table.resolutionStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get resolvedByUserId => $composableBuilder(
+    column: $table.resolvedByUserId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get resolutionNote => $composableBuilder(
+    column: $table.resolutionNote,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get resolvedAt => $composableBuilder(
+    column: $table.resolvedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$BusinessesTableOrderingComposer get businessId {
+    final $$BusinessesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableOrderingComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SyncConflictsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SyncConflictsTable> {
+  $$SyncConflictsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get storeId =>
+      $composableBuilder(column: $table.storeId, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceId =>
+      $composableBuilder(column: $table.deviceId, builder: (column) => column);
+
+  GeneratedColumn<String> get outboxId =>
+      $composableBuilder(column: $table.outboxId, builder: (column) => column);
+
+  GeneratedColumn<String> get operationType => $composableBuilder(
+    column: $table.operationType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get entityType => $composableBuilder(
+    column: $table.entityType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get entityId =>
+      $composableBuilder(column: $table.entityId, builder: (column) => column);
+
+  GeneratedColumn<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get conflictType => $composableBuilder(
+    column: $table.conflictType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get reason =>
+      $composableBuilder(column: $table.reason, builder: (column) => column);
+
+  GeneratedColumn<String> get originalPayloadJson => $composableBuilder(
+    column: $table.originalPayloadJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get serverSnapshotJson => $composableBuilder(
+    column: $table.serverSnapshotJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get resolutionStatus => $composableBuilder(
+    column: $table.resolutionStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get resolvedByUserId => $composableBuilder(
+    column: $table.resolvedByUserId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get resolutionNote => $composableBuilder(
+    column: $table.resolutionNote,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get resolvedAt => $composableBuilder(
+    column: $table.resolvedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$BusinessesTableAnnotationComposer get businessId {
+    final $$BusinessesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SyncConflictsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SyncConflictsTable,
+          SyncConflict,
+          $$SyncConflictsTableFilterComposer,
+          $$SyncConflictsTableOrderingComposer,
+          $$SyncConflictsTableAnnotationComposer,
+          $$SyncConflictsTableCreateCompanionBuilder,
+          $$SyncConflictsTableUpdateCompanionBuilder,
+          (SyncConflict, $$SyncConflictsTableReferences),
+          SyncConflict,
+          PrefetchHooks Function({bool businessId})
+        > {
+  $$SyncConflictsTableTableManager(_$AppDatabase db, $SyncConflictsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SyncConflictsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SyncConflictsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SyncConflictsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> businessId = const Value.absent(),
+                Value<String?> storeId = const Value.absent(),
+                Value<String> deviceId = const Value.absent(),
+                Value<String?> outboxId = const Value.absent(),
+                Value<String> operationType = const Value.absent(),
+                Value<String> entityType = const Value.absent(),
+                Value<String> entityId = const Value.absent(),
+                Value<String?> idempotencyKey = const Value.absent(),
+                Value<String> conflictType = const Value.absent(),
+                Value<String> reason = const Value.absent(),
+                Value<String> originalPayloadJson = const Value.absent(),
+                Value<String?> serverSnapshotJson = const Value.absent(),
+                Value<String> resolutionStatus = const Value.absent(),
+                Value<String?> resolvedByUserId = const Value.absent(),
+                Value<String?> resolutionNote = const Value.absent(),
+                Value<int?> resolvedAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SyncConflictsCompanion(
+                id: id,
+                businessId: businessId,
+                storeId: storeId,
+                deviceId: deviceId,
+                outboxId: outboxId,
+                operationType: operationType,
+                entityType: entityType,
+                entityId: entityId,
+                idempotencyKey: idempotencyKey,
+                conflictType: conflictType,
+                reason: reason,
+                originalPayloadJson: originalPayloadJson,
+                serverSnapshotJson: serverSnapshotJson,
+                resolutionStatus: resolutionStatus,
+                resolvedByUserId: resolvedByUserId,
+                resolutionNote: resolutionNote,
+                resolvedAt: resolvedAt,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String businessId,
+                Value<String?> storeId = const Value.absent(),
+                required String deviceId,
+                Value<String?> outboxId = const Value.absent(),
+                required String operationType,
+                required String entityType,
+                required String entityId,
+                Value<String?> idempotencyKey = const Value.absent(),
+                required String conflictType,
+                required String reason,
+                required String originalPayloadJson,
+                Value<String?> serverSnapshotJson = const Value.absent(),
+                Value<String> resolutionStatus = const Value.absent(),
+                Value<String?> resolvedByUserId = const Value.absent(),
+                Value<String?> resolutionNote = const Value.absent(),
+                Value<int?> resolvedAt = const Value.absent(),
+                required int createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => SyncConflictsCompanion.insert(
+                id: id,
+                businessId: businessId,
+                storeId: storeId,
+                deviceId: deviceId,
+                outboxId: outboxId,
+                operationType: operationType,
+                entityType: entityType,
+                entityId: entityId,
+                idempotencyKey: idempotencyKey,
+                conflictType: conflictType,
+                reason: reason,
+                originalPayloadJson: originalPayloadJson,
+                serverSnapshotJson: serverSnapshotJson,
+                resolutionStatus: resolutionStatus,
+                resolvedByUserId: resolvedByUserId,
+                resolutionNote: resolutionNote,
+                resolvedAt: resolvedAt,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SyncConflictsTable, SyncConflict>(table),
+                  $$SyncConflictsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({businessId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (businessId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.businessId,
+                        referencedTable: $$SyncConflictsTableReferences
+                            ._businessIdTable(db),
+                        referencedColumn: $$SyncConflictsTableReferences
+                            ._businessIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$SyncConflictsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SyncConflictsTable,
+      SyncConflict,
+      $$SyncConflictsTableFilterComposer,
+      $$SyncConflictsTableOrderingComposer,
+      $$SyncConflictsTableAnnotationComposer,
+      $$SyncConflictsTableCreateCompanionBuilder,
+      $$SyncConflictsTableUpdateCompanionBuilder,
+      (SyncConflict, $$SyncConflictsTableReferences),
+      SyncConflict,
+      PrefetchHooks Function({bool businessId})
+    >;
+typedef $$ServerIdempotencyLogTableCreateCompanionBuilder =
+    ServerIdempotencyLogCompanion Function({
+      required String id,
+      required String businessId,
+      required String deviceId,
+      required String idempotencyKey,
+      required String operationType,
+      required String entityType,
+      required String entityId,
+      required int serverSeq,
+      required String status,
+      required String responseJson,
+      required int createdAt,
+      Value<int> rowid,
+    });
+typedef $$ServerIdempotencyLogTableUpdateCompanionBuilder =
+    ServerIdempotencyLogCompanion Function({
+      Value<String> id,
+      Value<String> businessId,
+      Value<String> deviceId,
+      Value<String> idempotencyKey,
+      Value<String> operationType,
+      Value<String> entityType,
+      Value<String> entityId,
+      Value<int> serverSeq,
+      Value<String> status,
+      Value<String> responseJson,
+      Value<int> createdAt,
+      Value<int> rowid,
+    });
+
+final class $$ServerIdempotencyLogTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $ServerIdempotencyLogTable,
+          ServerIdempotencyLogData
+        > {
+  $$ServerIdempotencyLogTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $BusinessesTable _businessIdTable(_$AppDatabase db) => db.businesses
+      .createAlias('server_idempotency_log__business_id__businesses__id');
+
+  $$BusinessesTableProcessedTableManager get businessId {
+    final $_column = $_itemColumn<String>('business_id')!;
+
+    final manager = $$BusinessesTableTableManager(
+      $_db,
+      $_db.businesses,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_businessIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ServerIdempotencyLogTableFilterComposer
+    extends Composer<_$AppDatabase, $ServerIdempotencyLogTable> {
+  $$ServerIdempotencyLogTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get operationType => $composableBuilder(
+    column: $table.operationType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entityType => $composableBuilder(
+    column: $table.entityType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entityId => $composableBuilder(
+    column: $table.entityId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get serverSeq => $composableBuilder(
+    column: $table.serverSeq,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get responseJson => $composableBuilder(
+    column: $table.responseJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$BusinessesTableFilterComposer get businessId {
+    final $$BusinessesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableFilterComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ServerIdempotencyLogTableOrderingComposer
+    extends Composer<_$AppDatabase, $ServerIdempotencyLogTable> {
+  $$ServerIdempotencyLogTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get operationType => $composableBuilder(
+    column: $table.operationType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entityType => $composableBuilder(
+    column: $table.entityType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entityId => $composableBuilder(
+    column: $table.entityId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get serverSeq => $composableBuilder(
+    column: $table.serverSeq,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get responseJson => $composableBuilder(
+    column: $table.responseJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$BusinessesTableOrderingComposer get businessId {
+    final $$BusinessesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableOrderingComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ServerIdempotencyLogTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ServerIdempotencyLogTable> {
+  $$ServerIdempotencyLogTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceId =>
+      $composableBuilder(column: $table.deviceId, builder: (column) => column);
+
+  GeneratedColumn<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get operationType => $composableBuilder(
+    column: $table.operationType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get entityType => $composableBuilder(
+    column: $table.entityType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get entityId =>
+      $composableBuilder(column: $table.entityId, builder: (column) => column);
+
+  GeneratedColumn<int> get serverSeq =>
+      $composableBuilder(column: $table.serverSeq, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get responseJson => $composableBuilder(
+    column: $table.responseJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$BusinessesTableAnnotationComposer get businessId {
+    final $$BusinessesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ServerIdempotencyLogTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ServerIdempotencyLogTable,
+          ServerIdempotencyLogData,
+          $$ServerIdempotencyLogTableFilterComposer,
+          $$ServerIdempotencyLogTableOrderingComposer,
+          $$ServerIdempotencyLogTableAnnotationComposer,
+          $$ServerIdempotencyLogTableCreateCompanionBuilder,
+          $$ServerIdempotencyLogTableUpdateCompanionBuilder,
+          (ServerIdempotencyLogData, $$ServerIdempotencyLogTableReferences),
+          ServerIdempotencyLogData,
+          PrefetchHooks Function({bool businessId})
+        > {
+  $$ServerIdempotencyLogTableTableManager(
+    _$AppDatabase db,
+    $ServerIdempotencyLogTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ServerIdempotencyLogTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ServerIdempotencyLogTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$ServerIdempotencyLogTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> businessId = const Value.absent(),
+                Value<String> deviceId = const Value.absent(),
+                Value<String> idempotencyKey = const Value.absent(),
+                Value<String> operationType = const Value.absent(),
+                Value<String> entityType = const Value.absent(),
+                Value<String> entityId = const Value.absent(),
+                Value<int> serverSeq = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<String> responseJson = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ServerIdempotencyLogCompanion(
+                id: id,
+                businessId: businessId,
+                deviceId: deviceId,
+                idempotencyKey: idempotencyKey,
+                operationType: operationType,
+                entityType: entityType,
+                entityId: entityId,
+                serverSeq: serverSeq,
+                status: status,
+                responseJson: responseJson,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String businessId,
+                required String deviceId,
+                required String idempotencyKey,
+                required String operationType,
+                required String entityType,
+                required String entityId,
+                required int serverSeq,
+                required String status,
+                required String responseJson,
+                required int createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => ServerIdempotencyLogCompanion.insert(
+                id: id,
+                businessId: businessId,
+                deviceId: deviceId,
+                idempotencyKey: idempotencyKey,
+                operationType: operationType,
+                entityType: entityType,
+                entityId: entityId,
+                serverSeq: serverSeq,
+                status: status,
+                responseJson: responseJson,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $ServerIdempotencyLogTable,
+                    ServerIdempotencyLogData
+                  >(table),
+                  $$ServerIdempotencyLogTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({businessId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (businessId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.businessId,
+                        referencedTable: $$ServerIdempotencyLogTableReferences
+                            ._businessIdTable(db),
+                        referencedColumn: $$ServerIdempotencyLogTableReferences
+                            ._businessIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ServerIdempotencyLogTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ServerIdempotencyLogTable,
+      ServerIdempotencyLogData,
+      $$ServerIdempotencyLogTableFilterComposer,
+      $$ServerIdempotencyLogTableOrderingComposer,
+      $$ServerIdempotencyLogTableAnnotationComposer,
+      $$ServerIdempotencyLogTableCreateCompanionBuilder,
+      $$ServerIdempotencyLogTableUpdateCompanionBuilder,
+      (ServerIdempotencyLogData, $$ServerIdempotencyLogTableReferences),
+      ServerIdempotencyLogData,
+      PrefetchHooks Function({bool businessId})
+    >;
+typedef $$ServerEventLogTableCreateCompanionBuilder =
+    ServerEventLogCompanion Function({
+      required String id,
+      required String businessId,
+      required int serverSeq,
+      Value<String?> storeId,
+      required String sourceDeviceId,
+      required String operationType,
+      required String entityType,
+      required String entityId,
+      required String idempotencyKey,
+      required String payloadJson,
+      required int serverCreatedAt,
+      Value<int> rowid,
+    });
+typedef $$ServerEventLogTableUpdateCompanionBuilder =
+    ServerEventLogCompanion Function({
+      Value<String> id,
+      Value<String> businessId,
+      Value<int> serverSeq,
+      Value<String?> storeId,
+      Value<String> sourceDeviceId,
+      Value<String> operationType,
+      Value<String> entityType,
+      Value<String> entityId,
+      Value<String> idempotencyKey,
+      Value<String> payloadJson,
+      Value<int> serverCreatedAt,
+      Value<int> rowid,
+    });
+
+final class $$ServerEventLogTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $ServerEventLogTable,
+          ServerEventLogData
+        > {
+  $$ServerEventLogTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $BusinessesTable _businessIdTable(_$AppDatabase db) => db.businesses
+      .createAlias('server_event_log__business_id__businesses__id');
+
+  $$BusinessesTableProcessedTableManager get businessId {
+    final $_column = $_itemColumn<String>('business_id')!;
+
+    final manager = $$BusinessesTableTableManager(
+      $_db,
+      $_db.businesses,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_businessIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ServerEventLogTableFilterComposer
+    extends Composer<_$AppDatabase, $ServerEventLogTable> {
+  $$ServerEventLogTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get serverSeq => $composableBuilder(
+    column: $table.serverSeq,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get storeId => $composableBuilder(
+    column: $table.storeId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sourceDeviceId => $composableBuilder(
+    column: $table.sourceDeviceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get operationType => $composableBuilder(
+    column: $table.operationType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entityType => $composableBuilder(
+    column: $table.entityType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entityId => $composableBuilder(
+    column: $table.entityId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payloadJson => $composableBuilder(
+    column: $table.payloadJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get serverCreatedAt => $composableBuilder(
+    column: $table.serverCreatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$BusinessesTableFilterComposer get businessId {
+    final $$BusinessesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableFilterComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ServerEventLogTableOrderingComposer
+    extends Composer<_$AppDatabase, $ServerEventLogTable> {
+  $$ServerEventLogTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get serverSeq => $composableBuilder(
+    column: $table.serverSeq,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get storeId => $composableBuilder(
+    column: $table.storeId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sourceDeviceId => $composableBuilder(
+    column: $table.sourceDeviceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get operationType => $composableBuilder(
+    column: $table.operationType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entityType => $composableBuilder(
+    column: $table.entityType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entityId => $composableBuilder(
+    column: $table.entityId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payloadJson => $composableBuilder(
+    column: $table.payloadJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get serverCreatedAt => $composableBuilder(
+    column: $table.serverCreatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$BusinessesTableOrderingComposer get businessId {
+    final $$BusinessesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableOrderingComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ServerEventLogTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ServerEventLogTable> {
+  $$ServerEventLogTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get serverSeq =>
+      $composableBuilder(column: $table.serverSeq, builder: (column) => column);
+
+  GeneratedColumn<String> get storeId =>
+      $composableBuilder(column: $table.storeId, builder: (column) => column);
+
+  GeneratedColumn<String> get sourceDeviceId => $composableBuilder(
+    column: $table.sourceDeviceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get operationType => $composableBuilder(
+    column: $table.operationType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get entityType => $composableBuilder(
+    column: $table.entityType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get entityId =>
+      $composableBuilder(column: $table.entityId, builder: (column) => column);
+
+  GeneratedColumn<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get payloadJson => $composableBuilder(
+    column: $table.payloadJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get serverCreatedAt => $composableBuilder(
+    column: $table.serverCreatedAt,
+    builder: (column) => column,
+  );
+
+  $$BusinessesTableAnnotationComposer get businessId {
+    final $$BusinessesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.businessId,
+      referencedTable: $db.businesses,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BusinessesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.businesses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ServerEventLogTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ServerEventLogTable,
+          ServerEventLogData,
+          $$ServerEventLogTableFilterComposer,
+          $$ServerEventLogTableOrderingComposer,
+          $$ServerEventLogTableAnnotationComposer,
+          $$ServerEventLogTableCreateCompanionBuilder,
+          $$ServerEventLogTableUpdateCompanionBuilder,
+          (ServerEventLogData, $$ServerEventLogTableReferences),
+          ServerEventLogData,
+          PrefetchHooks Function({bool businessId})
+        > {
+  $$ServerEventLogTableTableManager(
+    _$AppDatabase db,
+    $ServerEventLogTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ServerEventLogTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ServerEventLogTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ServerEventLogTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> businessId = const Value.absent(),
+                Value<int> serverSeq = const Value.absent(),
+                Value<String?> storeId = const Value.absent(),
+                Value<String> sourceDeviceId = const Value.absent(),
+                Value<String> operationType = const Value.absent(),
+                Value<String> entityType = const Value.absent(),
+                Value<String> entityId = const Value.absent(),
+                Value<String> idempotencyKey = const Value.absent(),
+                Value<String> payloadJson = const Value.absent(),
+                Value<int> serverCreatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ServerEventLogCompanion(
+                id: id,
+                businessId: businessId,
+                serverSeq: serverSeq,
+                storeId: storeId,
+                sourceDeviceId: sourceDeviceId,
+                operationType: operationType,
+                entityType: entityType,
+                entityId: entityId,
+                idempotencyKey: idempotencyKey,
+                payloadJson: payloadJson,
+                serverCreatedAt: serverCreatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String businessId,
+                required int serverSeq,
+                Value<String?> storeId = const Value.absent(),
+                required String sourceDeviceId,
+                required String operationType,
+                required String entityType,
+                required String entityId,
+                required String idempotencyKey,
+                required String payloadJson,
+                required int serverCreatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => ServerEventLogCompanion.insert(
+                id: id,
+                businessId: businessId,
+                serverSeq: serverSeq,
+                storeId: storeId,
+                sourceDeviceId: sourceDeviceId,
+                operationType: operationType,
+                entityType: entityType,
+                entityId: entityId,
+                idempotencyKey: idempotencyKey,
+                payloadJson: payloadJson,
+                serverCreatedAt: serverCreatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ServerEventLogTable, ServerEventLogData>(table),
+                  $$ServerEventLogTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({businessId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (businessId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.businessId,
+                        referencedTable: $$ServerEventLogTableReferences
+                            ._businessIdTable(db),
+                        referencedColumn: $$ServerEventLogTableReferences
+                            ._businessIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ServerEventLogTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ServerEventLogTable,
+      ServerEventLogData,
+      $$ServerEventLogTableFilterComposer,
+      $$ServerEventLogTableOrderingComposer,
+      $$ServerEventLogTableAnnotationComposer,
+      $$ServerEventLogTableCreateCompanionBuilder,
+      $$ServerEventLogTableUpdateCompanionBuilder,
+      (ServerEventLogData, $$ServerEventLogTableReferences),
+      ServerEventLogData,
       PrefetchHooks Function({bool businessId})
     >;
 typedef $$OfflineStockAllocationsTableCreateCompanionBuilder =
@@ -73601,6 +78365,12 @@ class $AppDatabaseManager {
       $$SyncOutboxTableTableManager(_db, _db.syncOutbox);
   $$SyncCheckpointsTableTableManager get syncCheckpoints =>
       $$SyncCheckpointsTableTableManager(_db, _db.syncCheckpoints);
+  $$SyncConflictsTableTableManager get syncConflicts =>
+      $$SyncConflictsTableTableManager(_db, _db.syncConflicts);
+  $$ServerIdempotencyLogTableTableManager get serverIdempotencyLog =>
+      $$ServerIdempotencyLogTableTableManager(_db, _db.serverIdempotencyLog);
+  $$ServerEventLogTableTableManager get serverEventLog =>
+      $$ServerEventLogTableTableManager(_db, _db.serverEventLog);
   $$OfflineStockAllocationsTableTableManager get offlineStockAllocations =>
       $$OfflineStockAllocationsTableTableManager(
         _db,

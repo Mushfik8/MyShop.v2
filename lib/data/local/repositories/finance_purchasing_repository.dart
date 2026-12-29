@@ -2219,7 +2219,9 @@ class FinancePurchasingRepository {
             categoryFilter == PaymentHistoryCategory.saleRefund)) {
       final sales =
           await (_db.select(_db.sales)..where((s) {
-                var pred = s.businessId.equals(session.business.id);
+                var pred =
+                    s.businessId.equals(session.business.id) &
+                    s.syncState.equals(SaleSyncState.rejected.code).not();
                 if (storeId != null) pred = pred & s.storeId.equals(storeId);
                 return pred;
               }))
@@ -2494,9 +2496,13 @@ class FinancePurchasingRepository {
     }
 
     final endMs = shiftRow.closedAt ?? _clockUtcMs();
-    final salesInShift = await (_db.select(
-      _db.sales,
-    )..where((s) => s.shiftId.equals(shiftRow.id))).get();
+    final salesInShift =
+        await (_db.select(_db.sales)..where(
+              (s) =>
+                  s.shiftId.equals(shiftRow.id) &
+                  s.syncState.equals(SaleSyncState.rejected.code).not(),
+            ))
+            .get();
     final nonCashTotals = <PosPaymentMethod, int>{};
     var totalSalesValue = 0;
 
@@ -2623,7 +2629,8 @@ class FinancePurchasingRepository {
               var pred =
                   s.businessId.equals(session.business.id) &
                   s.soldAt.isBiggerOrEqualValue(startMs) &
-                  s.soldAt.isSmallerOrEqualValue(endMs);
+                  s.soldAt.isSmallerOrEqualValue(endMs) &
+                  s.syncState.equals(SaleSyncState.rejected.code).not();
               if (storeId != null) pred = pred & s.storeId.equals(storeId);
               return pred;
             }))

@@ -455,10 +455,13 @@ class SyncOutbox extends Table {
   TextColumn get entityId => text()();
   TextColumn get idempotencyKey => text().unique()();
   TextColumn get payloadJson => text()();
+  TextColumn get expectedVersionsJson => text().nullable()();
   TextColumn get status => text().withDefault(const Constant('pending'))();
   IntColumn get attemptCount => integer().withDefault(const Constant(0))();
   IntColumn get nextRetryAt => integer().withDefault(const Constant(0))();
   TextColumn get lastError => text().nullable()();
+  TextColumn get leaseToken => text().nullable()();
+  IntColumn get clientTimestampMs => integer().nullable()();
   IntColumn get createdAt => integer()();
   IntColumn get ackedAt => integer().nullable()();
 
@@ -478,6 +481,11 @@ class SyncCheckpoints extends Table {
   IntColumn get lastPulledServerSeq =>
       integer().withDefault(const Constant(0))();
   IntColumn get lastSuccessfulSyncAt => integer().nullable()();
+  IntColumn get lastAttemptedSyncAt => integer().nullable()();
+  IntColumn get estimatedClockOffsetMs =>
+      integer().withDefault(const Constant(0))();
+  TextColumn get lastSyncError => text().nullable()();
+  TextColumn get connectionMode => text().withDefault(const Constant('auto'))();
 
   @override
   Set<Column<Object>> get primaryKey => {id};
@@ -485,6 +493,75 @@ class SyncCheckpoints extends Table {
   @override
   List<Set<Column<Object>>> get uniqueKeys => [
     {businessId, streamName},
+  ];
+}
+
+class SyncConflicts extends Table {
+  TextColumn get id => text()();
+  TextColumn get businessId => text().references(Businesses, #id)();
+  TextColumn get storeId => text().nullable()();
+  TextColumn get deviceId => text()();
+  TextColumn get outboxId => text().nullable()();
+  TextColumn get operationType => text()();
+  TextColumn get entityType => text()();
+  TextColumn get entityId => text()();
+  TextColumn get idempotencyKey => text().nullable()();
+  TextColumn get conflictType => text()();
+  TextColumn get reason => text()();
+  TextColumn get originalPayloadJson => text()();
+  TextColumn get serverSnapshotJson => text().nullable()();
+  TextColumn get resolutionStatus =>
+      text().withDefault(const Constant('unresolved'))();
+  TextColumn get resolvedByUserId => text().nullable()();
+  TextColumn get resolutionNote => text().nullable()();
+  IntColumn get resolvedAt => integer().nullable()();
+  IntColumn get createdAt => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+class ServerIdempotencyLog extends Table {
+  TextColumn get id => text()();
+  TextColumn get businessId => text().references(Businesses, #id)();
+  TextColumn get deviceId => text()();
+  TextColumn get idempotencyKey => text()();
+  TextColumn get operationType => text()();
+  TextColumn get entityType => text()();
+  TextColumn get entityId => text()();
+  IntColumn get serverSeq => integer()();
+  TextColumn get status => text()();
+  TextColumn get responseJson => text()();
+  IntColumn get createdAt => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+
+  @override
+  List<Set<Column<Object>>> get uniqueKeys => [
+    {businessId, idempotencyKey},
+  ];
+}
+
+class ServerEventLog extends Table {
+  TextColumn get id => text()();
+  TextColumn get businessId => text().references(Businesses, #id)();
+  IntColumn get serverSeq => integer()();
+  TextColumn get storeId => text().nullable()();
+  TextColumn get sourceDeviceId => text()();
+  TextColumn get operationType => text()();
+  TextColumn get entityType => text()();
+  TextColumn get entityId => text()();
+  TextColumn get idempotencyKey => text()();
+  TextColumn get payloadJson => text()();
+  IntColumn get serverCreatedAt => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+
+  @override
+  List<Set<Column<Object>>> get uniqueKeys => [
+    {businessId, serverSeq},
   ];
 }
 
@@ -1010,6 +1087,9 @@ class StockAuditItems extends Table {
     AuditLogs,
     SyncOutbox,
     SyncCheckpoints,
+    SyncConflicts,
+    ServerIdempotencyLog,
+    ServerEventLog,
     OfflineStockAllocations,
     Customers,
     CustomerLedgerEntries,
@@ -1062,6 +1142,23 @@ class AppDatabase extends _$AppDatabase {
     return AppDatabase(executor);
   }
 
+  /// Opens a persistent unencrypted SQLite file at [file] (used by local HTTP sync server & tests).
+  static AppDatabase openAtFile(File file) {
+    if (!file.parent.existsSync()) {
+      file.parent.createSync(recursive: true);
+    }
+    final executor = NativeDatabase(
+      file,
+      setup: (sqlite.Database rawDb) {
+        rawDb.execute('PRAGMA foreign_keys = ON;');
+        rawDb.execute('PRAGMA journal_mode = WAL;');
+        rawDb.execute('PRAGMA synchronous = NORMAL;');
+        rawDb.execute('PRAGMA busy_timeout = 5000;');
+      },
+    );
+    return AppDatabase(executor);
+  }
+
   /// Opens an isolated in-memory database for unit/DAO testing.
   static AppDatabase inMemory({String? encryptionKeyHex}) {
     final executor = NativeDatabase.memory(
@@ -1077,7 +1174,16 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
+
+  Future<void> _createSyncIndexes() async {
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_sync_conflicts_biz ON sync_conflicts (business_id, resolution_status, created_at DESC);',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_server_events_seq ON server_event_log (business_id, server_seq ASC);',
+    );
+  }
 
   Future<void> _createFinanceIndexes() async {
     await customStatement(
@@ -1173,6 +1279,7 @@ class AppDatabase extends _$AppDatabase {
       await _createCatalogInventoryIndexes();
       await _createPosIndexes();
       await _createFinanceIndexes();
+      await _createSyncIndexes();
     },
     onUpgrade: (Migrator m, int from, int to) async {
       if (from < 2) {
@@ -1271,6 +1378,53 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(stockAudits);
         await m.createTable(stockAuditItems);
         await _createFinanceIndexes();
+      }
+      if (from < 6) {
+        final outboxColsRows = await customSelect(
+          'PRAGMA table_info("sync_outbox");',
+        ).get();
+        final existingOutboxCols = outboxColsRows
+            .map((r) => r.read<String>('name'))
+            .toSet();
+        if (!existingOutboxCols.contains('expected_versions_json')) {
+          await m.addColumn(syncOutbox, syncOutbox.expectedVersionsJson);
+        }
+        if (!existingOutboxCols.contains('lease_token')) {
+          await m.addColumn(syncOutbox, syncOutbox.leaseToken);
+        }
+        if (!existingOutboxCols.contains('client_timestamp_ms')) {
+          await m.addColumn(syncOutbox, syncOutbox.clientTimestampMs);
+        }
+
+        final cpColsRows = await customSelect(
+          'PRAGMA table_info("sync_checkpoints");',
+        ).get();
+        final existingCpCols = cpColsRows
+            .map((r) => r.read<String>('name'))
+            .toSet();
+        if (!existingCpCols.contains('last_attempted_sync_at')) {
+          await m.addColumn(
+            syncCheckpoints,
+            syncCheckpoints.lastAttemptedSyncAt,
+          );
+        }
+        if (!existingCpCols.contains('estimated_clock_offset_ms')) {
+          await m.addColumn(
+            syncCheckpoints,
+            syncCheckpoints.estimatedClockOffsetMs,
+          );
+        }
+        if (!existingCpCols.contains('last_sync_error')) {
+          await m.addColumn(syncCheckpoints, syncCheckpoints.lastSyncError);
+        }
+        if (!existingCpCols.contains('connection_mode')) {
+          await m.addColumn(syncCheckpoints, syncCheckpoints.connectionMode);
+        }
+
+        await m.createTable(syncConflicts);
+        await m.createTable(serverIdempotencyLog);
+        await m.createTable(serverEventLog);
+        await _createSyncIndexes();
       }
     },
     beforeOpen: (OpeningDetails details) async {

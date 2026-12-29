@@ -2094,6 +2094,8 @@ class CatalogInventoryRepository {
             ))
             .getSingleOrNull();
 
+    final baseVersionBefore = existingBal?.version ?? 0;
+    final balanceKey = '$storeId|$variantId|$batchKey';
     final currentOnHand = existingBal?.onHandQtyScaled ?? 0;
     final currentAlloc = existingBal?.allocatedOfflineQtyScaled ?? 0;
     final newOnHand = currentOnHand + baseDeltaScaled;
@@ -2216,6 +2218,33 @@ class CatalogInventoryRepository {
       },
       reason: reasonNote,
       outboxOpType: 'COMMIT_STOCK_MOVEMENT',
+      outboxIdempotencyKey: idempotencyKey != null
+          ? '$idempotencyKey:outbox'
+          : null,
+      expectedVersionsMap: <String, int>{balanceKey: baseVersionBefore},
+      outboxPayloadMap: <String, Object?>{
+        'movement_id': movementId,
+        'store_id': storeId,
+        'product_id': productId,
+        'variant_id': variantId,
+        'batch_id': batchId,
+        'batch_key': batchKey,
+        'batch_number': batchNumber,
+        'expiry_date_ms': expiryDateMs,
+        'manufacture_date_ms': manufactureDateMs,
+        'movement_type': movementType.code,
+        'qty_delta_scaled': baseDeltaScaled,
+        'unit_id': unitId,
+        'input_qty_scaled': inputQtyScaled,
+        'unit_cost_paisa': unitCostPaisa,
+        'reason_code': reasonCode,
+        'reason_note': reasonNote,
+        'reference_type': referenceType,
+        'reference_id': referenceId,
+        'expected_base_version': baseVersionBefore,
+        'balance_key': balanceKey,
+        'balance_after_scaled': totalStoreOnHand,
+      },
       nowMs: nowMs,
     );
 

@@ -1412,11 +1412,14 @@ class PosRepository {
 
         var cogsTotalPaisa = 0;
         final itemRecordsToInsert = <SaleItemsCompanion>[];
+        final outboxSaleItems = <Map<String, Object?>>[];
+        final expectedVersionsMap = <String, int>{};
 
         for (var idx = 0; idx < normalizedLines.length; idx++) {
           final line = normalizedLines[idx];
           String? chosenBatchId = line.batchId;
           var lineUnitCostPaisa = 0;
+          String? lineAllocEpochId;
 
           if (!line.isManualItem && line.variantId != null) {
             final variant = resolvedVariantRows[line.variantId!]!;
@@ -1424,6 +1427,19 @@ class PosRepository {
             final baseQtyNeeded = line.baseQtyScaled;
 
             if (line.trackInventory) {
+              final preBals =
+                  await (_db.select(_db.inventoryBalances)..where(
+                        (b) =>
+                            b.businessId.equals(session.business.id) &
+                            b.storeId.equals(storeRow.id) &
+                            b.variantId.equals(variant.id),
+                      ))
+                      .get();
+              for (final b in preBals) {
+                expectedVersionsMap['${storeRow.id}|${variant.id}|${b.batchKey}'] ??=
+                    b.version;
+              }
+
               if (stockModeUsed == SaleStockModeUsed.allocatedOffline) {
                 final (
                   batchUsed,
@@ -1444,6 +1460,7 @@ class PosRepository {
                 );
                 chosenBatchId ??= batchUsed;
                 lineUnitCostPaisa = costPaisa;
+                lineAllocEpochId = epochUsed;
                 saleAllocationEpochId ??= epochUsed;
               } else {
                 final (batchUsed, costPaisa) = await _deductStoreStockTx(
@@ -1475,9 +1492,10 @@ class PosRepository {
             }
           }
 
+          final saleItemId = _nextId();
           itemRecordsToInsert.add(
             SaleItemsCompanion.insert(
-              id: _nextId(),
+              id: saleItemId,
               businessId: session.business.id,
               saleId: saleId,
               productId: Value(line.productId),
@@ -1504,6 +1522,33 @@ class PosRepository {
               returnedQtyScaled: const Value(0),
             ),
           );
+          outboxSaleItems.add(<String, Object?>{
+            'sale_item_id': saleItemId,
+            'product_id': line.productId,
+            'variant_id': line.variantId,
+            'batch_id': chosenBatchId,
+            'batch_key': chosenBatchId ?? '',
+            'unit_id': line.unitId,
+            'unit_symbol': line.unitSymbol,
+            'is_manual_item': line.isManualItem,
+            'track_inventory': line.trackInventory,
+            'sku': line.sku,
+            'product_name': line.productName,
+            'variant_name': line.variantName,
+            'qty_scaled': line.qtyScaled,
+            'base_qty_scaled': line.baseQtyScaled,
+            'unit_multiplier_scaled': line.unitMultiplierScaled,
+            'unit_price_paisa': line.unitPricePaisa,
+            'original_unit_price_paisa': line.originalUnitPricePaisa,
+            'unit_cost_paisa': lineUnitCostPaisa,
+            'discount_paisa': pricing.lineDiscountsPaisa[idx],
+            'tax_rate_bps': line.taxRateBps > 0
+                ? line.taxRateBps
+                : input.cartTaxRateBps,
+            'tax_paisa': pricing.lineTaxesPaisa[idx],
+            'line_total_paisa': pricing.lineTotalsPaisa[idx],
+            'allocation_epoch_id': lineAllocEpochId,
+          });
         }
 
         // 6. Persist Sale, SaleItems, SalePayments, Customer Ledger, Shift, Audit & Outbox
@@ -1671,6 +1716,40 @@ class PosRepository {
           reason: _trimToNull(input.supervisorOverrideReason),
           outboxOpType: 'COMMIT_SALE',
           outboxIdempotencyKey: '$cleanIdemp:sale',
+          expectedVersionsMap: expectedVersionsMap,
+          outboxPayloadMap: <String, Object?>{
+            'sale_id': saleId,
+            'invoice_number': invoiceNumber,
+            'store_id': storeRow.id,
+            'device_id': session.device.id,
+            'cashier_user_id': session.staffUser.id,
+            'customer_id': customerRow?.id,
+            'customer_name_snapshot': customerRow?.name,
+            'subtotal_paisa': pricing.grossSubtotalPaisa,
+            'discount_paisa': pricing.totalDiscountPaisa,
+            'tax_paisa': pricing.taxTotalPaisa,
+            'tax_inclusive': input.taxInclusive,
+            'rounding_paisa': pricing.roundingPaisa,
+            'total_paisa': pricing.grandTotalPaisa,
+            'paid_paisa': immediatePaidPaisa,
+            'due_paisa': computedDuePaisa,
+            'change_given_paisa': changeGiven,
+            'cogs_total_paisa': cogsTotalPaisa,
+            'stock_mode_used': stockModeUsed.code,
+            'allocation_epoch_id': saleAllocationEpochId,
+            'approved_by_user_id': approvedDiscountUserId,
+            'sold_at_ms': nowMs,
+            'idempotency_key': cleanIdemp,
+            'items': outboxSaleItems,
+            'payments': [
+              for (final p in activePayments)
+                <String, Object?>{
+                  'method': p.method.code,
+                  'amount_paisa': p.amountPaisa,
+                  'transaction_ref': _trimToNull(p.transactionRef),
+                },
+            ],
+          },
           nowMs: nowMs,
         );
       });
@@ -1937,6 +2016,31 @@ class PosRepository {
           reason: cleanReason,
           outboxOpType: 'VOID_SALE',
           outboxIdempotencyKey: '$cleanIdemp:void',
+          outboxPayloadMap: <String, Object?>{
+            'sale_id': sale.id,
+            'store_id': sale.storeId,
+            'return_id': returnId,
+            'return_number': returnNumber,
+            'customer_id': sale.customerId,
+            'refund_paisa': sale.paidPaisa,
+            'due_reversed_paisa': sale.duePaisa,
+            'refund_method': sale.paidPaisa > 0 ? input.refundMethod : 'none',
+            'stock_mode_used': sale.stockModeUsed,
+            'allocation_epoch_id': sale.allocationEpochId,
+            'reason': cleanReason,
+            'items': [
+              for (final item in saleItems)
+                <String, Object?>{
+                  'sale_item_id': item.id,
+                  'variant_id': item.variantId,
+                  'batch_id': item.batchId,
+                  'batch_key': item.batchId ?? '',
+                  'base_qty_scaled': item.baseQtyScaled,
+                  'unit_cost_paisa': item.unitCostPaisa,
+                  'is_manual_item': item.isManualItem,
+                },
+            ],
+          },
           nowMs: nowMs,
         );
       });
@@ -2244,6 +2348,29 @@ class PosRepository {
           reason: cleanReason,
           outboxOpType: 'COMMIT_SALE_RETURN',
           outboxIdempotencyKey: '$cleanIdemp:return',
+          outboxPayloadMap: <String, Object?>{
+            'sale_id': sale.id,
+            'store_id': sale.storeId,
+            'return_id': returnId,
+            'return_number': returnNumber,
+            'return_type': retType.code,
+            'customer_id': sale.customerId,
+            'total_refund_paisa': totalRefundPaisa,
+            'refund_method': input.refundMethod,
+            'reason': cleanReason,
+            'items': [
+              for (final c in returnItemComps)
+                <String, Object?>{
+                  'sale_item_id': c.saleItemId.value,
+                  'variant_id': c.variantId.value,
+                  'batch_id': c.batchId.value,
+                  'batch_key': c.batchId.value ?? '',
+                  'base_qty_scaled': c.baseQtyScaled.value,
+                  'restock_condition': c.restockCondition.value,
+                  'refund_amount_paisa': c.refundAmountPaisa.value,
+                },
+            ],
+          },
           nowMs: nowMs,
         );
       });
@@ -2586,7 +2713,7 @@ class PosRepository {
     required String idempotencyPrefix,
     required int nowMs,
   }) async {
-    final allocs =
+    final rawAllocs =
         await (_db.select(_db.offlineStockAllocations)..where((a) {
               var pred =
                   a.businessId.equals(session.business.id) &
@@ -2601,7 +2728,16 @@ class PosRepository {
             }))
             .get();
 
-    if (allocs.isEmpty) {
+    final checkpoint =
+        await (_db.select(_db.syncCheckpoints)..where(
+              (c) =>
+                  c.businessId.equals(session.business.id) &
+                  c.streamName.equals('business'),
+            ))
+            .getSingleOrNull();
+    final correctedNowMs = nowMs + (checkpoint?.estimatedClockOffsetMs ?? 0);
+
+    if (rawAllocs.isEmpty) {
       throw PosStockPolicyException(
         code: StockPolicyViolationCode.allocationRequired,
         productName: product.name,
@@ -2609,6 +2745,20 @@ class PosRepository {
         requestedScaled: baseQtyNeeded,
         message:
             'No offline stock quota allocated to this terminal for "${product.name}"',
+      );
+    }
+
+    final allocs = rawAllocs
+        .where((a) => a.expiresAt == null || a.expiresAt! > correctedNowMs)
+        .toList();
+    if (allocs.isEmpty) {
+      throw PosStockPolicyException(
+        code: StockPolicyViolationCode.allocationRequired,
+        productName: product.name,
+        availableScaled: 0,
+        requestedScaled: baseQtyNeeded,
+        message:
+            'Offline stock allocation for "${product.name}" has expired. Reconnect to refresh allocation.',
       );
     }
 

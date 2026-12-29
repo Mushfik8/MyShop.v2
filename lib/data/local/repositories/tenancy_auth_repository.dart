@@ -2288,10 +2288,166 @@ class TenancyAuthRepository {
   Future<List<SyncOutboxData>> listPendingOutbox(String businessId) {
     return (_db.select(_db.syncOutbox)
           ..where(
-            (o) => o.businessId.equals(businessId) & o.status.equals('pending'),
+            (o) =>
+                o.businessId.equals(businessId) &
+                o.status.isIn(const ['pending', 'in_flight', 'retry_wait']),
           )
           ..orderBy([(o) => OrderingTerm.asc(o.localSeq)]))
         .get();
+  }
+
+  Future<BusinessEntity> updateBusinessDeploymentMode({
+    required AuthenticatedStaffSession session,
+    required DeploymentMode mode,
+    String? cloudEndpointUrl,
+  }) async {
+    session.requirePermission(HishabPermission.businessSettingsManage);
+    final nowMs = _clockUtcMs();
+    await _db.transaction(() async {
+      await (_db.update(
+        _db.businesses,
+      )..where((b) => b.id.equals(session.business.id))).write(
+        BusinessesCompanion(
+          deploymentMode: Value(mode.code),
+          cloudEndpointUrl: Value(_trimToNull(cloudEndpointUrl)),
+          updatedAt: Value(nowMs),
+        ),
+      );
+      await _appendAuditAndOutboxTx(
+        businessId: session.business.id,
+        storeId: session.activeStore.id,
+        deviceId: session.device.id,
+        actorUserId: session.staffUser.id,
+        actionCode: 'BUSINESS_DEPLOYMENT_MODE_UPDATED',
+        entityType: 'business',
+        entityId: session.business.id,
+        beforeMap: <String, Object?>{
+          'deployment_mode': session.business.deploymentMode.code,
+        },
+        afterMap: <String, Object?>{
+          'deployment_mode': mode.code,
+          'cloud_endpoint_url': _trimToNull(cloudEndpointUrl),
+        },
+        outboxOpType: 'UPSERT_BUSINESS',
+        nowMs: nowMs,
+      );
+    });
+    final updated = await (_db.select(
+      _db.businesses,
+    )..where((b) => b.id.equals(session.business.id))).getSingle();
+    return _mapBusiness(updated);
+  }
+
+  Future<DeviceEntity> registerExplicitDevice({
+    required AuthenticatedStaffSession session,
+    required String deviceId,
+    required String storeId,
+    required String deviceName,
+    required DevicePlatform platform,
+    String? fingerprintHash,
+  }) async {
+    session.requirePermission(HishabPermission.storeManage);
+    final cleanId = deviceId.trim();
+    final cleanName = deviceName.trim();
+    if (cleanId.isEmpty || cleanName.isEmpty) {
+      throw const ValidationDomainException(
+        'Device ID and device name are required',
+      );
+    }
+
+    final storeRow =
+        await (_db.select(_db.stores)..where(
+              (s) =>
+                  s.id.equals(storeId) &
+                  s.businessId.equals(session.business.id) &
+                  s.deletedAt.isNull(),
+            ))
+            .getSingleOrNull();
+    if (storeRow == null) {
+      throw const ValidationDomainException(
+        'Target store not found in this business',
+      );
+    }
+
+    final licenseEval = await evaluateBusinessLicense(session.business.id);
+    final nowMs = _clockUtcMs();
+    final cleanFp = (fingerprintHash?.trim().isNotEmpty ?? false)
+        ? fingerprintHash!.trim()
+        : cleanId;
+
+    await _db.transaction(() async {
+      final existing =
+          await (_db.select(_db.devices)..where(
+                (d) =>
+                    d.id.equals(cleanId) &
+                    d.businessId.equals(session.business.id),
+              ))
+              .getSingleOrNull();
+      if (existing == null) {
+        final activeDevices =
+            await (_db.select(_db.devices)..where(
+                  (d) =>
+                      d.businessId.equals(session.business.id) &
+                      d.isRevoked.equals(false),
+                ))
+                .get();
+        if (activeDevices.length >= licenseEval.claims.maxDevices) {
+          throw LicenseLimitException(
+            'License permits at most ${licenseEval.claims.maxDevices} active device(s)',
+          );
+        }
+        await _db
+            .into(_db.devices)
+            .insert(
+              DevicesCompanion.insert(
+                id: cleanId,
+                businessId: session.business.id,
+                storeId: storeId,
+                deviceName: cleanName,
+                platform: platform.code,
+                deviceFingerprintHash: cleanFp,
+                lastSeenAt: Value(nowMs),
+                createdAt: nowMs,
+                updatedAt: nowMs,
+              ),
+            );
+      } else {
+        await (_db.update(
+          _db.devices,
+        )..where((d) => d.id.equals(cleanId))).write(
+          DevicesCompanion(
+            storeId: Value(storeId),
+            deviceName: Value(cleanName),
+            platform: Value(platform.code),
+            lastSeenAt: Value(nowMs),
+            updatedAt: Value(nowMs),
+          ),
+        );
+      }
+
+      await _appendAuditAndOutboxTx(
+        businessId: session.business.id,
+        storeId: storeId,
+        deviceId: session.device.id,
+        actorUserId: session.staffUser.id,
+        actionCode: 'DEVICE_REGISTERED',
+        entityType: 'device',
+        entityId: cleanId,
+        afterMap: <String, Object?>{
+          'device_id': cleanId,
+          'store_id': storeId,
+          'device_name': cleanName,
+          'platform': platform.code,
+        },
+        outboxOpType: 'UPSERT_DEVICE',
+        nowMs: nowMs,
+      );
+    });
+
+    final row = await (_db.select(
+      _db.devices,
+    )..where((d) => d.id.equals(cleanId))).getSingle();
+    return _mapDevice(row);
   }
 
   Future<AuthenticatedStaffSession> switchActiveStore({

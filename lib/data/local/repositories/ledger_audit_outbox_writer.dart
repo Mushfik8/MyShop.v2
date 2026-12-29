@@ -35,6 +35,8 @@ class LedgerAuditOutboxWriter {
     String? reason,
     String? outboxOpType,
     String? outboxIdempotencyKey,
+    Map<String, Object?>? outboxPayloadMap,
+    Map<String, int>? expectedVersionsMap,
     required int nowMs,
   }) async {
     final prevAuditRows =
@@ -124,7 +126,15 @@ class LedgerAuditOutboxWriter {
               entityType: entityType,
               entityId: entityId,
               idempotencyKey: outboxIdempotencyKey ?? nextId(),
-              payloadJson: afterJson ?? '{}',
+              payloadJson: outboxPayloadMap != null
+                  ? jsonEncode(outboxPayloadMap)
+                  : (afterJson ?? '{}'),
+              expectedVersionsJson: Value(
+                expectedVersionsMap != null && expectedVersionsMap.isNotEmpty
+                    ? jsonEncode(expectedVersionsMap)
+                    : null,
+              ),
+              clientTimestampMs: Value(nowMs),
               createdAt: nowMs,
             ),
           );

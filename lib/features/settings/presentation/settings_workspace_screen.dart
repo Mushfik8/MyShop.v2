@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/domain/licensing_models.dart';
 import '../../../core/domain/rbac_permissions.dart';
+import '../../../core/domain/sync_models.dart';
 import '../../../core/domain/tenancy_models.dart';
 import '../../../core/domain/value_objects.dart';
 import '../../../core/l10n/app_localizations.dart';
@@ -13,6 +14,7 @@ import '../../../core/responsive/hishab_breakpoints.dart';
 import '../../../core/security/audit_hash_chain.dart';
 import '../../../core/state/app_database_provider.dart';
 import '../../../core/state/app_session_provider.dart';
+import '../../../core/state/sync_providers.dart';
 
 enum _SettingsTab { business, staffRoles, audit, license }
 
@@ -36,6 +38,7 @@ class _SettingsWorkspaceScreenState
   List<StaffUserEntity> _staff = const <StaffUserEntity>[];
   List<AuditLogEntity> _auditLogs = const <AuditLogEntity>[];
   AuditChainVerificationResult? _auditVerification;
+  SyncIntegrityReport? _fullIntegrityReport;
   LicenseEvaluation? _licenseEval;
   String? _loadedBusinessId;
   bool _googleActionBusy = false;
@@ -280,8 +283,13 @@ class _SettingsWorkspaceScreenState
   Future<void> _verifyAuditChain(AuthenticatedStaffSession session) async {
     final repo = await ref.read(tenancyAuthRepositoryProvider.future);
     final res = await repo.verifyDeviceAuditIntegrity(session);
+    final engine = await ref.read(localSyncEngineProvider.future);
+    final full = await engine.verifyLocalIntegrity(session);
     if (mounted) {
-      setState(() => _auditVerification = res);
+      setState(() {
+        _auditVerification = res;
+        _fullIntegrityReport = full;
+      });
     }
   }
 
@@ -872,93 +880,362 @@ class _SettingsWorkspaceScreenState
   ) {
     final l10n = AppLocalizations.of(context);
     final verification = _auditVerification;
+    final fullIntegrity = _fullIntegrityReport;
+    final syncRuntime = ref.watch(syncRuntimeProvider);
+    final syncOverview = ref.watch(syncOverviewProvider).value;
+    final outboxItems =
+        ref.watch(syncOutboxListProvider).value ??
+        const <SyncOutboxItemEntity>[];
+    final conflicts =
+        ref.watch(syncConflictsProvider).value ??
+        const <SyncConflictRecordEntity>[];
+    final colors = context.hishabColors;
 
-    return HishabCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Wrap(
-            spacing: HishabSpacing.sm,
-            runSpacing: HishabSpacing.sm,
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        HishabCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                'Hash-Chained Audit Log (${_auditLogs.length})',
-                style: HishabTypography.sectionHeader,
+              Wrap(
+                spacing: HishabSpacing.sm,
+                runSpacing: HishabSpacing.sm,
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Offline & Cloud Synchronization Center',
+                        style: HishabTypography.sectionHeader,
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        'Durable local queue, idempotency, conflict tracking & multi-device reconciliation.',
+                        style: HishabTypography.captionMeta.copyWith(
+                          color: colors.textMuted,
+                        ),
+                      ),
+                    ],
+                  ),
+                  Wrap(
+                    spacing: HishabSpacing.xs,
+                    runSpacing: HishabSpacing.xs,
+                    children: [
+                      FilterChip(
+                        avatar: Icon(
+                          syncRuntime.isOnline
+                              ? LucideIcons.wifi
+                              : LucideIcons.wifiOff,
+                          size: 14,
+                        ),
+                        label: Text(
+                          syncRuntime.isOnline ? 'Online' : 'Offline Mode',
+                        ),
+                        selected: syncRuntime.isOnline,
+                        onSelected: (v) async {
+                          ref.read(syncRuntimeProvider.notifier).setOnline(v);
+                          if (v && ref.read(syncTransportProvider) != null) {
+                            await ref
+                                .read(syncRuntimeProvider.notifier)
+                                .syncNow();
+                          }
+                        },
+                      ),
+                      HishabSecondaryButton(
+                        label:
+                            session.business.deploymentMode ==
+                                DeploymentMode.cloudSynced
+                            ? 'Switch to Local-Only'
+                            : 'Enable Cloud Sync',
+                        compact: true,
+                        onPressed: () async {
+                          final repo = await ref.read(
+                            tenancyAuthRepositoryProvider.future,
+                          );
+                          final nextMode =
+                              session.business.deploymentMode ==
+                                  DeploymentMode.cloudSynced
+                              ? DeploymentMode.localOnly
+                              : DeploymentMode.cloudSynced;
+                          await repo.updateBusinessDeploymentMode(
+                            session: session,
+                            mode: nextMode,
+                          );
+                          await ref
+                              .read(appSessionProvider.notifier)
+                              .refreshSessionAndLicense();
+                          await _loadAll();
+                        },
+                      ),
+                      HishabPrimaryButton(
+                        label: 'Sync Now',
+                        icon: LucideIcons.cloudUpload,
+                        compact: true,
+                        isLoading: syncRuntime.isSyncing,
+                        onPressed: ref.read(syncTransportProvider) == null
+                            ? null
+                            : () async {
+                                await ref
+                                    .read(syncRuntimeProvider.notifier)
+                                    .syncNow();
+                                await _loadAll();
+                              },
+                      ),
+                    ],
+                  ),
+                ],
               ),
-              HishabPrimaryButton(
-                label: l10n.actionVerifyAuditChain,
-                icon: LucideIcons.shieldCheck,
-                compact: true,
-                onPressed: () => _verifyAuditChain(session),
-              ),
+              const SizedBox(height: HishabSpacing.sm),
+              if (syncOverview != null)
+                Wrap(
+                  spacing: HishabSpacing.sm,
+                  runSpacing: HishabSpacing.xs,
+                  children: [
+                    HishabStatusBadge(
+                      label: 'Pending: ${syncOverview.totalUnsyncedQueueCount}',
+                      tone: syncOverview.totalUnsyncedQueueCount > 0
+                          ? HishabStatusTone.warning
+                          : HishabStatusTone.success,
+                    ),
+                    HishabStatusBadge(
+                      label:
+                          'Rejected/Conflict: ${syncOverview.unresolvedConflictCount}',
+                      tone: syncOverview.unresolvedConflictCount > 0
+                          ? HishabStatusTone.error
+                          : HishabStatusTone.neutral,
+                    ),
+                    HishabStatusBadge(
+                      label: 'Server Seq: ${syncOverview.lastSyncedServerSeq}',
+                      tone: HishabStatusTone.neutral,
+                    ),
+                    HishabStatusBadge(
+                      label: syncOverview.lastSuccessfulSyncAtMs != null
+                          ? 'Last Sync: ${DateFormat('MM-dd HH:mm:ss').format(DateTime.fromMillisecondsSinceEpoch(syncOverview.lastSuccessfulSyncAtMs!, isUtc: true).toLocal())}'
+                          : 'Last Sync: Never',
+                      tone: HishabStatusTone.primary,
+                    ),
+                    HishabStatusBadge(
+                      label:
+                          'Clock Offset: ${syncOverview.estimatedClockOffsetMs}ms',
+                      tone: syncOverview.isClockSkewed
+                          ? HishabStatusTone.warning
+                          : HishabStatusTone.neutral,
+                    ),
+                  ],
+                ),
             ],
           ),
-          if (verification != null) ...[
-            const SizedBox(height: HishabSpacing.sm),
-            HishabStatusBadge(
-              label: verification.isValid
-                  ? 'Integrity verified (${verification.checkedCount} chained records)'
-                  : 'TAMPER DETECTED: ${verification.failureReason}',
-              tone: verification.isValid
-                  ? HishabStatusTone.success
-                  : HishabStatusTone.error,
-              icon: verification.isValid
-                  ? LucideIcons.circleCheck
-                  : LucideIcons.triangleAlert,
+        ),
+        if (conflicts.isNotEmpty) ...[
+          const SizedBox(height: HishabSpacing.md),
+          HishabCard(
+            borderColor: colors.error.withValues(alpha: 0.35),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  'Conflicts & Rejected Transactions (${conflicts.length})',
+                  style: HishabTypography.sectionHeader,
+                ),
+                const SizedBox(height: HishabSpacing.xs),
+                for (final c in conflicts) ...[
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              '${c.operationType} · ${c.conflictType.displayName}',
+                              style: HishabTypography.bodyStrong,
+                            ),
+                            Text(
+                              c.reason,
+                              style: HishabTypography.captionMeta.copyWith(
+                                color: colors.error,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (c.resolutionStatus ==
+                          SyncConflictResolutionStatus.unresolved)
+                        HishabSecondaryButton(
+                          label: 'Acknowledge',
+                          compact: true,
+                          onPressed: () async {
+                            final engine = await ref.read(
+                              localSyncEngineProvider.future,
+                            );
+                            await engine.acknowledgeConflict(
+                              session: session,
+                              conflictId: c.id,
+                            );
+                            ref
+                                .read(syncRuntimeProvider.notifier)
+                                .notifyLocalOutboxChanged();
+                          },
+                        )
+                      else
+                        HishabStatusBadge(
+                          label: c.resolutionStatus.displayName,
+                          tone: HishabStatusTone.neutral,
+                        ),
+                    ],
+                  ),
+                  const Divider(),
+                ],
+              ],
             ),
-          ],
-          const SizedBox(height: HishabSpacing.sm),
-          HishabDataTable<AuditLogEntity>(
-            items: _auditLogs,
-            mobileCardTitle: (a) => a.actionCode,
-            emptyTitle: 'No audit events',
-            emptyMessage: 'Audit events appear as actions are recorded.',
-            columns: [
-              HishabColumn<AuditLogEntity>(
-                label: 'Action',
-                flex: 3,
-                cellBuilder: (_, a) => Text(
-                  a.actionCode,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: HishabTypography.bodyCompact.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-              HishabColumn<AuditLogEntity>(
-                label: 'Entity',
-                flex: 2,
-                cellBuilder: (_, a) =>
-                    Text(a.entityType, style: HishabTypography.bodyCompact),
-              ),
-              HishabColumn<AuditLogEntity>(
-                label: 'Time (UTC)',
-                flex: 2,
-                cellBuilder: (_, a) => Text(
-                  DateFormat('MM-dd HH:mm:ss').format(
-                    DateTime.fromMillisecondsSinceEpoch(
-                      a.createdAtMs,
-                      isUtc: true,
-                    ),
-                  ),
-                  style: HishabTypography.numericCell,
-                ),
-              ),
-              HishabColumn<AuditLogEntity>(
-                label: 'Chain Hash',
-                flex: 2,
-                cellBuilder: (_, a) => Text(
-                  a.entryHash.substring(0, 12),
-                  style: HishabTypography.numericCell,
-                ),
-              ),
-            ],
           ),
         ],
-      ),
+        const SizedBox(height: HishabSpacing.md),
+        HishabCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                'Durable Outbox Queue (${outboxItems.length})',
+                style: HishabTypography.sectionHeader,
+              ),
+              const SizedBox(height: HishabSpacing.xs),
+              if (outboxItems.isEmpty)
+                Text('Outbox is empty.', style: HishabTypography.captionMeta)
+              else
+                for (final item in outboxItems.take(15))
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 3),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            '#${item.localSeq} ${item.operationType} (${item.entityType})',
+                            style: HishabTypography.bodyCompact,
+                          ),
+                        ),
+                        HishabStatusBadge(
+                          label:
+                              '${item.status.displayName}${item.attemptCount > 0 ? ' · Retry ${item.attemptCount}' : ''}',
+                          tone: item.status == SyncOutboxStatus.acked
+                              ? HishabStatusTone.success
+                              : (item.status == SyncOutboxStatus.rejected ||
+                                        item.status == SyncOutboxStatus.conflict
+                                    ? HishabStatusTone.error
+                                    : HishabStatusTone.warning),
+                        ),
+                      ],
+                    ),
+                  ),
+            ],
+          ),
+        ),
+        const SizedBox(height: HishabSpacing.md),
+        HishabCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Wrap(
+                spacing: HishabSpacing.sm,
+                runSpacing: HishabSpacing.sm,
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(
+                    'Hash-Chained Audit Log (${_auditLogs.length})',
+                    style: HishabTypography.sectionHeader,
+                  ),
+                  HishabPrimaryButton(
+                    label: l10n.actionVerifyAuditChain,
+                    icon: LucideIcons.shieldCheck,
+                    compact: true,
+                    onPressed: () => _verifyAuditChain(session),
+                  ),
+                ],
+              ),
+              if (verification != null) ...[
+                const SizedBox(height: HishabSpacing.sm),
+                Wrap(
+                  spacing: HishabSpacing.xs,
+                  runSpacing: HishabSpacing.xs,
+                  children: [
+                    HishabStatusBadge(
+                      label: verification.isValid
+                          ? 'Integrity verified (${verification.checkedCount} chained records)'
+                          : 'TAMPER DETECTED: ${verification.failureReason}',
+                      tone: verification.isValid
+                          ? HishabStatusTone.success
+                          : HishabStatusTone.error,
+                      icon: verification.isValid
+                          ? LucideIcons.circleCheck
+                          : LucideIcons.triangleAlert,
+                    ),
+                    if (fullIntegrity != null)
+                      HishabStatusBadge(
+                        label: fullIntegrity.stockLedgerValid
+                            ? 'Stock Ledger Verified (${fullIntegrity.checkedBalanceCount} balances)'
+                            : 'Stock Mismatch (${fullIntegrity.stockMismatches.length})',
+                        tone: fullIntegrity.stockLedgerValid
+                            ? HishabStatusTone.success
+                            : HishabStatusTone.error,
+                      ),
+                  ],
+                ),
+              ],
+              const SizedBox(height: HishabSpacing.sm),
+              HishabDataTable<AuditLogEntity>(
+                items: _auditLogs,
+                mobileCardTitle: (a) => a.actionCode,
+                emptyTitle: 'No audit events',
+                emptyMessage: 'Audit events appear as actions are recorded.',
+                columns: [
+                  HishabColumn<AuditLogEntity>(
+                    label: 'Action',
+                    flex: 3,
+                    cellBuilder: (_, a) => Text(
+                      a.actionCode,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: HishabTypography.bodyCompact.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  HishabColumn<AuditLogEntity>(
+                    label: 'Entity',
+                    flex: 2,
+                    cellBuilder: (_, a) =>
+                        Text(a.entityType, style: HishabTypography.bodyCompact),
+                  ),
+                  HishabColumn<AuditLogEntity>(
+                    label: 'Time (UTC)',
+                    flex: 2,
+                    cellBuilder: (_, a) => Text(
+                      DateFormat('MM-dd HH:mm:ss').format(
+                        DateTime.fromMillisecondsSinceEpoch(
+                          a.createdAtMs,
+                          isUtc: true,
+                        ),
+                      ),
+                      style: HishabTypography.numericCell,
+                    ),
+                  ),
+                  HishabColumn<AuditLogEntity>(
+                    label: 'Chain Hash',
+                    flex: 2,
+                    cellBuilder: (_, a) => Text(
+                      a.entryHash.substring(0, 12),
+                      style: HishabTypography.numericCell,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 

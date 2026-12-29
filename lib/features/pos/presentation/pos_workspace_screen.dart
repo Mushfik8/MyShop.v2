@@ -18,6 +18,7 @@ import '../../../core/l10n/app_localizations.dart';
 import '../../../core/responsive/hishab_breakpoints.dart';
 import '../../../core/state/app_database_provider.dart';
 import '../../../core/state/app_session_provider.dart';
+import '../../../core/state/sync_providers.dart';
 import '../../auth/presentation/supervisor_override_dialog.dart';
 import '../../dashboard/presentation/dashboard_controller.dart';
 import '../../inventory/presentation/widgets/camera_barcode_scanner_sheet.dart';
@@ -55,7 +56,8 @@ class _PosWorkspaceScreenState extends ConsumerState<PosWorkspaceScreen> {
 
   String? _loadedBusinessId;
   String? _loadedStoreId;
-  bool _isOnline = true;
+
+  bool get _isOnline => ref.read(syncRuntimeProvider).isOnline;
 
   // Data collections
   List<ProductAggregate> _products = const <ProductAggregate>[];
@@ -923,15 +925,20 @@ class _PosWorkspaceScreenState extends ConsumerState<PosWorkspaceScreen> {
     SaleCheckoutResult result,
   ) async {
     _resetCartState();
-    ref.invalidate(pendingOutboxCountProvider);
+    ref.read(syncRuntimeProvider.notifier).notifyLocalOutboxChanged();
+    if (_isOnline && ref.read(syncTransportProvider) != null) {
+      await ref.read(syncRuntimeProvider.notifier).syncNow();
+    }
     await _loadAll();
     if (!mounted) return;
+    final refreshedSale =
+        _sales.where((s) => s.id == result.sale.id).firstOrNull ?? result.sale;
     await showReceiptPreviewDialog(
       context: context,
       ref: ref,
       business: session.business,
       store: session.activeStore,
-      sale: result.sale,
+      sale: refreshedSale,
     );
   }
 
@@ -1070,9 +1077,13 @@ class _PosWorkspaceScreenState extends ConsumerState<PosWorkspaceScreen> {
     RegionalCurrency curr,
     HishabColorTokens colors,
   ) {
+    final syncRuntime = ref.watch(syncRuntimeProvider);
+    final syncOverview = ref.watch(syncOverviewProvider).value;
+    final pendingCount = ref.watch(pendingOutboxCountProvider).value ?? 0;
+    final isOnline = syncRuntime.isOnline;
     final policyStatus = PosStockPolicyEvaluator.evaluate(
       session,
-      isOnline: _isOnline,
+      isOnline: isOnline,
     );
     final isCloud =
         session.business.deploymentMode == DeploymentMode.cloudSynced;
@@ -1096,7 +1107,7 @@ class _PosWorkspaceScreenState extends ConsumerState<PosWorkspaceScreen> {
               tone: policyStatus.canCheckoutTrackedItems
                   ? (policyStatus.offlineStockMode ==
                                 OfflineStockMode.allocated &&
-                            !_isOnline
+                            !isOnline
                         ? HishabStatusTone.warning
                         : HishabStatusTone.success)
                   : HishabStatusTone.error,
@@ -1104,6 +1115,25 @@ class _PosWorkspaceScreenState extends ConsumerState<PosWorkspaceScreen> {
                   ? LucideIcons.shieldCheck
                   : LucideIcons.wifiOff,
             ),
+            if (isCloud) ...[
+              HishabStatusBadge(
+                label: syncRuntime.isSyncing
+                    ? 'Syncing...'
+                    : 'Queue: $pendingCount',
+                tone: (syncOverview?.unresolvedConflictCount ?? 0) > 0
+                    ? HishabStatusTone.error
+                    : (pendingCount > 0
+                          ? HishabStatusTone.warning
+                          : HishabStatusTone.success),
+                icon: LucideIcons.cloudUpload,
+              ),
+              if (syncOverview?.isClockSkewed == true)
+                const HishabStatusBadge(
+                  label: 'Clock Skew',
+                  tone: HishabStatusTone.warning,
+                  icon: LucideIcons.clockAlert,
+                ),
+            ],
             if (_openShift != null)
               HishabStatusBadge(
                 label:
@@ -1117,16 +1147,36 @@ class _PosWorkspaceScreenState extends ConsumerState<PosWorkspaceScreen> {
           spacing: HishabSpacing.xs,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            if (isCloud)
+            if (isCloud) ...[
               FilterChip(
                 avatar: Icon(
-                  _isOnline ? LucideIcons.wifi : LucideIcons.wifiOff,
+                  isOnline ? LucideIcons.wifi : LucideIcons.wifiOff,
                   size: 14,
                 ),
-                label: Text(_isOnline ? 'Online' : 'Offline Mode'),
-                selected: _isOnline,
-                onSelected: (v) => setState(() => _isOnline = v),
+                label: Text(isOnline ? 'Online' : 'Offline Mode'),
+                selected: isOnline,
+                onSelected: (v) async {
+                  ref.read(syncRuntimeProvider.notifier).setOnline(v);
+                  if (v && ref.read(syncTransportProvider) != null) {
+                    await ref.read(syncRuntimeProvider.notifier).syncNow();
+                  }
+                  await _loadAll();
+                },
               ),
+              if (isOnline && ref.read(syncTransportProvider) != null)
+                HishabIconButton(
+                  icon: LucideIcons.cloudUpload,
+                  tooltip: 'Sync Pending Queue Now',
+                  onPressed: syncRuntime.isSyncing
+                      ? null
+                      : () async {
+                          await ref
+                              .read(syncRuntimeProvider.notifier)
+                              .syncNow();
+                          await _loadAll();
+                        },
+                ),
+            ],
             HishabIconButton(
               icon: LucideIcons.refreshCw,
               tooltip: 'Refresh POS data',
@@ -2208,7 +2258,17 @@ class _PosWorkspaceScreenState extends ConsumerState<PosWorkspaceScreen> {
                                   ? HishabStatusTone.error
                                   : HishabStatusTone.warning),
                       ),
-                      HishabStatusBadge(label: s.syncState.displayName),
+                      HishabStatusBadge(
+                        label: s.syncState.displayName,
+                        tone: switch (s.syncState) {
+                          SaleSyncState.confirmedCloud =>
+                            HishabStatusTone.success,
+                          SaleSyncState.pendingSync => HishabStatusTone.warning,
+                          SaleSyncState.conflict ||
+                          SaleSyncState.rejected => HishabStatusTone.error,
+                          SaleSyncState.localOnly => HishabStatusTone.neutral,
+                        },
+                      ),
                     ],
                   ),
                 ),

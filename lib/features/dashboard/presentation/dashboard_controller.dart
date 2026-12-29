@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/state/app_database_provider.dart';
 import '../../../core/state/app_session_provider.dart';
+import '../../../core/state/sync_providers.dart';
 import '../data/mock_dashboard_repository.dart';
 import '../domain/dashboard_mock_models.dart';
 
@@ -13,6 +14,7 @@ final pendingOutboxCountProvider = FutureProvider<int>((ref) async {
   final businessId = ref.watch(
     appSessionProvider.select((s) => s.activeSession?.business.id),
   );
+  ref.watch(syncRuntimeProvider);
   if (businessId == null) {
     return 0;
   }
